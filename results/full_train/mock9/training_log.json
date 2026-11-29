@@ -1,0 +1,112 @@
+{
+  "source_engine_file": "/mnt/data/werewolf_full_train_dev/werewolf_gameir_mvp/tests/full_train/stubs/engine.py",
+  "test_double": true,
+  "config": {
+    "players": 9,
+    "iters": 2,
+    "episodes_per_iter": 8,
+    "seed": 10,
+    "max_rounds": 14
+  },
+  "schema_sha256": "be8796351bfb440729065da3b3696c1deed1c03a0dda2b2a2b64ced8fe6cfc31",
+  "ruleset_sha256": "00781e3ea8747f41897871b2bf367afdc0f8a016650db0637193459fcfae835e",
+  "history": [
+    {
+      "iteration": 1,
+      "completed": 8,
+      "truncated": 0,
+      "role_decisions": {
+        "wolf": 134,
+        "villager": 62,
+        "hunter": 29,
+        "witch": 54,
+        "seer": 22
+      },
+      "samples": 301,
+      "loss": 0.4588080979883671,
+      "mean_reward": -0.10963454842567444
+    },
+    {
+      "iteration": 2,
+      "completed": 8,
+      "truncated": 0,
+      "role_decisions": {
+        "wolf": 123,
+        "witch": 56,
+        "seer": 37,
+        "villager": 88,
+        "hunter": 34
+      },
+      "samples": 338,
+      "loss": 0.48676199465990067,
+      "mean_reward": -0.011834319680929184
+    }
+  ],
+  "evaluation": {
+    "rule": {
+      "before": {
+        "completed": 27,
+        "total": 27,
+        "by_team": {
+          "good": {
+            "matches": 18,
+            "win_rate": 0.0
+          },
+          "wolf": {
+            "matches": 9,
+            "win_rate": 1.0
+          }
+        },
+        "overall_win_rate": 0.3333333333333333
+      },
+      "after": {
+        "completed": 27,
+        "total": 27,
+        "by_team": {
+          "good": {
+            "matches": 18,
+            "win_rate": 0.0
+          },
+          "wolf": {
+            "matches": 9,
+            "win_rate": 0.8888888888888888
+          }
+        },
+        "overall_win_rate": 0.2962962962962963
+      }
+    },
+    "random": {
+      "before": {
+        "completed": 27,
+        "total": 27,
+        "by_team": {
+          "good": {
+            "matches": 18,
+            "win_rate": 0.1111111111111111
+          },
+          "wolf": {
+            "matches": 9,
+            "win_rate": 1.0
+          }
+        },
+        "overall_win_rate": 0.4074074074074074
+      },
+      "after": {
+        "completed": 27,
+        "total": 27,
+        "by_team": {
+          "good": {
+            "matches": 18,
+            "win_rate": 0.1111111111111111
+          },
+          "wolf": {
+            "matches": 9,
+            "win_rate": 1.0
+          }
+        },
+        "overall_win_rate": 0.4074074074074074
+      }
+    }
+  },
+  "weights_changed": true
+}

@@ -1,0 +1,193 @@
+{
+  "checkpoint": "results/headless/matrix/12_baseline/policy_latest.pt",
+  "encoder_schema": {
+    "name": "v3_baseline",
+    "output_dim": 198,
+    "version": "1"
+  },
+  "opponent": "rule",
+  "opponent_encoder_schema": null,
+  "players": 12,
+  "seeds": 1,
+  "first_seed": 8453,
+  "greedy": false,
+  "total_games": 12,
+  "summary": {
+    "overall": {
+      "matches": 12,
+      "wins": 4,
+      "truncated": 0,
+      "win_rate": 0.3333333333333333
+    },
+    "team:good": {
+      "matches": 8,
+      "wins": 0,
+      "truncated": 0,
+      "win_rate": 0.0
+    },
+    "role:villager": {
+      "matches": 4,
+      "wins": 0,
+      "truncated": 0,
+      "win_rate": 0.0
+    },
+    "role:witch": {
+      "matches": 1,
+      "wins": 0,
+      "truncated": 0,
+      "win_rate": 0.0
+    },
+    "team:wolf": {
+      "matches": 4,
+      "wins": 4,
+      "truncated": 0,
+      "win_rate": 1.0
+    },
+    "role:wolf": {
+      "matches": 4,
+      "wins": 4,
+      "truncated": 0,
+      "win_rate": 1.0
+    },
+    "role:seer": {
+      "matches": 1,
+      "wins": 0,
+      "truncated": 0,
+      "win_rate": 0.0
+    },
+    "role:guard": {
+      "matches": 1,
+      "wins": 0,
+      "truncated": 0,
+      "win_rate": 0.0
+    },
+    "role:hunter": {
+      "matches": 1,
+      "wins": 0,
+      "truncated": 0,
+      "win_rate": 0.0
+    }
+  },
+  "games": [
+    {
+      "seed": 8453,
+      "controlled_seat": 0,
+      "role": "villager",
+      "team": "good",
+      "winner": "wolf",
+      "reward": -1.0,
+      "truncated": false,
+      "rounds": 3
+    },
+    {
+      "seed": 8453,
+      "controlled_seat": 1,
+      "role": "witch",
+      "team": "good",
+      "winner": "wolf",
+      "reward": -1.0,
+      "truncated": false,
+      "rounds": 4
+    },
+    {
+      "seed": 8453,
+      "controlled_seat": 2,
+      "role": "wolf",
+      "team": "wolf",
+      "winner": "wolf",
+      "reward": 1.0,
+      "truncated": false,
+      "rounds": 3
+    },
+    {
+      "seed": 8453,
+      "controlled_seat": 3,
+      "role": "seer",
+      "team": "good",
+      "winner": "wolf",
+      "reward": -1.0,
+      "truncated": false,
+      "rounds": 2
+    },
+    {
+      "seed": 8453,
+      "controlled_seat": 4,
+      "role": "guard",
+      "team": "good",
+      "winner": "wolf",
+      "reward": -1.0,
+      "truncated": false,
+      "rounds": 3
+    },
+    {
+      "seed": 8453,
+      "controlled_seat": 5,
+      "role": "villager",
+      "team": "good",
+      "winner": "wolf",
+      "reward": -1.0,
+      "truncated": false,
+      "rounds": 3
+    },
+    {
+      "seed": 8453,
+      "controlled_seat": 6,
+      "role": "villager",
+      "team": "good",
+      "winner": "wolf",
+      "reward": -1.0,
+      "truncated": false,
+      "rounds": 3
+    },
+    {
+      "seed": 8453,
+      "controlled_seat": 7,
+      "role": "wolf",
+      "team": "wolf",
+      "winner": "wolf",
+      "reward": 1.0,
+      "truncated": false,
+      "rounds": 3
+    },
+    {
+      "seed": 8453,
+      "controlled_seat": 8,
+      "role": "wolf",
+      "team": "wolf",
+      "winner": "wolf",
+      "reward": 1.0,
+      "truncated": false,
+      "rounds": 4
+    },
+    {
+      "seed": 8453,
+      "controlled_seat": 9,
+      "role": "hunter",
+      "team": "good",
+      "winner": "wolf",
+      "reward": -1.0,
+      "truncated": false,
+      "rounds": 2
+    },
+    {
+      "seed": 8453,
+      "controlled_seat": 10,
+      "role": "wolf",
+      "team": "wolf",
+      "winner": "wolf",
+      "reward": 1.0,
+      "truncated": false,
+      "rounds": 3
+    },
+    {
+      "seed": 8453,
+      "controlled_seat": 11,
+      "role": "villager",
+      "team": "good",
+      "winner": "wolf",
+      "reward": -1.0,
+      "truncated": false,
+      "rounds": 3
+    }
+  ]
+}

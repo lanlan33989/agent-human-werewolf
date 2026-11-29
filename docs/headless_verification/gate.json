@@ -1,0 +1,83 @@
+{
+  "engine": "backend/engine.py",
+  "night_script": "backend/night_script.py",
+  "pyspiel": "real OpenSpiel 2.0.2 extension",
+  "api_check": true,
+  "status": "pass",
+  "cases": {
+    "6": {
+      "players": 6,
+      "episodes": 12,
+      "winners": {
+        "good": 6,
+        "wolf": 6
+      },
+      "truncated": 0,
+      "avg_round": 1.9166666666666667,
+      "avg_moves": 39.333333333333336,
+      "example_roles": {
+        "witch": 1,
+        "seer": 1,
+        "wolf": 2,
+        "villager": 2
+      }
+    },
+    "9": {
+      "players": 9,
+      "episodes": 12,
+      "winners": {
+        "wolf": 7,
+        "good": 5
+      },
+      "truncated": 0,
+      "avg_round": 2.6666666666666665,
+      "avg_moves": 75.33333333333333,
+      "example_roles": {
+        "witch": 1,
+        "seer": 1,
+        "wolf": 3,
+        "villager": 3,
+        "hunter": 1
+      }
+    },
+    "12": {
+      "players": 12,
+      "episodes": 12,
+      "winners": {
+        "good": 4,
+        "wolf": 8
+      },
+      "truncated": 0,
+      "avg_round": 4.583333333333333,
+      "avg_moves": 145.33333333333334,
+      "example_roles": {
+        "villager": 4,
+        "seer": 1,
+        "wolf": 4,
+        "witch": 1,
+        "hunter": 1,
+        "guard": 1
+      }
+    },
+    "15": {
+      "players": 15,
+      "episodes": 12,
+      "winners": {
+        "good": 5,
+        "wolf": 7
+      },
+      "truncated": 0,
+      "avg_round": 5.666666666666667,
+      "avg_moves": 212.66666666666666,
+      "example_roles": {
+        "villager": 5,
+        "idiot": 1,
+        "wolf": 5,
+        "witch": 1,
+        "hunter": 1,
+        "seer": 1,
+        "guard": 1
+      }
+    }
+  }
+}

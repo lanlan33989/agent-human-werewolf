@@ -1,0 +1,191 @@
+{
+  "results": [
+    {
+      "generation": 1,
+      "candidate": "seer:v2",
+      "metrics": {
+        "games": 3,
+        "samples": 16,
+        "weights_changed": true,
+        "encoder_weights_changed": false,
+        "run": "training/seer-f971718afc81",
+        "seed": 2434012625387194281,
+        "scope": "single",
+        "snapshot": {
+          "champions": {
+            "seer": "seer:v1",
+            "villager": "villager:v1",
+            "witch": "witch:v1",
+            "wolf": "wolf:v1"
+          },
+          "history": {
+            "seer": [],
+            "villager": [],
+            "witch": [],
+            "wolf": []
+          }
+        }
+      },
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "single: insufficient valid pairs",
+          "single: insufficient context coverage",
+          "single: improvement not established"
+        ],
+        "min_pairs": 200,
+        "min_delta": 0.02,
+        "max_regression": 0.05
+      },
+      "promoted": false,
+      "evaluation": "evaluation/seer-51269042d52a/report.json"
+    },
+    {
+      "generation": 1,
+      "candidate": "wolf:v2",
+      "metrics": {
+        "games": 3,
+        "samples": 17,
+        "weights_changed": true,
+        "encoder_weights_changed": false,
+        "run": "training/wolf-f79195488e49",
+        "seed": 2191751297189829580,
+        "scope": "single",
+        "snapshot": {
+          "champions": {
+            "seer": "seer:v1",
+            "villager": "villager:v1",
+            "witch": "witch:v1",
+            "wolf": "wolf:v1"
+          },
+          "history": {
+            "seer": [
+              "seer:v2"
+            ],
+            "villager": [],
+            "witch": [],
+            "wolf": []
+          }
+        }
+      },
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "single: insufficient valid pairs",
+          "single: insufficient context coverage",
+          "single: context regression or missing context",
+          "single: improvement not established",
+          "all: insufficient valid pairs",
+          "all: insufficient context coverage",
+          "all: context regression or missing context",
+          "all: group replacement non-inferiority not established"
+        ],
+        "min_pairs": 200,
+        "min_delta": 0.02,
+        "max_regression": 0.05
+      },
+      "promoted": false,
+      "evaluation": "evaluation/wolf-ee33be06e8bc/report.json"
+    },
+    {
+      "generation": 2,
+      "candidate": "seer:v3",
+      "metrics": {
+        "games": 3,
+        "samples": 22,
+        "weights_changed": true,
+        "encoder_weights_changed": false,
+        "run": "training/seer-78d5e2f621a6",
+        "seed": 8615144876100408615,
+        "scope": "single",
+        "snapshot": {
+          "champions": {
+            "seer": "seer:v1",
+            "villager": "villager:v1",
+            "witch": "witch:v1",
+            "wolf": "wolf:v1"
+          },
+          "history": {
+            "seer": [
+              "seer:v2"
+            ],
+            "villager": [],
+            "witch": [],
+            "wolf": [
+              "wolf:v2"
+            ]
+          }
+        }
+      },
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "single: insufficient valid pairs",
+          "single: insufficient context coverage",
+          "single: improvement not established"
+        ],
+        "min_pairs": 200,
+        "min_delta": 0.02,
+        "max_regression": 0.05
+      },
+      "promoted": false,
+      "evaluation": "evaluation/seer-45aab0cdb0d1/report.json"
+    },
+    {
+      "generation": 2,
+      "candidate": "wolf:v3",
+      "metrics": {
+        "games": 3,
+        "samples": 18,
+        "weights_changed": true,
+        "encoder_weights_changed": false,
+        "run": "training/wolf-4930332287fe",
+        "seed": 367884705747909091,
+        "scope": "single",
+        "snapshot": {
+          "champions": {
+            "seer": "seer:v1",
+            "villager": "villager:v1",
+            "witch": "witch:v1",
+            "wolf": "wolf:v1"
+          },
+          "history": {
+            "seer": [
+              "seer:v2",
+              "seer:v3"
+            ],
+            "villager": [],
+            "witch": [],
+            "wolf": [
+              "wolf:v2"
+            ]
+          }
+        }
+      },
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "single: insufficient valid pairs",
+          "single: insufficient context coverage",
+          "single: context regression or missing context",
+          "single: improvement not established",
+          "all: insufficient valid pairs",
+          "all: insufficient context coverage",
+          "all: context regression or missing context",
+          "all: group replacement non-inferiority not established"
+        ],
+        "min_pairs": 200,
+        "min_delta": 0.02,
+        "max_regression": 0.05
+      },
+      "promoted": false,
+      "evaluation": "evaluation/wolf-6bfc1f47cba0/report.json"
+    }
+  ],
+  "champions": {
+    "seer": "seer:v1",
+    "villager": "villager:v1",
+    "witch": "witch:v1",
+    "wolf": "wolf:v1"
+  }
+}

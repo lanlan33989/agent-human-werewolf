@@ -1,0 +1,92 @@
+[
+  {
+    "iteration": 1,
+    "outcomes": {
+      "wolf": 3
+    },
+    "complete_games": 3,
+    "samples_by_role": {
+      "wolf": 17
+    },
+    "samples": 17,
+    "loss": 0.3158124089241028,
+    "mean_reward": 1.0,
+    "games": [
+      {
+        "seed": 4069928953505744916,
+        "roles": [
+          "villager",
+          "witch",
+          "villager",
+          "wolf",
+          "seer",
+          "wolf"
+        ],
+        "targets": [
+          5
+        ],
+        "lineup": [
+          "villager:v1",
+          "witch:v1",
+          "villager:v1",
+          "wolf:v1",
+          "seer:v1",
+          "wolf:training"
+        ],
+        "winner": "wolf",
+        "truncated": false,
+        "rounds": 2
+      },
+      {
+        "seed": 6525593865749789103,
+        "roles": [
+          "wolf",
+          "seer",
+          "villager",
+          "wolf",
+          "villager",
+          "witch"
+        ],
+        "targets": [
+          3
+        ],
+        "lineup": [
+          "wolf:v1",
+          "seer:v1",
+          "villager:rule",
+          "wolf:training",
+          "villager:v1",
+          "witch:v1"
+        ],
+        "winner": "wolf",
+        "truncated": false,
+        "rounds": 2
+      },
+      {
+        "seed": 3237666188542650927,
+        "roles": [
+          "wolf",
+          "villager",
+          "villager",
+          "seer",
+          "witch",
+          "wolf"
+        ],
+        "targets": [
+          5
+        ],
+        "lineup": [
+          "wolf:v1",
+          "villager:v1",
+          "villager:v1",
+          "seer:rule",
+          "witch:v1",
+          "wolf:training"
+        ],
+        "winner": "wolf",
+        "truncated": false,
+        "rounds": 1
+      }
+    ]
+  }
+]

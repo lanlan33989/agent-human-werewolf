@@ -1,0 +1,31 @@
+{
+  "role": "seer",
+  "parent": "seer:v1",
+  "encoder": "baseline",
+  "encoder_config": {},
+  "decoder": "template-v2",
+  "hidden": 32,
+  "scope": "single",
+  "iterations": 1,
+  "games_per_iter": 3,
+  "seed": 2434012625387194281,
+  "lr": 0.0003,
+  "ppo_epochs": 1,
+  "batch_size": 32,
+  "device": "cpu",
+  "warm_start": false,
+  "snapshot": {
+    "champions": {
+      "seer": "seer:v1",
+      "villager": "villager:v1",
+      "witch": "witch:v1",
+      "wolf": "wolf:v1"
+    },
+    "history": {
+      "seer": [],
+      "villager": [],
+      "witch": [],
+      "wolf": []
+    }
+  }
+}

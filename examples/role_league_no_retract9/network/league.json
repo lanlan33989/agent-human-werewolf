@@ -1,0 +1,645 @@
+{
+  "format": "werewolf-role-league-v1",
+  "game_signature": {
+    "headless_protocol": "headless_no_retract_v1",
+    "players": 9,
+    "max_rounds": 14,
+    "max_actions": 1500,
+    "board": {
+      "key": "dyn9",
+      "roles": [
+        "hunter",
+        "seer",
+        "villager",
+        "villager",
+        "villager",
+        "witch",
+        "wolf",
+        "wolf",
+        "wolf"
+      ],
+      "lives": 1
+    },
+    "rules": {
+      "hunter_can_shoot_on_witch_poison": false,
+      "guard_can_self_guard": true,
+      "guard_can_repeat": false,
+      "tie_vote_rule": "no_exile",
+      "speech_mode": "rotation"
+    },
+    "roles": [
+      "wolf",
+      "villager",
+      "seer",
+      "witch",
+      "hunter",
+      "guard",
+      "idiot"
+    ],
+    "actions": [
+      [
+        "say_pass",
+        null
+      ],
+      [
+        "confirm",
+        null
+      ],
+      [
+        "skip",
+        null
+      ],
+      [
+        "pass",
+        null
+      ],
+      [
+        "guard",
+        -1
+      ],
+      [
+        "guard",
+        0
+      ],
+      [
+        "guard",
+        1
+      ],
+      [
+        "guard",
+        2
+      ],
+      [
+        "guard",
+        3
+      ],
+      [
+        "guard",
+        4
+      ],
+      [
+        "guard",
+        5
+      ],
+      [
+        "guard",
+        6
+      ],
+      [
+        "guard",
+        7
+      ],
+      [
+        "guard",
+        8
+      ],
+      [
+        "kill",
+        -1
+      ],
+      [
+        "kill",
+        0
+      ],
+      [
+        "kill",
+        1
+      ],
+      [
+        "kill",
+        2
+      ],
+      [
+        "kill",
+        3
+      ],
+      [
+        "kill",
+        4
+      ],
+      [
+        "kill",
+        5
+      ],
+      [
+        "kill",
+        6
+      ],
+      [
+        "kill",
+        7
+      ],
+      [
+        "kill",
+        8
+      ],
+      [
+        "revise",
+        -1
+      ],
+      [
+        "revise",
+        0
+      ],
+      [
+        "revise",
+        1
+      ],
+      [
+        "revise",
+        2
+      ],
+      [
+        "revise",
+        3
+      ],
+      [
+        "revise",
+        4
+      ],
+      [
+        "revise",
+        5
+      ],
+      [
+        "revise",
+        6
+      ],
+      [
+        "revise",
+        7
+      ],
+      [
+        "revise",
+        8
+      ],
+      [
+        "investigate",
+        0
+      ],
+      [
+        "investigate",
+        1
+      ],
+      [
+        "investigate",
+        2
+      ],
+      [
+        "investigate",
+        3
+      ],
+      [
+        "investigate",
+        4
+      ],
+      [
+        "investigate",
+        5
+      ],
+      [
+        "investigate",
+        6
+      ],
+      [
+        "investigate",
+        7
+      ],
+      [
+        "investigate",
+        8
+      ],
+      [
+        "retarget",
+        0
+      ],
+      [
+        "retarget",
+        1
+      ],
+      [
+        "retarget",
+        2
+      ],
+      [
+        "retarget",
+        3
+      ],
+      [
+        "retarget",
+        4
+      ],
+      [
+        "retarget",
+        5
+      ],
+      [
+        "retarget",
+        6
+      ],
+      [
+        "retarget",
+        7
+      ],
+      [
+        "retarget",
+        8
+      ],
+      [
+        "heal",
+        0
+      ],
+      [
+        "heal",
+        1
+      ],
+      [
+        "heal",
+        2
+      ],
+      [
+        "heal",
+        3
+      ],
+      [
+        "heal",
+        4
+      ],
+      [
+        "heal",
+        5
+      ],
+      [
+        "heal",
+        6
+      ],
+      [
+        "heal",
+        7
+      ],
+      [
+        "heal",
+        8
+      ],
+      [
+        "poison",
+        0
+      ],
+      [
+        "poison",
+        1
+      ],
+      [
+        "poison",
+        2
+      ],
+      [
+        "poison",
+        3
+      ],
+      [
+        "poison",
+        4
+      ],
+      [
+        "poison",
+        5
+      ],
+      [
+        "poison",
+        6
+      ],
+      [
+        "poison",
+        7
+      ],
+      [
+        "poison",
+        8
+      ],
+      [
+        "shoot",
+        -1
+      ],
+      [
+        "shoot",
+        0
+      ],
+      [
+        "shoot",
+        1
+      ],
+      [
+        "shoot",
+        2
+      ],
+      [
+        "shoot",
+        3
+      ],
+      [
+        "shoot",
+        4
+      ],
+      [
+        "shoot",
+        5
+      ],
+      [
+        "shoot",
+        6
+      ],
+      [
+        "shoot",
+        7
+      ],
+      [
+        "shoot",
+        8
+      ],
+      [
+        "vote",
+        -1
+      ],
+      [
+        "vote",
+        0
+      ],
+      [
+        "vote",
+        1
+      ],
+      [
+        "vote",
+        2
+      ],
+      [
+        "vote",
+        3
+      ],
+      [
+        "vote",
+        4
+      ],
+      [
+        "vote",
+        5
+      ],
+      [
+        "vote",
+        6
+      ],
+      [
+        "vote",
+        7
+      ],
+      [
+        "vote",
+        8
+      ],
+      [
+        "accuse",
+        0
+      ],
+      [
+        "accuse",
+        1
+      ],
+      [
+        "accuse",
+        2
+      ],
+      [
+        "accuse",
+        3
+      ],
+      [
+        "accuse",
+        4
+      ],
+      [
+        "accuse",
+        5
+      ],
+      [
+        "accuse",
+        6
+      ],
+      [
+        "accuse",
+        7
+      ],
+      [
+        "accuse",
+        8
+      ],
+      [
+        "defend",
+        0
+      ],
+      [
+        "defend",
+        1
+      ],
+      [
+        "defend",
+        2
+      ],
+      [
+        "defend",
+        3
+      ],
+      [
+        "defend",
+        4
+      ],
+      [
+        "defend",
+        5
+      ],
+      [
+        "defend",
+        6
+      ],
+      [
+        "defend",
+        7
+      ],
+      [
+        "defend",
+        8
+      ],
+      [
+        "claim",
+        0
+      ],
+      [
+        "claim",
+        1
+      ],
+      [
+        "claim",
+        2
+      ],
+      [
+        "claim",
+        3
+      ],
+      [
+        "claim",
+        4
+      ],
+      [
+        "claim",
+        5
+      ],
+      [
+        "claim",
+        6
+      ]
+    ],
+    "custom_stages": []
+  },
+  "rule_source": {
+    "engine.py": "168447bd5dad426f74aa6f2746b7934fb48c022f8823cacea67bc97f419cb48e",
+    "night_script.py": "afe326f525e17e9d1d2d6075cc929ed93051349e722596999fcef8adf81873eb",
+    "full_train/env.py": "0a4c3f89d0d3ac417acaac2d29c2c246cae38362229de219063c6451efb15e95",
+    "full_train/actions.py": "9cb88c079902aab2a8578971ec650c7eaba58e6fdfbf357462b58af69c02cdb0",
+    "werewolf_spiel/game.py": "bd2d8794f34332fec497a3e2f3a9dc323b8deb545016ed362029048e4fad0b84"
+  },
+  "versions": {
+    "hunter:v1": {
+      "id": "hunter:v1",
+      "role": "hunter",
+      "version": 1,
+      "parent": null,
+      "kind": "rule",
+      "decoder": "inline-v1",
+      "encoder": null,
+      "encoder_config": {},
+      "checkpoint": null,
+      "checkpoint_sha256": null,
+      "training": null
+    },
+    "seer:v1": {
+      "id": "seer:v1",
+      "role": "seer",
+      "version": 1,
+      "parent": null,
+      "kind": "rule",
+      "decoder": "inline-v1",
+      "encoder": null,
+      "encoder_config": {},
+      "checkpoint": null,
+      "checkpoint_sha256": null,
+      "training": null
+    },
+    "villager:v1": {
+      "id": "villager:v1",
+      "role": "villager",
+      "version": 1,
+      "parent": null,
+      "kind": "rule",
+      "decoder": "inline-v1",
+      "encoder": null,
+      "encoder_config": {},
+      "checkpoint": null,
+      "checkpoint_sha256": null,
+      "training": null
+    },
+    "witch:v1": {
+      "id": "witch:v1",
+      "role": "witch",
+      "version": 1,
+      "parent": null,
+      "kind": "rule",
+      "decoder": "inline-v1",
+      "encoder": null,
+      "encoder_config": {},
+      "checkpoint": null,
+      "checkpoint_sha256": null,
+      "training": null
+    },
+    "wolf:v1": {
+      "id": "wolf:v1",
+      "role": "wolf",
+      "version": 1,
+      "parent": null,
+      "kind": "rule",
+      "decoder": "inline-v1",
+      "encoder": null,
+      "encoder_config": {},
+      "checkpoint": null,
+      "checkpoint_sha256": null,
+      "training": null
+    },
+    "seer:v2": {
+      "id": "seer:v2",
+      "role": "seer",
+      "version": 2,
+      "parent": "seer:v1",
+      "kind": "ppo",
+      "decoder": "inline-v1",
+      "decoder_sha256": null,
+      "factory": null,
+      "factory_sha256": null,
+      "engine_config": {},
+      "encoder": "baseline",
+      "encoder_config": {},
+      "checkpoint": "engines/seer/v2/policy.pt",
+      "checkpoint_sha256": "50a95daf800fc25574f2d02878e186d0da56ec9e3e4cf172fcdba293a2534eef",
+      "training": {
+        "encoder_weights_changed": false,
+        "games": 12,
+        "run": "training\\seer-93abb45b9368",
+        "samples": 66,
+        "scope": "single",
+        "seed": 41117,
+        "snapshot": {
+          "champions": {
+            "hunter": "hunter:v1",
+            "seer": "seer:v1",
+            "villager": "villager:v1",
+            "witch": "witch:v1",
+            "wolf": "wolf:v1"
+          },
+          "history": {
+            "hunter": [],
+            "seer": [],
+            "villager": [],
+            "witch": [],
+            "wolf": []
+          }
+        },
+        "weights_changed": true
+      },
+      "encoder_schema": {
+        "name": "v3_baseline",
+        "output_dim": 162,
+        "version": "1"
+      },
+      "network": "residual-v1",
+      "hidden": 32
+    }
+  },
+  "champions": {
+    "hunter": "hunter:v1",
+    "seer": "seer:v1",
+    "villager": "villager:v1",
+    "witch": "witch:v1",
+    "wolf": "wolf:v1"
+  },
+  "releases": [
+    {
+      "generation": 0,
+      "champions": {
+        "hunter": "hunter:v1",
+        "seer": "seer:v1",
+        "villager": "villager:v1",
+        "witch": "witch:v1",
+        "wolf": "wolf:v1"
+      },
+      "evaluation": null
+    }
+  ]
+}

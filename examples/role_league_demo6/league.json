@@ -1,0 +1,637 @@
+{
+  "format": "werewolf-role-league-v1",
+  "game_signature": {
+    "players": 6,
+    "max_rounds": 14,
+    "max_actions": 1500,
+    "board": {
+      "key": "dyn6",
+      "roles": [
+        "seer",
+        "villager",
+        "villager",
+        "witch",
+        "wolf",
+        "wolf"
+      ],
+      "lives": 1
+    },
+    "rules": {
+      "hunter_can_shoot_on_witch_poison": false,
+      "guard_can_self_guard": true,
+      "guard_can_repeat": false,
+      "tie_vote_rule": "no_exile",
+      "speech_mode": "rotation"
+    },
+    "roles": [
+      "wolf",
+      "villager",
+      "seer",
+      "witch",
+      "hunter",
+      "guard",
+      "idiot"
+    ],
+    "actions": [
+      [
+        "say_pass",
+        null
+      ],
+      [
+        "confirm",
+        null
+      ],
+      [
+        "skip",
+        null
+      ],
+      [
+        "pass",
+        null
+      ],
+      [
+        "guard",
+        -1
+      ],
+      [
+        "guard",
+        0
+      ],
+      [
+        "guard",
+        1
+      ],
+      [
+        "guard",
+        2
+      ],
+      [
+        "guard",
+        3
+      ],
+      [
+        "guard",
+        4
+      ],
+      [
+        "guard",
+        5
+      ],
+      [
+        "kill",
+        -1
+      ],
+      [
+        "kill",
+        0
+      ],
+      [
+        "kill",
+        1
+      ],
+      [
+        "kill",
+        2
+      ],
+      [
+        "kill",
+        3
+      ],
+      [
+        "kill",
+        4
+      ],
+      [
+        "kill",
+        5
+      ],
+      [
+        "revise",
+        -1
+      ],
+      [
+        "revise",
+        0
+      ],
+      [
+        "revise",
+        1
+      ],
+      [
+        "revise",
+        2
+      ],
+      [
+        "revise",
+        3
+      ],
+      [
+        "revise",
+        4
+      ],
+      [
+        "revise",
+        5
+      ],
+      [
+        "investigate",
+        0
+      ],
+      [
+        "investigate",
+        1
+      ],
+      [
+        "investigate",
+        2
+      ],
+      [
+        "investigate",
+        3
+      ],
+      [
+        "investigate",
+        4
+      ],
+      [
+        "investigate",
+        5
+      ],
+      [
+        "retarget",
+        0
+      ],
+      [
+        "retarget",
+        1
+      ],
+      [
+        "retarget",
+        2
+      ],
+      [
+        "retarget",
+        3
+      ],
+      [
+        "retarget",
+        4
+      ],
+      [
+        "retarget",
+        5
+      ],
+      [
+        "heal",
+        0
+      ],
+      [
+        "heal",
+        1
+      ],
+      [
+        "heal",
+        2
+      ],
+      [
+        "heal",
+        3
+      ],
+      [
+        "heal",
+        4
+      ],
+      [
+        "heal",
+        5
+      ],
+      [
+        "poison",
+        0
+      ],
+      [
+        "poison",
+        1
+      ],
+      [
+        "poison",
+        2
+      ],
+      [
+        "poison",
+        3
+      ],
+      [
+        "poison",
+        4
+      ],
+      [
+        "poison",
+        5
+      ],
+      [
+        "shoot",
+        -1
+      ],
+      [
+        "shoot",
+        0
+      ],
+      [
+        "shoot",
+        1
+      ],
+      [
+        "shoot",
+        2
+      ],
+      [
+        "shoot",
+        3
+      ],
+      [
+        "shoot",
+        4
+      ],
+      [
+        "shoot",
+        5
+      ],
+      [
+        "vote",
+        -1
+      ],
+      [
+        "vote",
+        0
+      ],
+      [
+        "vote",
+        1
+      ],
+      [
+        "vote",
+        2
+      ],
+      [
+        "vote",
+        3
+      ],
+      [
+        "vote",
+        4
+      ],
+      [
+        "vote",
+        5
+      ],
+      [
+        "accuse",
+        0
+      ],
+      [
+        "accuse",
+        1
+      ],
+      [
+        "accuse",
+        2
+      ],
+      [
+        "accuse",
+        3
+      ],
+      [
+        "accuse",
+        4
+      ],
+      [
+        "accuse",
+        5
+      ],
+      [
+        "defend",
+        0
+      ],
+      [
+        "defend",
+        1
+      ],
+      [
+        "defend",
+        2
+      ],
+      [
+        "defend",
+        3
+      ],
+      [
+        "defend",
+        4
+      ],
+      [
+        "defend",
+        5
+      ],
+      [
+        "claim",
+        0
+      ],
+      [
+        "claim",
+        1
+      ],
+      [
+        "claim",
+        2
+      ],
+      [
+        "claim",
+        3
+      ],
+      [
+        "claim",
+        4
+      ],
+      [
+        "claim",
+        5
+      ],
+      [
+        "claim",
+        6
+      ]
+    ],
+    "custom_stages": []
+  },
+  "rule_source": {
+    "engine.py": "168447bd5dad426f74aa6f2746b7934fb48c022f8823cacea67bc97f419cb48e",
+    "night_script.py": "afe326f525e17e9d1d2d6075cc929ed93051349e722596999fcef8adf81873eb",
+    "full_train/env.py": "6a1d7f1826625b75abad1db4ce58bdc686e35f5f05d5facf1c3f0947c9fc7949",
+    "full_train/actions.py": "7f119da822e8c2a08c361f3bd7a74d585da58cd2999d7affbf3b00454c59a25c",
+    "werewolf_spiel/game.py": "677eacd9e303efecf3d9e82a65ad5cd8e25fde74f40c23764f6f80d0bc6bd4ff"
+  },
+  "versions": {
+    "seer:v1": {
+      "id": "seer:v1",
+      "role": "seer",
+      "version": 1,
+      "parent": null,
+      "kind": "rule",
+      "decoder": "inline-v1",
+      "encoder": null,
+      "encoder_config": {},
+      "checkpoint": null,
+      "checkpoint_sha256": null,
+      "training": null
+    },
+    "villager:v1": {
+      "id": "villager:v1",
+      "role": "villager",
+      "version": 1,
+      "parent": null,
+      "kind": "rule",
+      "decoder": "inline-v1",
+      "encoder": null,
+      "encoder_config": {},
+      "checkpoint": null,
+      "checkpoint_sha256": null,
+      "training": null
+    },
+    "witch:v1": {
+      "id": "witch:v1",
+      "role": "witch",
+      "version": 1,
+      "parent": null,
+      "kind": "rule",
+      "decoder": "inline-v1",
+      "encoder": null,
+      "encoder_config": {},
+      "checkpoint": null,
+      "checkpoint_sha256": null,
+      "training": null
+    },
+    "wolf:v1": {
+      "id": "wolf:v1",
+      "role": "wolf",
+      "version": 1,
+      "parent": null,
+      "kind": "rule",
+      "decoder": "inline-v1",
+      "encoder": null,
+      "encoder_config": {},
+      "checkpoint": null,
+      "checkpoint_sha256": null,
+      "training": null
+    },
+    "seer:v2": {
+      "id": "seer:v2",
+      "role": "seer",
+      "version": 2,
+      "parent": "seer:v1",
+      "kind": "ppo",
+      "decoder": "template-v2",
+      "decoder_sha256": null,
+      "factory": null,
+      "factory_sha256": null,
+      "engine_config": {},
+      "encoder": "baseline",
+      "encoder_config": {},
+      "checkpoint": "engines/seer/v2/policy.pt",
+      "checkpoint_sha256": "b36ef3aa0f49907ddaa5dd7705986f3a5824e8a7c9fecae8aa5ddcd48927f5f0",
+      "training": {
+        "encoder_weights_changed": false,
+        "games": 3,
+        "run": "training/seer-f971718afc81",
+        "samples": 16,
+        "scope": "single",
+        "seed": 2434012625387194281,
+        "snapshot": {
+          "champions": {
+            "seer": "seer:v1",
+            "villager": "villager:v1",
+            "witch": "witch:v1",
+            "wolf": "wolf:v1"
+          },
+          "history": {
+            "seer": [],
+            "villager": [],
+            "witch": [],
+            "wolf": []
+          }
+        },
+        "weights_changed": true
+      },
+      "encoder_schema": {
+        "name": "v3_baseline",
+        "output_dim": 126,
+        "version": "1"
+      },
+      "hidden": 32
+    },
+    "wolf:v2": {
+      "id": "wolf:v2",
+      "role": "wolf",
+      "version": 2,
+      "parent": "wolf:v1",
+      "kind": "ppo",
+      "decoder": "template-v2",
+      "decoder_sha256": null,
+      "factory": null,
+      "factory_sha256": null,
+      "engine_config": {},
+      "encoder": "baseline",
+      "encoder_config": {},
+      "checkpoint": "engines/wolf/v2/policy.pt",
+      "checkpoint_sha256": "d1902b9ab1f2979a6710a54328271e7613972fbfb9bffb5e91fe0f377ee401d7",
+      "training": {
+        "encoder_weights_changed": false,
+        "games": 3,
+        "run": "training/wolf-f79195488e49",
+        "samples": 17,
+        "scope": "single",
+        "seed": 2191751297189829580,
+        "snapshot": {
+          "champions": {
+            "seer": "seer:v1",
+            "villager": "villager:v1",
+            "witch": "witch:v1",
+            "wolf": "wolf:v1"
+          },
+          "history": {
+            "seer": [
+              "seer:v2"
+            ],
+            "villager": [],
+            "witch": [],
+            "wolf": []
+          }
+        },
+        "weights_changed": true
+      },
+      "encoder_schema": {
+        "name": "v3_baseline",
+        "output_dim": 126,
+        "version": "1"
+      },
+      "hidden": 32
+    },
+    "seer:v3": {
+      "id": "seer:v3",
+      "role": "seer",
+      "version": 3,
+      "parent": "seer:v1",
+      "kind": "ppo",
+      "decoder": "template-v2",
+      "decoder_sha256": null,
+      "factory": null,
+      "factory_sha256": null,
+      "engine_config": {},
+      "encoder": "baseline",
+      "encoder_config": {},
+      "checkpoint": "engines/seer/v3/policy.pt",
+      "checkpoint_sha256": "31d3bc149151c18e18b14a9a7d5f723272b7fd79a941d815da6e7bb9b1c63b28",
+      "training": {
+        "encoder_weights_changed": false,
+        "games": 3,
+        "run": "training/seer-78d5e2f621a6",
+        "samples": 22,
+        "scope": "single",
+        "seed": 8615144876100408615,
+        "snapshot": {
+          "champions": {
+            "seer": "seer:v1",
+            "villager": "villager:v1",
+            "witch": "witch:v1",
+            "wolf": "wolf:v1"
+          },
+          "history": {
+            "seer": [
+              "seer:v2"
+            ],
+            "villager": [],
+            "witch": [],
+            "wolf": [
+              "wolf:v2"
+            ]
+          }
+        },
+        "weights_changed": true
+      },
+      "encoder_schema": {
+        "name": "v3_baseline",
+        "output_dim": 126,
+        "version": "1"
+      },
+      "hidden": 32
+    },
+    "wolf:v3": {
+      "id": "wolf:v3",
+      "role": "wolf",
+      "version": 3,
+      "parent": "wolf:v1",
+      "kind": "ppo",
+      "decoder": "template-v2",
+      "decoder_sha256": null,
+      "factory": null,
+      "factory_sha256": null,
+      "engine_config": {},
+      "encoder": "baseline",
+      "encoder_config": {},
+      "checkpoint": "engines/wolf/v3/policy.pt",
+      "checkpoint_sha256": "ac82a7684941c7c23b53fe626a018199461caadf0c43ce5332a1e45761528e7a",
+      "training": {
+        "encoder_weights_changed": false,
+        "games": 3,
+        "run": "training/wolf-4930332287fe",
+        "samples": 18,
+        "scope": "single",
+        "seed": 367884705747909091,
+        "snapshot": {
+          "champions": {
+            "seer": "seer:v1",
+            "villager": "villager:v1",
+            "witch": "witch:v1",
+            "wolf": "wolf:v1"
+          },
+          "history": {
+            "seer": [
+              "seer:v2",
+              "seer:v3"
+            ],
+            "villager": [],
+            "witch": [],
+            "wolf": [
+              "wolf:v2"
+            ]
+          }
+        },
+        "weights_changed": true
+      },
+      "encoder_schema": {
+        "name": "v3_baseline",
+        "output_dim": 126,
+        "version": "1"
+      },
+      "hidden": 32
+    }
+  },
+  "champions": {
+    "seer": "seer:v1",
+    "villager": "villager:v1",
+    "witch": "witch:v1",
+    "wolf": "wolf:v1"
+  },
+  "releases": [
+    {
+      "generation": 0,
+      "champions": {
+        "seer": "seer:v1",
+        "villager": "villager:v1",
+        "witch": "witch:v1",
+        "wolf": "wolf:v1"
+      },
+      "evaluation": null
+    }
+  ]
+}

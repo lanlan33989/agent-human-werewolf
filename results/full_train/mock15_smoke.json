@@ -1,0 +1,106 @@
+{
+  "source_engine_file": "/mnt/data/werewolf_full_train_dev/werewolf_gameir_mvp/tests/full_train/stubs/engine.py",
+  "test_double": true,
+  "players": 15,
+  "requested": 20,
+  "completed": 20,
+  "failures": [],
+  "mean_decisions": 150.6,
+  "role_counts": {
+    "villager": 100,
+    "wolf": 100,
+    "seer": 20,
+    "witch": 20,
+    "guard": 20,
+    "hunter": 20,
+    "idiot": 20
+  },
+  "sample": [
+    {
+      "seed": 1,
+      "winner": "wolf",
+      "rounds": 3,
+      "decisions": 124,
+      "roles": [
+        "villager",
+        "villager",
+        "wolf",
+        "villager",
+        "seer",
+        "witch",
+        "wolf",
+        "guard",
+        "hunter",
+        "villager",
+        "wolf",
+        "wolf",
+        "villager",
+        "idiot",
+        "wolf"
+      ],
+      "stages": [
+        "decision",
+        "phase",
+        "stage_resolved"
+      ]
+    },
+    {
+      "seed": 2,
+      "winner": "wolf",
+      "rounds": 3,
+      "decisions": 99,
+      "roles": [
+        "idiot",
+        "wolf",
+        "seer",
+        "villager",
+        "villager",
+        "hunter",
+        "guard",
+        "wolf",
+        "wolf",
+        "witch",
+        "villager",
+        "wolf",
+        "wolf",
+        "villager",
+        "villager"
+      ],
+      "stages": [
+        "decision",
+        "phase",
+        "stage_resolved"
+      ]
+    },
+    {
+      "seed": 3,
+      "winner": "wolf",
+      "rounds": 4,
+      "decisions": 171,
+      "roles": [
+        "villager",
+        "villager",
+        "seer",
+        "villager",
+        "villager",
+        "wolf",
+        "wolf",
+        "wolf",
+        "hunter",
+        "villager",
+        "witch",
+        "wolf",
+        "guard",
+        "idiot",
+        "wolf"
+      ],
+      "stages": [
+        "decision",
+        "phase",
+        "stage_resolved"
+      ]
+    }
+  ],
+  "schema_sha256": "24b19de13b72a90b67032dc04f13c832b4b902c4b89feb893929528703cbb2cb",
+  "ruleset_sha256": "2a576e46f49fb0305f1433d0f57d171e7769f70a96e1fa4f8c54b56a53aba999"
+}

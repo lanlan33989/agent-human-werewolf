@@ -1,0 +1,19 @@
+{
+  "players": 12,
+  "episodes": 20,
+  "winners": {
+    "wolf": 15,
+    "good": 5
+  },
+  "truncated": 0,
+  "avg_round": 3.85,
+  "avg_moves": 129.25,
+  "example_roles": {
+    "wolf": 4,
+    "villager": 4,
+    "seer": 1,
+    "hunter": 1,
+    "witch": 1,
+    "guard": 1
+  }
+}

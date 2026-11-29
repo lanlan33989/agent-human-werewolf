@@ -1,0 +1,83 @@
+{
+  "engine": "/workspace/scratch/6d2ff71f3738/work_v5/agent-human-werewolf-v5/backend/engine.py",
+  "night_script": "/workspace/scratch/6d2ff71f3738/work_v5/agent-human-werewolf-v5/backend/night_script.py",
+  "pyspiel": "/home/agent/.local/lib/python3.12/site-packages/pyspiel.so",
+  "api_check": true,
+  "status": "pass",
+  "cases": {
+    "6": {
+      "players": 6,
+      "episodes": 6,
+      "winners": {
+        "good": 3,
+        "wolf": 3
+      },
+      "truncated": 0,
+      "avg_round": 2.0,
+      "avg_moves": 37.833333333333336,
+      "example_roles": {
+        "witch": 1,
+        "seer": 1,
+        "wolf": 2,
+        "villager": 2
+      }
+    },
+    "9": {
+      "players": 9,
+      "episodes": 6,
+      "winners": {
+        "wolf": 2,
+        "good": 4
+      },
+      "truncated": 0,
+      "avg_round": 2.8333333333333335,
+      "avg_moves": 75.66666666666667,
+      "example_roles": {
+        "witch": 1,
+        "seer": 1,
+        "wolf": 3,
+        "villager": 3,
+        "hunter": 1
+      }
+    },
+    "12": {
+      "players": 12,
+      "episodes": 6,
+      "winners": {
+        "good": 2,
+        "wolf": 4
+      },
+      "truncated": 0,
+      "avg_round": 5.0,
+      "avg_moves": 155.66666666666666,
+      "example_roles": {
+        "villager": 4,
+        "seer": 1,
+        "wolf": 4,
+        "witch": 1,
+        "hunter": 1,
+        "guard": 1
+      }
+    },
+    "15": {
+      "players": 15,
+      "episodes": 6,
+      "winners": {
+        "good": 3,
+        "wolf": 3
+      },
+      "truncated": 0,
+      "avg_round": 6.333333333333333,
+      "avg_moves": 231.0,
+      "example_roles": {
+        "villager": 5,
+        "idiot": 1,
+        "wolf": 5,
+        "witch": 1,
+        "hunter": 1,
+        "seer": 1,
+        "guard": 1
+      }
+    }
+  }
+}

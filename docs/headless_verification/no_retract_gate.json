@@ -1,0 +1,86 @@
+{
+  "engine": "backend/engine.py",
+  "night_script": "backend/night_script.py",
+  "pyspiel": "pyspiel.pyd",
+  "api_check": true,
+  "headless_protocol": "headless_no_retract_v1",
+  "seed_base": 101,
+  "seed_stride": 7919,
+  "status": "pass",
+  "cases": {
+    "6": {
+      "players": 6,
+      "episodes": 20,
+      "winners": {
+        "wolf": 10,
+        "good": 10
+      },
+      "truncated": 0,
+      "avg_round": 1.7,
+      "avg_moves": 32.6,
+      "example_roles": {
+        "witch": 1,
+        "seer": 1,
+        "wolf": 2,
+        "villager": 2
+      }
+    },
+    "9": {
+      "players": 9,
+      "episodes": 20,
+      "winners": {
+        "wolf": 14,
+        "good": 6
+      },
+      "truncated": 0,
+      "avg_round": 2.75,
+      "avg_moves": 72.35,
+      "example_roles": {
+        "witch": 1,
+        "seer": 1,
+        "wolf": 3,
+        "villager": 3,
+        "hunter": 1
+      }
+    },
+    "12": {
+      "players": 12,
+      "episodes": 20,
+      "winners": {
+        "wolf": 18,
+        "good": 2
+      },
+      "truncated": 0,
+      "avg_round": 4.15,
+      "avg_moves": 131.9,
+      "example_roles": {
+        "villager": 4,
+        "seer": 1,
+        "wolf": 4,
+        "witch": 1,
+        "hunter": 1,
+        "guard": 1
+      }
+    },
+    "15": {
+      "players": 15,
+      "episodes": 20,
+      "winners": {
+        "good": 8,
+        "wolf": 12
+      },
+      "truncated": 0,
+      "avg_round": 5.7,
+      "avg_moves": 203.05,
+      "example_roles": {
+        "villager": 5,
+        "idiot": 1,
+        "wolf": 5,
+        "witch": 1,
+        "hunter": 1,
+        "seer": 1,
+        "guard": 1
+      }
+    }
+  }
+}

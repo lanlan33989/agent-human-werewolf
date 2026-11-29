@@ -1,0 +1,49 @@
+{
+  "experiment": "GameIR smoke: one controlled seat vs 3 random agents",
+  "engine_source": "test_stub",
+  "ruleset": "smoke_4_1wolf_3villager",
+  "seed": 42,
+  "episodes": 400,
+  "evaluate_games": 600,
+  "baseline": {
+    "samples": 600,
+    "mean_actions": 8.4,
+    "by_role": {
+      "villager": {
+        "n": 450,
+        "wins": 223,
+        "win_rate": 0.4956
+      },
+      "wolf": {
+        "n": 150,
+        "wins": 70,
+        "win_rate": 0.4667
+      }
+    }
+  },
+  "trained": {
+    "samples": 600,
+    "mean_actions": 8.02,
+    "by_role": {
+      "villager": {
+        "n": 450,
+        "wins": 250,
+        "win_rate": 0.5556
+      },
+      "wolf": {
+        "n": 150,
+        "wins": 136,
+        "win_rate": 0.9067
+      }
+    }
+  },
+  "train_mean_return": 0.235,
+  "train_loss_last_20_mean": 0.21450503617525102,
+  "limitations": [
+    "four-seat smoke rules, not full production werewolf rules",
+    "balanced controlled-seat roles with common opponent seeds, not a full paired-action statistical test",
+    "400 episodes do not demonstrate stable policy improvement or human-level skill",
+    "requires real engine for production verification; test_stub is a substitute",
+    "the OpenSpiel adapter requires pyspiel and is unverified when unavailable"
+  ]
+}

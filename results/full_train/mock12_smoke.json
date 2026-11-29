@@ -1,0 +1,96 @@
+{
+  "source_engine_file": "/mnt/data/werewolf_full_train_dev/werewolf_gameir_mvp/tests/full_train/stubs/engine.py",
+  "test_double": true,
+  "players": 12,
+  "requested": 30,
+  "completed": 30,
+  "failures": [],
+  "mean_decisions": 94.06666666666666,
+  "role_counts": {
+    "villager": 120,
+    "witch": 30,
+    "wolf": 120,
+    "seer": 30,
+    "guard": 30,
+    "hunter": 30
+  },
+  "sample": [
+    {
+      "seed": 10,
+      "winner": "wolf",
+      "rounds": 4,
+      "decisions": 122,
+      "roles": [
+        "villager",
+        "villager",
+        "witch",
+        "wolf",
+        "seer",
+        "wolf",
+        "wolf",
+        "villager",
+        "guard",
+        "hunter",
+        "wolf",
+        "villager"
+      ],
+      "stages": [
+        "decision",
+        "phase",
+        "stage_resolved"
+      ]
+    },
+    {
+      "seed": 11,
+      "winner": "wolf",
+      "rounds": 3,
+      "decisions": 93,
+      "roles": [
+        "wolf",
+        "seer",
+        "wolf",
+        "hunter",
+        "villager",
+        "witch",
+        "wolf",
+        "wolf",
+        "villager",
+        "villager",
+        "villager",
+        "guard"
+      ],
+      "stages": [
+        "decision",
+        "phase",
+        "stage_resolved"
+      ]
+    },
+    {
+      "seed": 12,
+      "winner": "wolf",
+      "rounds": 2,
+      "decisions": 78,
+      "roles": [
+        "villager",
+        "villager",
+        "wolf",
+        "hunter",
+        "villager",
+        "wolf",
+        "wolf",
+        "wolf",
+        "seer",
+        "villager",
+        "witch",
+        "guard"
+      ],
+      "stages": [
+        "decision",
+        "phase",
+        "stage_resolved"
+      ]
+    }
+  ],
+  "schema_sha256": "412cb08c540bc0947699faf430688bfbc98006e0a8b3f2da596a2ac242a52dc8",
+  "ruleset_sha256": "27897b90fc35de532f1e9cdf334511d5335cb73f80774e8cfe4e5277f4e3f68d"
+}

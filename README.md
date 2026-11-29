@@ -73,6 +73,20 @@ python -m venv .venv
 
 冒烟测试均可在仓库根目录直接运行：`python tests/<脚本名>.py`。
 
+## Headless / OpenSpiel 强化学习（V4）
+
+训练路径独立于 Web、语音和在线 LLM 服务，并复用原始规则引擎。
+支持 6/9/12/15 人、多角色、自博弈 PPO、可替换 Encoder 和独立评测：
+
+```bash
+python -m pip install -r backend/requirements-headless.txt
+python train_headless.py smoke --players 9 --episodes 5
+python train_headless.py train --players 9 --encoder baseline --iterations 2 --games-per-iter 6 --out results/headless/demo9
+```
+
+架构、依赖（含 CPU PyTorch 安装方法）、Language V2/自定义 Encoder 接入、checkpoint 及评估：
+[docs/headless_training.md](docs/headless_training.md)。
+
 ## 谁该看哪份（按角色进，别从头读）
 
 三份上手文档**并列**，动哪个看哪个：
@@ -177,3 +191,15 @@ python frontend/mock/mock_server.py            # :5501
 ## License
 
 [MIT](LICENSE)
+
+### Role League Management (V5, Headless)
+
+在 V4 共享策略与可插拔 Encoder 的基础上，V5 新增按职业独立版本的 Headless 联赛训练：职业引擎注册、历史策略池、目标职业 PPO、同牌局配对评测和自动晋升。参见 [Role League Management](docs/role_league.md)。
+
+```bash
+python train_headless.py league init --root results/league6 --players 6
+python train_headless.py league train --root results/league6 --role seer --iterations 2 --games-per-iter 6
+python train_headless.py league evaluate --root results/league6 --candidate seer:v2 --pairs 4
+```
+
+以上为小规模可执行性验证。正式晋升至少需要 200 组独立牌局对及统计门槛；原始规则一致性仍需独立验收。

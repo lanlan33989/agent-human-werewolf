@@ -1,0 +1,382 @@
+{
+  "purpose": "integration smoke only",
+  "board": 9,
+  "role": "seer",
+  "train_seed": 41117,
+  "eval_seed": 82319,
+  "hidden": 32,
+  "iterations": 2,
+  "games_per_iter": 6,
+  "ppo_epochs": 1,
+  "batch_size": 64,
+  "pairs_per_arm": 8,
+  "runs": {
+    "baseline": {
+      "configuration": {},
+      "candidate": "seer:v2",
+      "metrics": {
+        "games": 12,
+        "samples": 63,
+        "weights_changed": true,
+        "encoder_weights_changed": false,
+        "run": "training\\seer-46ba3205b0f9",
+        "seed": 41117,
+        "scope": "single",
+        "snapshot": {
+          "champions": {
+            "hunter": "hunter:v1",
+            "seer": "seer:v1",
+            "villager": "villager:v1",
+            "witch": "witch:v1",
+            "wolf": "wolf:v1"
+          },
+          "history": {
+            "hunter": [],
+            "seer": [],
+            "villager": [],
+            "witch": [],
+            "wolf": []
+          }
+        }
+      },
+      "checkpoint_sha256": "6e198934df5a77a502a64837452d023f9ca118be2c6b67ab719d7d36eb07ea01",
+      "evaluation": "evaluation\\seer-d39d1102af6c\\report.json",
+      "promoted": false,
+      "result": {
+        "pairs": 8,
+        "valid_pairs": 8,
+        "failed_pairs": 0,
+        "by_context": {
+          "champions": {
+            "pairs": 2,
+            "baseline_win_rate": 0.0,
+            "candidate_win_rate": 0.0,
+            "delta": 0.0
+          },
+          "history": {
+            "pairs": 2,
+            "baseline_win_rate": 0.0,
+            "candidate_win_rate": 0.0,
+            "delta": 0.0
+          },
+          "rule": {
+            "pairs": 2,
+            "baseline_win_rate": 0.0,
+            "candidate_win_rate": 0.0,
+            "delta": 0.0
+          },
+          "random": {
+            "pairs": 2,
+            "baseline_win_rate": 0.5,
+            "candidate_win_rate": 0.5,
+            "delta": 0.0
+          }
+        },
+        "baseline_win_rate": 0.125,
+        "candidate_win_rate": 0.125,
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "encoder": {
+      "configuration": {
+        "encoder": "speech-gru",
+        "encoder_config": {
+          "dim": 32
+        }
+      },
+      "candidate": "seer:v2",
+      "metrics": {
+        "games": 12,
+        "samples": 65,
+        "weights_changed": true,
+        "encoder_weights_changed": true,
+        "run": "training\\seer-63b8e0de6e72",
+        "seed": 41117,
+        "scope": "single",
+        "snapshot": {
+          "champions": {
+            "hunter": "hunter:v1",
+            "seer": "seer:v1",
+            "villager": "villager:v1",
+            "witch": "witch:v1",
+            "wolf": "wolf:v1"
+          },
+          "history": {
+            "hunter": [],
+            "seer": [],
+            "villager": [],
+            "witch": [],
+            "wolf": []
+          }
+        }
+      },
+      "checkpoint_sha256": "089d04c73cfbdf3840b2955c73784456231e2687b2c3f956e2e328c710448ca3",
+      "evaluation": "evaluation\\seer-a571c94c9527\\report.json",
+      "promoted": false,
+      "result": {
+        "pairs": 8,
+        "valid_pairs": 8,
+        "failed_pairs": 0,
+        "by_context": {
+          "champions": {
+            "pairs": 2,
+            "baseline_win_rate": 0.0,
+            "candidate_win_rate": 0.0,
+            "delta": 0.0
+          },
+          "history": {
+            "pairs": 2,
+            "baseline_win_rate": 0.0,
+            "candidate_win_rate": 0.0,
+            "delta": 0.0
+          },
+          "rule": {
+            "pairs": 2,
+            "baseline_win_rate": 0.0,
+            "candidate_win_rate": 0.0,
+            "delta": 0.0
+          },
+          "random": {
+            "pairs": 2,
+            "baseline_win_rate": 0.5,
+            "candidate_win_rate": 0.5,
+            "delta": 0.0
+          }
+        },
+        "baseline_win_rate": 0.125,
+        "candidate_win_rate": 0.125,
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "decoder": {
+      "configuration": {
+        "decoder": "intent-zh-v1"
+      },
+      "candidate": "seer:v2",
+      "metrics": {
+        "games": 12,
+        "samples": 63,
+        "weights_changed": true,
+        "encoder_weights_changed": false,
+        "run": "training\\seer-35ccaa0992ea",
+        "seed": 41117,
+        "scope": "single",
+        "snapshot": {
+          "champions": {
+            "hunter": "hunter:v1",
+            "seer": "seer:v1",
+            "villager": "villager:v1",
+            "witch": "witch:v1",
+            "wolf": "wolf:v1"
+          },
+          "history": {
+            "hunter": [],
+            "seer": [],
+            "villager": [],
+            "witch": [],
+            "wolf": []
+          }
+        }
+      },
+      "checkpoint_sha256": "4113004d56def9406e079660d1f4fe0f8e8b794f71792bbf18a259beae8d0a7d",
+      "evaluation": "evaluation\\seer-2034fc84f461\\report.json",
+      "promoted": false,
+      "result": {
+        "pairs": 8,
+        "valid_pairs": 8,
+        "failed_pairs": 0,
+        "by_context": {
+          "champions": {
+            "pairs": 2,
+            "baseline_win_rate": 0.0,
+            "candidate_win_rate": 0.0,
+            "delta": 0.0
+          },
+          "history": {
+            "pairs": 2,
+            "baseline_win_rate": 0.0,
+            "candidate_win_rate": 0.0,
+            "delta": 0.0
+          },
+          "rule": {
+            "pairs": 2,
+            "baseline_win_rate": 0.0,
+            "candidate_win_rate": 0.0,
+            "delta": 0.0
+          },
+          "random": {
+            "pairs": 2,
+            "baseline_win_rate": 0.5,
+            "candidate_win_rate": 0.5,
+            "delta": 0.0
+          }
+        },
+        "baseline_win_rate": 0.125,
+        "candidate_win_rate": 0.125,
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "network": {
+      "configuration": {
+        "network": "residual-v1"
+      },
+      "candidate": "seer:v2",
+      "metrics": {
+        "games": 12,
+        "samples": 66,
+        "weights_changed": true,
+        "encoder_weights_changed": false,
+        "run": "training\\seer-93abb45b9368",
+        "seed": 41117,
+        "scope": "single",
+        "snapshot": {
+          "champions": {
+            "hunter": "hunter:v1",
+            "seer": "seer:v1",
+            "villager": "villager:v1",
+            "witch": "witch:v1",
+            "wolf": "wolf:v1"
+          },
+          "history": {
+            "hunter": [],
+            "seer": [],
+            "villager": [],
+            "witch": [],
+            "wolf": []
+          }
+        }
+      },
+      "checkpoint_sha256": "50a95daf800fc25574f2d02878e186d0da56ec9e3e4cf172fcdba293a2534eef",
+      "evaluation": "evaluation\\seer-2466bb68bd08\\report.json",
+      "promoted": false,
+      "result": {
+        "pairs": 8,
+        "valid_pairs": 8,
+        "failed_pairs": 0,
+        "by_context": {
+          "champions": {
+            "pairs": 2,
+            "baseline_win_rate": 0.0,
+            "candidate_win_rate": 0.0,
+            "delta": 0.0
+          },
+          "history": {
+            "pairs": 2,
+            "baseline_win_rate": 0.0,
+            "candidate_win_rate": 0.0,
+            "delta": 0.0
+          },
+          "rule": {
+            "pairs": 2,
+            "baseline_win_rate": 0.0,
+            "candidate_win_rate": 0.0,
+            "delta": 0.0
+          },
+          "random": {
+            "pairs": 2,
+            "baseline_win_rate": 0.5,
+            "candidate_win_rate": 0.5,
+            "delta": 0.0
+          }
+        },
+        "baseline_win_rate": 0.125,
+        "candidate_win_rate": 0.125,
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "combined": {
+      "configuration": {
+        "encoder": "speech-gru",
+        "encoder_config": {
+          "dim": 32
+        },
+        "decoder": "intent-zh-v1",
+        "network": "residual-v1"
+      },
+      "candidate": "seer:v2",
+      "metrics": {
+        "games": 12,
+        "samples": 64,
+        "weights_changed": true,
+        "encoder_weights_changed": true,
+        "run": "training\\seer-fbf3660e6e61",
+        "seed": 41117,
+        "scope": "single",
+        "snapshot": {
+          "champions": {
+            "hunter": "hunter:v1",
+            "seer": "seer:v1",
+            "villager": "villager:v1",
+            "witch": "witch:v1",
+            "wolf": "wolf:v1"
+          },
+          "history": {
+            "hunter": [],
+            "seer": [],
+            "villager": [],
+            "witch": [],
+            "wolf": []
+          }
+        }
+      },
+      "checkpoint_sha256": "a398d2cac44b6b9052bef2ca603324f3b611d74e76710772be517a87bff2f431",
+      "evaluation": "evaluation\\seer-eec9c95435a4\\report.json",
+      "promoted": false,
+      "result": {
+        "pairs": 8,
+        "valid_pairs": 8,
+        "failed_pairs": 0,
+        "by_context": {
+          "champions": {
+            "pairs": 2,
+            "baseline_win_rate": 0.0,
+            "candidate_win_rate": 0.0,
+            "delta": 0.0
+          },
+          "history": {
+            "pairs": 2,
+            "baseline_win_rate": 0.0,
+            "candidate_win_rate": 0.0,
+            "delta": 0.0
+          },
+          "rule": {
+            "pairs": 2,
+            "baseline_win_rate": 0.0,
+            "candidate_win_rate": 0.0,
+            "delta": 0.0
+          },
+          "random": {
+            "pairs": 2,
+            "baseline_win_rate": 0.5,
+            "candidate_win_rate": 0.5,
+            "delta": 0.0
+          }
+        },
+        "baseline_win_rate": 0.125,
+        "candidate_win_rate": 0.125,
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "headless_protocol": "headless_no_retract_v1"
+}

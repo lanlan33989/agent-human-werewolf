@@ -1,0 +1,805 @@
+{
+  "candidate": "wolf:v3",
+  "baseline": "wolf:v1",
+  "role": "wolf",
+  "seed": 1689232768421389292,
+  "pairs_per_scope": 4,
+  "greedy": false,
+  "snapshot": {
+    "champions": {
+      "seer": "seer:v1",
+      "villager": "villager:v1",
+      "witch": "witch:v1",
+      "wolf": "wolf:v1"
+    },
+    "history": {
+      "seer": [
+        "seer:v2",
+        "seer:v3"
+      ],
+      "villager": [],
+      "witch": [],
+      "wolf": [
+        "wolf:v2"
+      ]
+    }
+  },
+  "game_signature": {
+    "players": 6,
+    "max_rounds": 14,
+    "max_actions": 1500,
+    "board": {
+      "key": "dyn6",
+      "roles": [
+        "seer",
+        "villager",
+        "villager",
+        "witch",
+        "wolf",
+        "wolf"
+      ],
+      "lives": 1
+    },
+    "rules": {
+      "hunter_can_shoot_on_witch_poison": false,
+      "guard_can_self_guard": true,
+      "guard_can_repeat": false,
+      "tie_vote_rule": "no_exile",
+      "speech_mode": "rotation"
+    },
+    "roles": [
+      "wolf",
+      "villager",
+      "seer",
+      "witch",
+      "hunter",
+      "guard",
+      "idiot"
+    ],
+    "actions": [
+      [
+        "say_pass",
+        null
+      ],
+      [
+        "confirm",
+        null
+      ],
+      [
+        "skip",
+        null
+      ],
+      [
+        "pass",
+        null
+      ],
+      [
+        "guard",
+        -1
+      ],
+      [
+        "guard",
+        0
+      ],
+      [
+        "guard",
+        1
+      ],
+      [
+        "guard",
+        2
+      ],
+      [
+        "guard",
+        3
+      ],
+      [
+        "guard",
+        4
+      ],
+      [
+        "guard",
+        5
+      ],
+      [
+        "kill",
+        -1
+      ],
+      [
+        "kill",
+        0
+      ],
+      [
+        "kill",
+        1
+      ],
+      [
+        "kill",
+        2
+      ],
+      [
+        "kill",
+        3
+      ],
+      [
+        "kill",
+        4
+      ],
+      [
+        "kill",
+        5
+      ],
+      [
+        "revise",
+        -1
+      ],
+      [
+        "revise",
+        0
+      ],
+      [
+        "revise",
+        1
+      ],
+      [
+        "revise",
+        2
+      ],
+      [
+        "revise",
+        3
+      ],
+      [
+        "revise",
+        4
+      ],
+      [
+        "revise",
+        5
+      ],
+      [
+        "investigate",
+        0
+      ],
+      [
+        "investigate",
+        1
+      ],
+      [
+        "investigate",
+        2
+      ],
+      [
+        "investigate",
+        3
+      ],
+      [
+        "investigate",
+        4
+      ],
+      [
+        "investigate",
+        5
+      ],
+      [
+        "retarget",
+        0
+      ],
+      [
+        "retarget",
+        1
+      ],
+      [
+        "retarget",
+        2
+      ],
+      [
+        "retarget",
+        3
+      ],
+      [
+        "retarget",
+        4
+      ],
+      [
+        "retarget",
+        5
+      ],
+      [
+        "heal",
+        0
+      ],
+      [
+        "heal",
+        1
+      ],
+      [
+        "heal",
+        2
+      ],
+      [
+        "heal",
+        3
+      ],
+      [
+        "heal",
+        4
+      ],
+      [
+        "heal",
+        5
+      ],
+      [
+        "poison",
+        0
+      ],
+      [
+        "poison",
+        1
+      ],
+      [
+        "poison",
+        2
+      ],
+      [
+        "poison",
+        3
+      ],
+      [
+        "poison",
+        4
+      ],
+      [
+        "poison",
+        5
+      ],
+      [
+        "shoot",
+        -1
+      ],
+      [
+        "shoot",
+        0
+      ],
+      [
+        "shoot",
+        1
+      ],
+      [
+        "shoot",
+        2
+      ],
+      [
+        "shoot",
+        3
+      ],
+      [
+        "shoot",
+        4
+      ],
+      [
+        "shoot",
+        5
+      ],
+      [
+        "vote",
+        -1
+      ],
+      [
+        "vote",
+        0
+      ],
+      [
+        "vote",
+        1
+      ],
+      [
+        "vote",
+        2
+      ],
+      [
+        "vote",
+        3
+      ],
+      [
+        "vote",
+        4
+      ],
+      [
+        "vote",
+        5
+      ],
+      [
+        "accuse",
+        0
+      ],
+      [
+        "accuse",
+        1
+      ],
+      [
+        "accuse",
+        2
+      ],
+      [
+        "accuse",
+        3
+      ],
+      [
+        "accuse",
+        4
+      ],
+      [
+        "accuse",
+        5
+      ],
+      [
+        "defend",
+        0
+      ],
+      [
+        "defend",
+        1
+      ],
+      [
+        "defend",
+        2
+      ],
+      [
+        "defend",
+        3
+      ],
+      [
+        "defend",
+        4
+      ],
+      [
+        "defend",
+        5
+      ],
+      [
+        "claim",
+        0
+      ],
+      [
+        "claim",
+        1
+      ],
+      [
+        "claim",
+        2
+      ],
+      [
+        "claim",
+        3
+      ],
+      [
+        "claim",
+        4
+      ],
+      [
+        "claim",
+        5
+      ],
+      [
+        "claim",
+        6
+      ]
+    ],
+    "custom_stages": []
+  },
+  "summaries": {
+    "single": {
+      "pairs": 4,
+      "valid_pairs": 4,
+      "failed_pairs": 0,
+      "by_context": {
+        "champions": {
+          "pairs": 1,
+          "baseline_win_rate": 1.0,
+          "candidate_win_rate": 1.0,
+          "delta": 0.0
+        },
+        "history": {
+          "pairs": 1,
+          "baseline_win_rate": 1.0,
+          "candidate_win_rate": 1.0,
+          "delta": 0.0
+        },
+        "rule": {
+          "pairs": 1,
+          "baseline_win_rate": 1.0,
+          "candidate_win_rate": 0.0,
+          "delta": -1.0
+        },
+        "random": {
+          "pairs": 1,
+          "baseline_win_rate": 1.0,
+          "candidate_win_rate": 1.0,
+          "delta": 0.0
+        }
+      },
+      "baseline_win_rate": 1.0,
+      "candidate_win_rate": 0.75,
+      "delta": -0.25,
+      "ci95": [
+        -0.25,
+        -0.25
+      ]
+    },
+    "all": {
+      "pairs": 4,
+      "valid_pairs": 4,
+      "failed_pairs": 0,
+      "by_context": {
+        "champions": {
+          "pairs": 1,
+          "baseline_win_rate": 1.0,
+          "candidate_win_rate": 0.0,
+          "delta": -1.0
+        },
+        "history": {
+          "pairs": 1,
+          "baseline_win_rate": 0.0,
+          "candidate_win_rate": 0.0,
+          "delta": 0.0
+        },
+        "rule": {
+          "pairs": 1,
+          "baseline_win_rate": 0.0,
+          "candidate_win_rate": 0.0,
+          "delta": 0.0
+        },
+        "random": {
+          "pairs": 1,
+          "baseline_win_rate": 1.0,
+          "candidate_win_rate": 1.0,
+          "delta": 0.0
+        }
+      },
+      "baseline_win_rate": 0.5,
+      "candidate_win_rate": 0.25,
+      "delta": -0.25,
+      "ci95": [
+        -0.25,
+        -0.25
+      ]
+    }
+  },
+  "gate": {
+    "passed": false,
+    "reasons": [
+      "single: insufficient valid pairs",
+      "single: insufficient context coverage",
+      "single: context regression or missing context",
+      "single: improvement not established",
+      "all: insufficient valid pairs",
+      "all: insufficient context coverage",
+      "all: context regression or missing context",
+      "all: group replacement non-inferiority not established"
+    ],
+    "min_pairs": 200,
+    "min_delta": 0.02,
+    "max_regression": 0.05
+  },
+  "games": [
+    {
+      "scope": "single",
+      "context": "champions",
+      "seed": 8990984927010350248,
+      "roles": [
+        "wolf",
+        "seer",
+        "villager",
+        "villager",
+        "wolf",
+        "witch"
+      ],
+      "targets": [
+        0
+      ],
+      "baseline_lineup": [
+        "wolf:v1",
+        "seer:v1",
+        "villager:v1",
+        "villager:v1",
+        "wolf:v1",
+        "witch:v1"
+      ],
+      "candidate_lineup": [
+        "wolf:v3",
+        "seer:v1",
+        "villager:v1",
+        "villager:v1",
+        "wolf:v1",
+        "witch:v1"
+      ],
+      "baseline_winner": "wolf",
+      "candidate_winner": "wolf",
+      "baseline_win": 1,
+      "candidate_win": 1,
+      "baseline_truncated": false,
+      "candidate_truncated": false,
+      "truncated": false
+    },
+    {
+      "scope": "single",
+      "context": "history",
+      "seed": 3315968597147663127,
+      "roles": [
+        "wolf",
+        "villager",
+        "witch",
+        "villager",
+        "seer",
+        "wolf"
+      ],
+      "targets": [
+        5
+      ],
+      "baseline_lineup": [
+        "wolf:v2",
+        "villager:v1",
+        "witch:v1",
+        "villager:v1",
+        "seer:v3",
+        "wolf:v1"
+      ],
+      "candidate_lineup": [
+        "wolf:v2",
+        "villager:v1",
+        "witch:v1",
+        "villager:v1",
+        "seer:v3",
+        "wolf:v3"
+      ],
+      "baseline_winner": "wolf",
+      "candidate_winner": "wolf",
+      "baseline_win": 1,
+      "candidate_win": 1,
+      "baseline_truncated": false,
+      "candidate_truncated": false,
+      "truncated": false
+    },
+    {
+      "scope": "single",
+      "context": "rule",
+      "seed": 6728071346852914689,
+      "roles": [
+        "wolf",
+        "seer",
+        "wolf",
+        "witch",
+        "villager",
+        "villager"
+      ],
+      "targets": [
+        2
+      ],
+      "baseline_lineup": [
+        "wolf:rule",
+        "seer:rule",
+        "wolf:v1",
+        "witch:rule",
+        "villager:rule",
+        "villager:rule"
+      ],
+      "candidate_lineup": [
+        "wolf:rule",
+        "seer:rule",
+        "wolf:v3",
+        "witch:rule",
+        "villager:rule",
+        "villager:rule"
+      ],
+      "baseline_winner": "wolf",
+      "candidate_winner": "good",
+      "baseline_win": 1,
+      "candidate_win": 0,
+      "baseline_truncated": false,
+      "candidate_truncated": false,
+      "truncated": false
+    },
+    {
+      "scope": "single",
+      "context": "random",
+      "seed": 1129068498333589030,
+      "roles": [
+        "witch",
+        "wolf",
+        "wolf",
+        "villager",
+        "villager",
+        "seer"
+      ],
+      "targets": [
+        1
+      ],
+      "baseline_lineup": [
+        "witch:random",
+        "wolf:v1",
+        "wolf:random",
+        "villager:random",
+        "villager:random",
+        "seer:random"
+      ],
+      "candidate_lineup": [
+        "witch:random",
+        "wolf:v3",
+        "wolf:random",
+        "villager:random",
+        "villager:random",
+        "seer:random"
+      ],
+      "baseline_winner": "wolf",
+      "candidate_winner": "wolf",
+      "baseline_win": 1,
+      "candidate_win": 1,
+      "baseline_truncated": false,
+      "candidate_truncated": false,
+      "truncated": false
+    },
+    {
+      "scope": "all",
+      "context": "champions",
+      "seed": 9021118366803516145,
+      "roles": [
+        "wolf",
+        "seer",
+        "villager",
+        "villager",
+        "wolf",
+        "witch"
+      ],
+      "targets": [
+        0,
+        4
+      ],
+      "baseline_lineup": [
+        "wolf:v1",
+        "seer:v1",
+        "villager:v1",
+        "villager:v1",
+        "wolf:v1",
+        "witch:v1"
+      ],
+      "candidate_lineup": [
+        "wolf:v3",
+        "seer:v1",
+        "villager:v1",
+        "villager:v1",
+        "wolf:v3",
+        "witch:v1"
+      ],
+      "baseline_winner": "wolf",
+      "candidate_winner": "good",
+      "baseline_win": 1,
+      "candidate_win": 0,
+      "baseline_truncated": false,
+      "candidate_truncated": false,
+      "truncated": false
+    },
+    {
+      "scope": "all",
+      "context": "history",
+      "seed": 4470248781924771717,
+      "roles": [
+        "wolf",
+        "villager",
+        "seer",
+        "witch",
+        "villager",
+        "wolf"
+      ],
+      "targets": [
+        0,
+        5
+      ],
+      "baseline_lineup": [
+        "wolf:v1",
+        "villager:v1",
+        "seer:v3",
+        "witch:v1",
+        "villager:v1",
+        "wolf:v1"
+      ],
+      "candidate_lineup": [
+        "wolf:v3",
+        "villager:v1",
+        "seer:v3",
+        "witch:v1",
+        "villager:v1",
+        "wolf:v3"
+      ],
+      "baseline_winner": "good",
+      "candidate_winner": "good",
+      "baseline_win": 0,
+      "candidate_win": 0,
+      "baseline_truncated": false,
+      "candidate_truncated": false,
+      "truncated": false
+    },
+    {
+      "scope": "all",
+      "context": "rule",
+      "seed": 4462195634966403344,
+      "roles": [
+        "seer",
+        "wolf",
+        "witch",
+        "villager",
+        "wolf",
+        "villager"
+      ],
+      "targets": [
+        1,
+        4
+      ],
+      "baseline_lineup": [
+        "seer:rule",
+        "wolf:v1",
+        "witch:rule",
+        "villager:rule",
+        "wolf:v1",
+        "villager:rule"
+      ],
+      "candidate_lineup": [
+        "seer:rule",
+        "wolf:v3",
+        "witch:rule",
+        "villager:rule",
+        "wolf:v3",
+        "villager:rule"
+      ],
+      "baseline_winner": "good",
+      "candidate_winner": "good",
+      "baseline_win": 0,
+      "candidate_win": 0,
+      "baseline_truncated": false,
+      "candidate_truncated": false,
+      "truncated": false
+    },
+    {
+      "scope": "all",
+      "context": "random",
+      "seed": 4217262079773722132,
+      "roles": [
+        "witch",
+        "villager",
+        "wolf",
+        "wolf",
+        "seer",
+        "villager"
+      ],
+      "targets": [
+        2,
+        3
+      ],
+      "baseline_lineup": [
+        "witch:random",
+        "villager:random",
+        "wolf:v1",
+        "wolf:v1",
+        "seer:random",
+        "villager:random"
+      ],
+      "candidate_lineup": [
+        "witch:random",
+        "villager:random",
+        "wolf:v3",
+        "wolf:v3",
+        "seer:random",
+        "villager:random"
+      ],
+      "baseline_winner": "wolf",
+      "candidate_winner": "wolf",
+      "baseline_win": 1,
+      "candidate_win": 1,
+      "baseline_truncated": false,
+      "candidate_truncated": false,
+      "truncated": false
+    }
+  ],
+  "promoted": false,
+  "report": "evaluation/wolf-6bfc1f47cba0/report.json"
+}

@@ -1,0 +1,672 @@
+[
+  {
+    "encoder": "baseline",
+    "players": 6,
+    "history": [
+      {
+        "iteration": 1,
+        "outcomes": {
+          "good": 3
+        },
+        "completed": 3,
+        "truncated": 0,
+        "samples_by_role": {
+          "wolf": 38,
+          "witch": 20,
+          "seer": 17,
+          "villager": 26
+        },
+        "samples": 101,
+        "loss": 0.454351286093394,
+        "mean_reward": 0.24752475321292877
+      },
+      {
+        "iteration": 2,
+        "outcomes": {
+          "wolf": 2,
+          "good": 1
+        },
+        "completed": 3,
+        "truncated": 0,
+        "samples_by_role": {
+          "wolf": 12,
+          "witch": 13,
+          "seer": 14,
+          "villager": 7
+        },
+        "samples": 46,
+        "loss": 0.5199808875719706,
+        "mean_reward": -0.52173912525177
+      }
+    ],
+    "encoder_schema": {
+      "name": "v3_baseline",
+      "output_dim": 126,
+      "version": "1"
+    },
+    "weights_changed": true,
+    "encoder_weights_changed": false
+  },
+  {
+    "encoder": "language-v2",
+    "players": 6,
+    "history": [
+      {
+        "iteration": 1,
+        "outcomes": {
+          "wolf": 3
+        },
+        "completed": 3,
+        "truncated": 0,
+        "samples_by_role": {
+          "wolf": 28,
+          "witch": 17,
+          "seer": 13,
+          "villager": 14
+        },
+        "samples": 72,
+        "loss": 0.44432706634203595,
+        "mean_reward": -0.2222222238779068,
+        "encoder_counters": {
+          "cache_hits": 264,
+          "calls": 24,
+          "fallbacks": 0
+        }
+      },
+      {
+        "iteration": 2,
+        "outcomes": {
+          "wolf": 3
+        },
+        "completed": 3,
+        "truncated": 0,
+        "samples_by_role": {
+          "wolf": 8,
+          "witch": 8,
+          "seer": 5,
+          "villager": 6
+        },
+        "samples": 27,
+        "loss": 0.40260031819343567,
+        "mean_reward": -0.40740740299224854,
+        "encoder_counters": {
+          "cache_hits": 323,
+          "calls": 38,
+          "fallbacks": 0
+        }
+      }
+    ],
+    "encoder_schema": {
+      "failure": "raise",
+      "include_baseline": true,
+      "language_encoder_version": "rule-v2",
+      "language_schema": "a8d7abf5047c4d59",
+      "name": "language-v2",
+      "output_dim": 330,
+      "version": "1"
+    },
+    "weights_changed": true,
+    "encoder_weights_changed": false
+  },
+  {
+    "encoder": "example-sequence",
+    "players": 6,
+    "history": [
+      {
+        "iteration": 1,
+        "outcomes": {
+          "wolf": 3
+        },
+        "completed": 3,
+        "truncated": 0,
+        "samples_by_role": {
+          "wolf": 22,
+          "witch": 10,
+          "seer": 3,
+          "villager": 12
+        },
+        "samples": 47,
+        "loss": 0.453528771797816,
+        "mean_reward": -0.06382978707551956
+      },
+      {
+        "iteration": 2,
+        "outcomes": {
+          "wolf": 3
+        },
+        "completed": 3,
+        "truncated": 0,
+        "samples_by_role": {
+          "wolf": 12,
+          "witch": 17,
+          "seer": 13,
+          "villager": 9
+        },
+        "samples": 51,
+        "loss": 0.42391545573870343,
+        "mean_reward": -0.529411792755127
+      }
+    ],
+    "encoder_schema": {
+      "name": "sequence-example",
+      "output_dim": 21,
+      "version": "1"
+    },
+    "weights_changed": true,
+    "encoder_weights_changed": true
+  },
+  {
+    "encoder": "baseline",
+    "players": 9,
+    "history": [
+      {
+        "iteration": 1,
+        "outcomes": {
+          "wolf": 2,
+          "good": 1
+        },
+        "completed": 3,
+        "truncated": 0,
+        "samples_by_role": {
+          "wolf": 39,
+          "witch": 20,
+          "seer": 18,
+          "villager": 33,
+          "hunter": 15
+        },
+        "samples": 125,
+        "loss": 0.4474214017391205,
+        "mean_reward": -0.13600000739097595
+      },
+      {
+        "iteration": 2,
+        "outcomes": {
+          "wolf": 3
+        },
+        "completed": 3,
+        "truncated": 0,
+        "samples_by_role": {
+          "wolf": 64,
+          "witch": 29,
+          "villager": 21,
+          "seer": 12,
+          "hunter": 13
+        },
+        "samples": 139,
+        "loss": 0.4414702852567037,
+        "mean_reward": -0.0791366919875145
+      }
+    ],
+    "encoder_schema": {
+      "name": "v3_baseline",
+      "output_dim": 162,
+      "version": "1"
+    },
+    "weights_changed": true,
+    "encoder_weights_changed": false
+  },
+  {
+    "encoder": "language-v2",
+    "players": 9,
+    "history": [
+      {
+        "iteration": 1,
+        "outcomes": {
+          "wolf": 2,
+          "good": 1
+        },
+        "completed": 3,
+        "truncated": 0,
+        "samples_by_role": {
+          "wolf": 53,
+          "witch": 26,
+          "seer": 16,
+          "villager": 28,
+          "hunter": 15
+        },
+        "samples": 138,
+        "loss": 0.4456641376018524,
+        "mean_reward": -0.21739129722118378,
+        "encoder_counters": {
+          "cache_hits": 1240,
+          "calls": 55,
+          "fallbacks": 0
+        }
+      },
+      {
+        "iteration": 2,
+        "outcomes": {
+          "wolf": 3
+        },
+        "completed": 3,
+        "truncated": 0,
+        "samples_by_role": {
+          "wolf": 50,
+          "witch": 20,
+          "villager": 7,
+          "seer": 15,
+          "hunter": 10
+        },
+        "samples": 102,
+        "loss": 0.44467730323473614,
+        "mean_reward": -0.019607843831181526,
+        "encoder_counters": {
+          "cache_hits": 2018,
+          "calls": 96,
+          "fallbacks": 0
+        }
+      }
+    ],
+    "encoder_schema": {
+      "failure": "raise",
+      "include_baseline": true,
+      "language_encoder_version": "rule-v2",
+      "language_schema": "693f14bfe9ba884b",
+      "name": "language-v2",
+      "output_dim": 468,
+      "version": "1"
+    },
+    "weights_changed": true,
+    "encoder_weights_changed": false
+  },
+  {
+    "encoder": "example-sequence",
+    "players": 9,
+    "history": [
+      {
+        "iteration": 1,
+        "outcomes": {
+          "wolf": 2,
+          "good": 1
+        },
+        "completed": 3,
+        "truncated": 0,
+        "samples_by_role": {
+          "wolf": 58,
+          "witch": 44,
+          "seer": 13,
+          "villager": 35,
+          "hunter": 24
+        },
+        "samples": 174,
+        "loss": 0.46775757273038227,
+        "mean_reward": -0.12643678486347198
+      },
+      {
+        "iteration": 2,
+        "outcomes": {
+          "good": 1,
+          "wolf": 2
+        },
+        "completed": 3,
+        "truncated": 0,
+        "samples_by_role": {
+          "wolf": 79,
+          "witch": 25,
+          "villager": 15,
+          "seer": 8,
+          "hunter": 12
+        },
+        "samples": 139,
+        "loss": 0.4636951784292857,
+        "mean_reward": -0.050359711050987244
+      }
+    ],
+    "encoder_schema": {
+      "name": "sequence-example",
+      "output_dim": 21,
+      "version": "1"
+    },
+    "weights_changed": true,
+    "encoder_weights_changed": true
+  },
+  {
+    "encoder": "baseline",
+    "players": 12,
+    "history": [
+      {
+        "iteration": 1,
+        "outcomes": {
+          "wolf": 2,
+          "good": 1
+        },
+        "completed": 3,
+        "truncated": 0,
+        "samples_by_role": {
+          "guard": 26,
+          "wolf": 107,
+          "witch": 25,
+          "seer": 34,
+          "villager": 50,
+          "hunter": 16
+        },
+        "samples": 258,
+        "loss": 0.38738549252351123,
+        "mean_reward": -0.06201550364494324
+      },
+      {
+        "iteration": 2,
+        "outcomes": {
+          "good": 1,
+          "wolf": 2
+        },
+        "completed": 3,
+        "truncated": 0,
+        "samples_by_role": {
+          "guard": 17,
+          "wolf": 117,
+          "witch": 36,
+          "hunter": 30,
+          "villager": 65,
+          "seer": 31
+        },
+        "samples": 296,
+        "loss": 0.4496666019161542,
+        "mean_reward": -0.10810811072587967
+      }
+    ],
+    "encoder_schema": {
+      "name": "v3_baseline",
+      "output_dim": 198,
+      "version": "1"
+    },
+    "weights_changed": true,
+    "encoder_weights_changed": false
+  },
+  {
+    "encoder": "language-v2",
+    "players": 12,
+    "history": [
+      {
+        "iteration": 1,
+        "outcomes": {
+          "wolf": 2,
+          "good": 1
+        },
+        "completed": 3,
+        "truncated": 0,
+        "samples_by_role": {
+          "guard": 21,
+          "wolf": 112,
+          "witch": 15,
+          "seer": 13,
+          "villager": 37,
+          "hunter": 19
+        },
+        "samples": 217,
+        "loss": 0.45695245265960693,
+        "mean_reward": -0.06912442296743393,
+        "encoder_counters": {
+          "cache_hits": 3827,
+          "calls": 107,
+          "fallbacks": 0
+        }
+      },
+      {
+        "iteration": 2,
+        "outcomes": {
+          "wolf": 3
+        },
+        "completed": 3,
+        "truncated": 0,
+        "samples_by_role": {
+          "guard": 20,
+          "wolf": 90,
+          "witch": 41,
+          "hunter": 22,
+          "villager": 47,
+          "seer": 23
+        },
+        "samples": 243,
+        "loss": 0.426320880651474,
+        "mean_reward": -0.25925925374031067,
+        "encoder_counters": {
+          "cache_hits": 8480,
+          "calls": 216,
+          "fallbacks": 0
+        }
+      }
+    ],
+    "encoder_schema": {
+      "failure": "raise",
+      "include_baseline": true,
+      "language_encoder_version": "rule-v2",
+      "language_schema": "714f528d0e35fd3e",
+      "name": "language-v2",
+      "output_dim": 606,
+      "version": "1"
+    },
+    "weights_changed": true,
+    "encoder_weights_changed": false
+  },
+  {
+    "encoder": "example-sequence",
+    "players": 12,
+    "history": [
+      {
+        "iteration": 1,
+        "outcomes": {
+          "wolf": 2,
+          "good": 1
+        },
+        "completed": 3,
+        "truncated": 0,
+        "samples_by_role": {
+          "guard": 33,
+          "wolf": 94,
+          "witch": 17,
+          "seer": 22,
+          "villager": 49,
+          "hunter": 18
+        },
+        "samples": 233,
+        "loss": 0.45691701769828796,
+        "mean_reward": -0.16738197207450867
+      },
+      {
+        "iteration": 2,
+        "outcomes": {
+          "wolf": 2,
+          "good": 1
+        },
+        "completed": 3,
+        "truncated": 0,
+        "samples_by_role": {
+          "guard": 18,
+          "wolf": 92,
+          "witch": 16,
+          "villager": 42,
+          "hunter": 27,
+          "seer": 36
+        },
+        "samples": 231,
+        "loss": 0.46042577425638836,
+        "mean_reward": -0.021645022556185722
+      }
+    ],
+    "encoder_schema": {
+      "name": "sequence-example",
+      "output_dim": 21,
+      "version": "1"
+    },
+    "weights_changed": true,
+    "encoder_weights_changed": true
+  },
+  {
+    "encoder": "baseline",
+    "players": 15,
+    "history": [
+      {
+        "iteration": 1,
+        "outcomes": {
+          "wolf": 2,
+          "good": 1
+        },
+        "completed": 3,
+        "truncated": 0,
+        "samples_by_role": {
+          "guard": 45,
+          "wolf": 148,
+          "witch": 66,
+          "seer": 59,
+          "hunter": 32,
+          "villager": 65,
+          "idiot": 18
+        },
+        "samples": 433,
+        "loss": 0.40507898728052777,
+        "mean_reward": -0.2933025360107422
+      },
+      {
+        "iteration": 2,
+        "outcomes": {
+          "wolf": 3
+        },
+        "completed": 3,
+        "truncated": 0,
+        "samples_by_role": {
+          "guard": 33,
+          "wolf": 149,
+          "seer": 39,
+          "hunter": 25,
+          "villager": 86,
+          "idiot": 17,
+          "witch": 22
+        },
+        "samples": 371,
+        "loss": 0.42789046963055927,
+        "mean_reward": -0.1967654973268509
+      }
+    ],
+    "encoder_schema": {
+      "name": "v3_baseline",
+      "output_dim": 234,
+      "version": "1"
+    },
+    "weights_changed": true,
+    "encoder_weights_changed": false
+  },
+  {
+    "encoder": "language-v2",
+    "players": 15,
+    "history": [
+      {
+        "iteration": 1,
+        "outcomes": {
+          "wolf": 3
+        },
+        "completed": 3,
+        "truncated": 0,
+        "samples_by_role": {
+          "guard": 28,
+          "wolf": 151,
+          "witch": 23,
+          "seer": 65,
+          "villager": 70,
+          "hunter": 39,
+          "idiot": 18
+        },
+        "samples": 394,
+        "loss": 0.37949536740779877,
+        "mean_reward": -0.23350253701210022,
+        "encoder_counters": {
+          "cache_hits": 12209,
+          "calls": 201,
+          "fallbacks": 0
+        }
+      },
+      {
+        "iteration": 2,
+        "outcomes": {
+          "good": 1,
+          "wolf": 2
+        },
+        "completed": 3,
+        "truncated": 0,
+        "samples_by_role": {
+          "guard": 36,
+          "wolf": 180,
+          "seer": 51,
+          "hunter": 35,
+          "villager": 85,
+          "idiot": 23,
+          "witch": 22
+        },
+        "samples": 432,
+        "loss": 0.47234587371349335,
+        "mean_reward": 0.07407407462596893,
+        "encoder_counters": {
+          "cache_hits": 26622,
+          "calls": 389,
+          "fallbacks": 0
+        }
+      }
+    ],
+    "encoder_schema": {
+      "failure": "raise",
+      "include_baseline": true,
+      "language_encoder_version": "rule-v2",
+      "language_schema": "a1f602d478d46b55",
+      "name": "language-v2",
+      "output_dim": 744,
+      "version": "1"
+    },
+    "weights_changed": true,
+    "encoder_weights_changed": false
+  },
+  {
+    "encoder": "example-sequence",
+    "players": 15,
+    "history": [
+      {
+        "iteration": 1,
+        "outcomes": {
+          "good": 1,
+          "wolf": 2
+        },
+        "completed": 3,
+        "truncated": 0,
+        "samples_by_role": {
+          "guard": 31,
+          "wolf": 184,
+          "witch": 68,
+          "seer": 71,
+          "villager": 100,
+          "idiot": 25,
+          "hunter": 27
+        },
+        "samples": 506,
+        "loss": 0.455925390124321,
+        "mean_reward": 0.12648221850395203
+      },
+      {
+        "iteration": 2,
+        "outcomes": {
+          "wolf": 2,
+          "good": 1
+        },
+        "completed": 3,
+        "truncated": 0,
+        "samples_by_role": {
+          "guard": 14,
+          "wolf": 117,
+          "seer": 59,
+          "villager": 76,
+          "idiot": 10,
+          "hunter": 32,
+          "witch": 18
+        },
+        "samples": 326,
+        "loss": 0.469581459959348,
+        "mean_reward": 0.030674846842885017
+      }
+    ],
+    "encoder_schema": {
+      "name": "sequence-example",
+      "output_dim": 21,
+      "version": "1"
+    },
+    "weights_changed": true,
+    "encoder_weights_changed": true
+  }
+]

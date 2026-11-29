@@ -1,0 +1,35 @@
+{
+  "role": "seer",
+  "parent": "seer:v1",
+  "encoder": "baseline",
+  "encoder_config": {},
+  "decoder": "intent-zh-v1",
+  "network": "mlp-v1",
+  "hidden": 32,
+  "headless_protocol": "headless_no_retract_v1",
+  "scope": "single",
+  "iterations": 2,
+  "games_per_iter": 6,
+  "seed": 41117,
+  "lr": 0.0003,
+  "ppo_epochs": 1,
+  "batch_size": 64,
+  "device": "cpu",
+  "warm_start": false,
+  "snapshot": {
+    "champions": {
+      "hunter": "hunter:v1",
+      "seer": "seer:v1",
+      "villager": "villager:v1",
+      "witch": "witch:v1",
+      "wolf": "wolf:v1"
+    },
+    "history": {
+      "hunter": [],
+      "seer": [],
+      "villager": [],
+      "witch": [],
+      "wolf": []
+    }
+  }
+}

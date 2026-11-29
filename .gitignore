@@ -63,3 +63,7 @@ Thumbs.db
 # ---- playwright-cli 调试产物（截图 / DOM 快照），不是代码（2026-10-27 误提交过一次）----
 .playwright-cli/
 
+
+# ---- Headless training runtime outputs ----
+/results/headless/
+.venv-headless/

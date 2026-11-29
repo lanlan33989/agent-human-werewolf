@@ -1,0 +1,631 @@
+{
+  "status": "gate_a_not_passed",
+  "upstream_repository": "lanlan33989/agent-human-werewolf",
+  "upstream_commit": "15a8ebb63f80b4270d7f66679da48d3ae9f8f112",
+  "private_repository": "vanadiumD/agent-human-werewolf",
+  "private_main_commit": "15a8ebb63f80b4270d7f66679da48d3ae9f8f112",
+  "pushed": false,
+  "formal_training_started": false,
+  "rules_frozen": false,
+  "environment": {
+    "os": "Windows",
+    "python": "3.11.6",
+    "open_spiel": "2.0.2",
+    "torch": "2.7.1+cu118"
+  },
+  "sha256": {
+    "engine.py": {
+      "local": "168447bd5dad426f74aa6f2746b7934fb48c022f8823cacea67bc97f419cb48e",
+      "upstream": "168447bd5dad426f74aa6f2746b7934fb48c022f8823cacea67bc97f419cb48e",
+      "matched": true
+    },
+    "night_script.py": {
+      "local": "afe326f525e17e9d1d2d6075cc929ed93051349e722596999fcef8adf81873eb",
+      "upstream": "afe326f525e17e9d1d2d6075cc929ed93051349e722596999fcef8adf81873eb",
+      "matched": true
+    },
+    "night_driver.py": {
+      "local": "f18bdcdf5d7bb07ebfb485c6659d986245016e72ba10a5b7ba6ffd5eeb99fbbf",
+      "upstream": "f18bdcdf5d7bb07ebfb485c6659d986245016e72ba10a5b7ba6ffd5eeb99fbbf",
+      "matched": true
+    },
+    "steps.py": {
+      "local": "e25f301baae14915294081b07b21cd72f23ad8a6d058966e146eac2512be13da",
+      "upstream": "e25f301baae14915294081b07b21cd72f23ad8a6d058966e146eac2512be13da",
+      "matched": true
+    },
+    "game_api.py": {
+      "local": "66528b5a4968c30beac33f050e7f8ccef006c9155c3db5c416618bbfcafe3977",
+      "upstream": "66528b5a4968c30beac33f050e7f8ccef006c9155c3db5c416618bbfcafe3977",
+      "matched": true
+    },
+    "metrics.py": {
+      "local": "55cf1016739e6cbbf58c08deacaf94275191cad670eb6778dfa87b5f44deff73",
+      "upstream": "55cf1016739e6cbbf58c08deacaf94275191cad670eb6778dfa87b5f44deff73",
+      "matched": true
+    },
+    "full_train/env.py": {
+      "local": "16b32a2470b1ed787a8a30e43aeb805b45965812323533f11da9c74ddd879371",
+      "upstream": null,
+      "matched": null
+    },
+    "full_train/actions.py": {
+      "local": "7f119da822e8c2a08c361f3bd7a74d585da58cd2999d7affbf3b00454c59a25c",
+      "upstream": null,
+      "matched": null
+    },
+    "werewolf_spiel/game.py": {
+      "local": "677eacd9e303efecf3d9e82a65ad5cd8e25fde74f40c23764f6f80d0bc6bd4ff",
+      "upstream": null,
+      "matched": null
+    }
+  },
+  "tests": {
+    "pytest_passed": 70,
+    "upstream_engine_passed": 147,
+    "upstream_rules_passed": 16,
+    "upstream_metrics_passed": 29,
+    "upstream_agents_passed": 129
+  },
+  "random_gate": {
+    "seed_first": 101,
+    "seed_step": 7919,
+    "api_check": true,
+    "cases": {
+      "6": {
+        "players": 6,
+        "episodes": 100,
+        "winners": {
+          "good": 38,
+          "wolf": 62
+        },
+        "truncated": 0,
+        "avg_round": 1.98,
+        "avg_moves": 37.88,
+        "example_roles": {
+          "witch": 1,
+          "seer": 1,
+          "wolf": 2,
+          "villager": 2
+        }
+      },
+      "9": {
+        "players": 9,
+        "episodes": 100,
+        "winners": {
+          "wolf": 64,
+          "good": 36
+        },
+        "truncated": 0,
+        "avg_round": 2.66,
+        "avg_moves": 70.55,
+        "example_roles": {
+          "witch": 1,
+          "seer": 1,
+          "wolf": 3,
+          "villager": 3,
+          "hunter": 1
+        }
+      },
+      "12": {
+        "players": 12,
+        "episodes": 100,
+        "winners": {
+          "good": 29,
+          "wolf": 71
+        },
+        "truncated": 0,
+        "avg_round": 4.12,
+        "avg_moves": 133.45,
+        "example_roles": {
+          "villager": 4,
+          "seer": 1,
+          "wolf": 4,
+          "witch": 1,
+          "hunter": 1,
+          "guard": 1
+        }
+      },
+      "15": {
+        "players": 15,
+        "episodes": 100,
+        "winners": {
+          "wolf": 65,
+          "good": 35
+        },
+        "truncated": 0,
+        "avg_round": 5.65,
+        "avg_moves": 209.13,
+        "example_roles": {
+          "villager": 5,
+          "idiot": 1,
+          "wolf": 5,
+          "witch": 1,
+          "hunter": 1,
+          "seer": 1,
+          "guard": 1
+        }
+      }
+    }
+  },
+  "mixed_gate": {
+    "base_seed": 20261129,
+    "max_rounds": 14,
+    "cases": {
+      "6": {
+        "episodes": 100,
+        "first_seed": 26261129,
+        "winners": {
+          "good": 21,
+          "wolf": 79
+        },
+        "roles": [
+          "seer",
+          "villager",
+          "witch",
+          "wolf"
+        ],
+        "failures": []
+      },
+      "9": {
+        "episodes": 100,
+        "first_seed": 29261129,
+        "winners": {
+          "wolf": 77,
+          "good": 23
+        },
+        "roles": [
+          "hunter",
+          "seer",
+          "villager",
+          "witch",
+          "wolf"
+        ],
+        "failures": []
+      },
+      "12": {
+        "episodes": 100,
+        "first_seed": 32261129,
+        "winners": {
+          "wolf": 82,
+          "good": 18
+        },
+        "roles": [
+          "guard",
+          "hunter",
+          "seer",
+          "villager",
+          "witch",
+          "wolf"
+        ],
+        "failures": []
+      },
+      "15": {
+        "episodes": 100,
+        "first_seed": 35261129,
+        "winners": {
+          "wolf": 83,
+          "good": 15
+        },
+        "roles": [
+          "guard",
+          "hunter",
+          "idiot",
+          "seer",
+          "villager",
+          "witch",
+          "wolf"
+        ],
+        "failures": [
+          {
+            "seed": 35261157,
+            "type": "truncated"
+          },
+          {
+            "seed": 35261205,
+            "type": "truncated"
+          }
+        ]
+      }
+    },
+    "replays": {
+      "cap_14_index_28": {
+        "episodes": 1,
+        "max_rounds": 14,
+        "first_seed": 35261157,
+        "winners": {},
+        "roles": [],
+        "failures": [
+          {
+            "seed": 35261157,
+            "index": 28,
+            "type": "truncated",
+            "round": 15,
+            "decisions": 280
+          }
+        ]
+      },
+      "cap_14_index_76": {
+        "episodes": 1,
+        "max_rounds": 14,
+        "first_seed": 35261205,
+        "winners": {},
+        "roles": [],
+        "failures": [
+          {
+            "seed": 35261205,
+            "index": 76,
+            "type": "truncated",
+            "round": 15,
+            "decisions": 360
+          }
+        ]
+      },
+      "cap_28_index_28": {
+        "episodes": 1,
+        "max_rounds": 28,
+        "first_seed": 35261157,
+        "winners": {},
+        "roles": [],
+        "failures": [
+          {
+            "seed": 35261157,
+            "index": 28,
+            "type": "truncated",
+            "round": 29,
+            "decisions": 409
+          }
+        ]
+      },
+      "cap_28_index_76": {
+        "episodes": 1,
+        "max_rounds": 28,
+        "first_seed": 35261205,
+        "winners": {
+          "good": 1
+        },
+        "roles": [
+          "guard",
+          "hunter",
+          "idiot",
+          "seer",
+          "villager",
+          "witch",
+          "wolf"
+        ],
+        "failures": []
+      }
+    }
+  },
+  "seer_trace": {
+    "upstream_commit": "15a8ebb63f80b4270d7f66679da48d3ae9f8f112",
+    "seed": 17,
+    "cases": {
+      "confirm": {
+        "differences": [
+          "after_pick"
+        ],
+        "upstream": {
+          "roles": [
+            "wolf",
+            "villager",
+            "wolf",
+            "witch",
+            "seer",
+            "villager"
+          ],
+          "seer": 4,
+          "targets": [
+            0,
+            1
+          ],
+          "after_pick": [
+            null,
+            null,
+            null,
+            null,
+            {
+              "0": true
+            },
+            null
+          ],
+          "after_release": [
+            null,
+            null,
+            null,
+            null,
+            {
+              "0": true
+            },
+            null
+          ],
+          "settlement": {
+            "kill": -1,
+            "investigate": 0
+          }
+        },
+        "headless": {
+          "roles": [
+            "wolf",
+            "villager",
+            "wolf",
+            "witch",
+            "seer",
+            "villager"
+          ],
+          "seer": 4,
+          "targets": [
+            0,
+            1
+          ],
+          "after_pick": [
+            null,
+            null,
+            null,
+            null,
+            {},
+            null
+          ],
+          "after_release": [
+            null,
+            null,
+            null,
+            null,
+            {
+              "0": true
+            },
+            null
+          ],
+          "settlement": {
+            "kill": -1,
+            "investigate": 0
+          }
+        }
+      },
+      "retarget": {
+        "differences": [
+          "after_pick",
+          "after_release"
+        ],
+        "upstream": {
+          "roles": [
+            "wolf",
+            "villager",
+            "wolf",
+            "witch",
+            "seer",
+            "villager"
+          ],
+          "seer": 4,
+          "targets": [
+            0,
+            1
+          ],
+          "after_pick": [
+            null,
+            null,
+            null,
+            null,
+            {
+              "0": true
+            },
+            null
+          ],
+          "after_release": [
+            null,
+            null,
+            null,
+            null,
+            {
+              "0": true,
+              "1": false
+            },
+            null
+          ],
+          "settlement": {
+            "kill": -1,
+            "investigate": 1
+          }
+        },
+        "headless": {
+          "roles": [
+            "wolf",
+            "villager",
+            "wolf",
+            "witch",
+            "seer",
+            "villager"
+          ],
+          "seer": 4,
+          "targets": [
+            0,
+            1
+          ],
+          "after_pick": [
+            null,
+            null,
+            null,
+            null,
+            {},
+            null
+          ],
+          "after_release": [
+            null,
+            null,
+            null,
+            null,
+            {
+              "1": false
+            },
+            null
+          ],
+          "settlement": {
+            "kill": -1,
+            "investigate": 1
+          }
+        }
+      },
+      "timeout": {
+        "differences": [
+          "after_pick"
+        ],
+        "upstream": {
+          "roles": [
+            "wolf",
+            "villager",
+            "wolf",
+            "witch",
+            "seer",
+            "villager"
+          ],
+          "seer": 4,
+          "targets": [
+            0,
+            1
+          ],
+          "after_pick": [
+            null,
+            null,
+            null,
+            null,
+            {
+              "0": true
+            },
+            null
+          ],
+          "after_release": [
+            null,
+            null,
+            null,
+            null,
+            {
+              "0": true
+            },
+            null
+          ],
+          "settlement": {
+            "kill": -1,
+            "investigate": 0
+          }
+        },
+        "headless": {
+          "roles": [
+            "wolf",
+            "villager",
+            "wolf",
+            "witch",
+            "seer",
+            "villager"
+          ],
+          "seer": 4,
+          "targets": [
+            0,
+            1
+          ],
+          "after_pick": [
+            null,
+            null,
+            null,
+            null,
+            {},
+            null
+          ],
+          "after_release": [
+            null,
+            null,
+            null,
+            null,
+            {
+              "0": true
+            },
+            null
+          ],
+          "settlement": {
+            "kill": -1,
+            "investigate": 0
+          }
+        }
+      },
+      "clear": {
+        "differences": [
+          "after_pick",
+          "after_release"
+        ],
+        "upstream": {
+          "roles": [
+            "wolf",
+            "villager",
+            "wolf",
+            "witch",
+            "seer",
+            "villager"
+          ],
+          "seer": 4,
+          "targets": [
+            0,
+            1
+          ],
+          "after_pick": [
+            null,
+            null,
+            null,
+            null,
+            {
+              "0": true
+            },
+            null
+          ],
+          "after_release": [
+            null,
+            null,
+            null,
+            null,
+            {
+              "0": true
+            },
+            null
+          ],
+          "settlement": {
+            "kill": -1,
+            "investigate": -1
+          }
+        },
+        "headless": {
+          "roles": [
+            "wolf",
+            "villager",
+            "wolf",
+            "witch",
+            "seer",
+            "villager"
+          ],
+          "seer": 4,
+          "targets": [
+            0,
+            1
+          ],
+          "after_pick": [
+            null,
+            null,
+            null,
+            null,
+            {},
+            null
+          ],
+          "after_release": [
+            null,
+            null,
+            null,
+            null,
+            {},
+            null
+          ],
+          "settlement": {
+            "kill": -1,
+            "investigate": -1
+          }
+        }
+      }
+    }
+  }
+}
