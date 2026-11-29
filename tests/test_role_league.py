@@ -41,7 +41,7 @@ def test_board_role_registry_and_mixed_match(tmp_path, players):
         run_match(game, seed=1000 + players, roles=roles, lineup=lineup)
 
 
-@pytest.mark.parametrize("decoder", ["template-v2", "intent-zh-v1"])
+@pytest.mark.parametrize("decoder", ["template-v2", "intent-zh-v1", "concise-zh-v1", "dialogue-zh-v1"])
 def test_decoder_commits_and_state_replay(decoder):
     game = make_game(6, speech_decoders=[decoder] * 6)
     state = game.new_initial_state()
@@ -119,6 +119,28 @@ def test_targeted_real_training_and_version_pairing(tmp_path):
         f.write(b"tampered")
     with pytest.raises(ValueError, match="checksum"):
         EngineLoader(reloaded).load("seer:v2")
+
+
+def test_belief_auxiliary_updates_and_saved_scenarios_replay(tmp_path):
+    from role_league.comparison import compare_versions
+
+    registry = EngineRegistry.initialize(tmp_path, 6)
+    train = train_candidate(registry, 'seer', encoder='belief-attention-v1',
+                            encoder_config={'dim': 16}, belief_coef=.1, count_coef=.02,
+                            imitation_coef=.2,
+                            hidden=16, iterations=1, games_per_iter=3, ppo_epochs=1)
+    assert train['metrics']['encoder_weights_changed']
+    rows = json.loads((tmp_path / train['metrics']['run'] / 'training_log.json').read_text())
+    assert 0 < rows[0]['belief_nll'] and rows[0]['belief_brier'] >= 0
+    assert rows[0]['imitation_loss'] > 0
+    ids = [registry.champion('seer'), train['candidate']]
+    first = compare_versions(registry, ids, pairs=4, seed=8904)
+    new = registry.register('seer', kind='random', decoder='concise-zh-v1')
+    second = compare_versions(registry, [*ids, new], scenario_file=tmp_path / first['scenario_file'])
+    assert first['comparisons'][0] == second['comparisons'][0]
+    assert [row['id'] for row in first['outcomes']] == [row['id'] for row in second['outcomes']]
+    assert json.loads((tmp_path / first['scenario_file']).read_text()) == json.loads(
+        (tmp_path / second['scenario_file']).read_text())
 
 
 def test_multi_seat_pair_and_custom_factory(tmp_path):

@@ -1,0 +1,697 @@
+{
+  "seer": {
+    "rule": {
+      "outcomes": {
+        "games": 200,
+        "wins": 30,
+        "wins_champions": 2,
+        "wins_only_over_rule": 0,
+        "losses_only_to_rule": 0,
+        "wins_only_over_target_model": 17,
+        "losses_only_to_target_model": 9,
+        "wins_history": 6,
+        "wins_rule": 1,
+        "wins_random": 21
+      },
+      "actions": {
+        "seer_pick": 381,
+        "discuss": 313,
+        "vote": 351,
+        "settled_nights": 473,
+        "settled_friendly": 67,
+        "seer_self": 49,
+        "seer_new_wolf": 128,
+        "vote_verified_available": 108,
+        "vote_verified_chosen": 108,
+        "lastword": 56,
+        "settled_empty": 9
+      },
+      "normalized_entropy": null
+    },
+    "event": {
+      "outcomes": {
+        "games": 200,
+        "wins": 22,
+        "wins_champions": 2,
+        "wins_only_over_rule": 9,
+        "losses_only_to_rule": 17,
+        "wins_only_over_target_model": 0,
+        "losses_only_to_target_model": 0,
+        "wins_history": 4,
+        "wins_rule": 1,
+        "wins_random": 15
+      },
+      "actions": {
+        "seer_pick": 387,
+        "seer_new_wolf": 95,
+        "discuss": 313,
+        "vote": 341,
+        "vote_verified_available": 80,
+        "vote_verified_chosen": 8,
+        "seer_repeat": 16,
+        "settled_nights": 481,
+        "settled_friendly": 72,
+        "seer_skip": 45,
+        "settled_empty": 11,
+        "lastword": 53,
+        "seer_self": 53
+      },
+      "normalized_entropy": 0.994733013058924
+    },
+    "event-imitation": {
+      "outcomes": {
+        "games": 200,
+        "wins": 23,
+        "wins_champions": 2,
+        "wins_only_over_rule": 10,
+        "losses_only_to_rule": 17,
+        "wins_only_over_target_model": 1,
+        "losses_only_to_target_model": 0,
+        "wins_history": 4,
+        "wins_rule": 1,
+        "wins_random": 16
+      },
+      "actions": {
+        "seer_pick": 386,
+        "seer_new_wolf": 95,
+        "discuss": 312,
+        "vote": 339,
+        "vote_verified_available": 80,
+        "vote_verified_chosen": 8,
+        "seer_repeat": 16,
+        "settled_nights": 482,
+        "settled_friendly": 74,
+        "seer_skip": 45,
+        "settled_empty": 11,
+        "lastword": 53,
+        "seer_self": 52
+      },
+      "normalized_entropy": 0.9949590432757605
+    },
+    "untrained": {
+      "outcomes": {
+        "games": 200,
+        "wins": 23,
+        "wins_champions": 2,
+        "wins_only_over_rule": 10,
+        "losses_only_to_rule": 17,
+        "wins_only_over_target_model": 2,
+        "losses_only_to_target_model": 1,
+        "wins_history": 3,
+        "wins_rule": 1,
+        "wins_random": 17
+      },
+      "actions": {
+        "seer_pick": 387,
+        "seer_new_wolf": 91,
+        "discuss": 315,
+        "vote": 345,
+        "vote_verified_available": 76,
+        "vote_verified_chosen": 8,
+        "seer_repeat": 19,
+        "settled_nights": 486,
+        "settled_friendly": 77,
+        "seer_skip": 43,
+        "settled_empty": 10,
+        "lastword": 56,
+        "seer_self": 52
+      },
+      "normalized_entropy": 0.9976289763092929
+    },
+    "night-rule": {
+      "outcomes": {
+        "games": 200,
+        "wins": 22,
+        "wins_champions": 2,
+        "wins_only_over_rule": 9,
+        "losses_only_to_rule": 17,
+        "wins_only_over_target_model": 0,
+        "losses_only_to_target_model": 0,
+        "wins_history": 4,
+        "wins_rule": 1,
+        "wins_random": 15
+      },
+      "actions": {
+        "seer_pick": 387,
+        "discuss": 315,
+        "vote": 342,
+        "seer_new_wolf": 136,
+        "settled_nights": 482,
+        "settled_friendly": 72,
+        "vote_verified_available": 110,
+        "vote_verified_chosen": 11,
+        "seer_self": 55,
+        "lastword": 54,
+        "settled_empty": 11
+      },
+      "normalized_entropy": null
+    },
+    "vote-rule": {
+      "outcomes": {
+        "games": 200,
+        "wins": 26,
+        "wins_champions": 2,
+        "wins_only_over_rule": 1,
+        "losses_only_to_rule": 5,
+        "wins_only_over_target_model": 14,
+        "losses_only_to_target_model": 10,
+        "wins_history": 5,
+        "wins_rule": 1,
+        "wins_random": 18
+      },
+      "actions": {
+        "seer_pick": 393,
+        "seer_new_wolf": 99,
+        "discuss": 317,
+        "vote": 352,
+        "vote_verified_available": 85,
+        "vote_verified_chosen": 85,
+        "seer_repeat": 14,
+        "settled_nights": 486,
+        "settled_friendly": 71,
+        "seer_skip": 50,
+        "seer_self": 47,
+        "lastword": 58,
+        "settled_empty": 8
+      },
+      "normalized_entropy": null
+    },
+    "night-and-vote-rule": {
+      "outcomes": {
+        "games": 200,
+        "wins": 30,
+        "wins_champions": 2,
+        "wins_only_over_rule": 0,
+        "losses_only_to_rule": 0,
+        "wins_only_over_target_model": 17,
+        "losses_only_to_target_model": 9,
+        "wins_history": 6,
+        "wins_rule": 1,
+        "wins_random": 21
+      },
+      "actions": {
+        "seer_pick": 381,
+        "discuss": 313,
+        "vote": 351,
+        "settled_nights": 473,
+        "settled_friendly": 67,
+        "seer_self": 49,
+        "seer_new_wolf": 128,
+        "vote_verified_available": 108,
+        "vote_verified_chosen": 108,
+        "lastword": 56,
+        "settled_empty": 9
+      },
+      "normalized_entropy": null
+    }
+  },
+  "wolf_single": {
+    "rule": {
+      "outcomes": {
+        "games": 48,
+        "wins": 45,
+        "wins_champions": 12,
+        "wins_only_over_rule": 0,
+        "losses_only_to_rule": 0,
+        "wins_only_over_target_model": 10,
+        "losses_only_to_target_model": 1,
+        "wins_history": 11,
+        "wins_rule": 12,
+        "wins_random": 10
+      },
+      "actions": {
+        "wolf_pick": 92,
+        "wolf_finalize": 91,
+        "confirmed": 73,
+        "discuss": 71,
+        "vote": 91,
+        "settled_nights": 111,
+        "lastword": 7,
+        "settled_friendly": 10,
+        "wolf_finalize_friendly": 4,
+        "wolf_finalize_empty": 2,
+        "settled_empty": 2
+      },
+      "normalized_entropy": null
+    },
+    "attention": {
+      "outcomes": {
+        "games": 48,
+        "wins": 36,
+        "wins_champions": 7,
+        "wins_only_over_rule": 1,
+        "losses_only_to_rule": 10,
+        "wins_only_over_target_model": 0,
+        "losses_only_to_target_model": 0,
+        "wins_history": 10,
+        "wins_rule": 11,
+        "wins_random": 8
+      },
+      "actions": {
+        "wolf_pick": 108,
+        "wolf_finalize": 103,
+        "discuss": 91,
+        "vote": 103,
+        "settled_nights": 128,
+        "settled_friendly": 25,
+        "wolf_pick_friendly": 32,
+        "wolf_finalize_friendly": 34,
+        "vote_friendly": 38,
+        "wolf_pick_empty": 8,
+        "confirmed": 16,
+        "wolf_finalize_empty": 12,
+        "vote_empty": 12,
+        "lastword": 8,
+        "settled_empty": 3
+      },
+      "normalized_entropy": 0.9965549008987271
+    },
+    "mlp": {
+      "outcomes": {
+        "games": 48,
+        "wins": 36,
+        "wins_champions": 7,
+        "wins_only_over_rule": 2,
+        "losses_only_to_rule": 11,
+        "wins_only_over_target_model": 1,
+        "losses_only_to_target_model": 1,
+        "wins_history": 11,
+        "wins_rule": 10,
+        "wins_random": 8
+      },
+      "actions": {
+        "wolf_pick": 110,
+        "wolf_finalize": 103,
+        "discuss": 94,
+        "vote": 104,
+        "settled_nights": 133,
+        "settled_friendly": 26,
+        "wolf_pick_friendly": 38,
+        "wolf_finalize_friendly": 33,
+        "vote_friendly": 38,
+        "wolf_pick_empty": 9,
+        "wolf_finalize_empty": 13,
+        "confirmed": 18,
+        "vote_empty": 13,
+        "lastword": 9,
+        "settled_empty": 4
+      },
+      "normalized_entropy": 0.9979778845524989
+    },
+    "belief-aux": {
+      "outcomes": {
+        "games": 48,
+        "wins": 36,
+        "wins_champions": 7,
+        "wins_only_over_rule": 2,
+        "losses_only_to_rule": 11,
+        "wins_only_over_target_model": 1,
+        "losses_only_to_target_model": 1,
+        "wins_history": 11,
+        "wins_rule": 10,
+        "wins_random": 8
+      },
+      "actions": {
+        "wolf_pick": 113,
+        "wolf_finalize": 105,
+        "discuss": 98,
+        "vote": 108,
+        "settled_nights": 133,
+        "settled_friendly": 24,
+        "wolf_pick_friendly": 36,
+        "wolf_finalize_friendly": 35,
+        "vote_friendly": 43,
+        "wolf_pick_empty": 8,
+        "wolf_finalize_empty": 11,
+        "confirmed": 17,
+        "vote_empty": 14,
+        "lastword": 8,
+        "settled_empty": 2
+      },
+      "normalized_entropy": 0.9947591104449232
+    },
+    "untrained": {
+      "outcomes": {
+        "games": 48,
+        "wins": 36,
+        "wins_champions": 7,
+        "wins_only_over_rule": 2,
+        "losses_only_to_rule": 11,
+        "wins_only_over_target_model": 1,
+        "losses_only_to_target_model": 1,
+        "wins_history": 11,
+        "wins_rule": 10,
+        "wins_random": 8
+      },
+      "actions": {
+        "wolf_pick": 109,
+        "wolf_finalize": 103,
+        "discuss": 90,
+        "vote": 101,
+        "settled_nights": 131,
+        "settled_friendly": 26,
+        "wolf_pick_friendly": 36,
+        "wolf_finalize_friendly": 32,
+        "vote_friendly": 41,
+        "wolf_pick_empty": 8,
+        "wolf_finalize_empty": 12,
+        "confirmed": 17,
+        "vote_empty": 13,
+        "lastword": 9,
+        "settled_empty": 3
+      },
+      "normalized_entropy": 0.9984255364126596
+    },
+    "night-rule": {
+      "outcomes": {
+        "games": 48,
+        "wins": 45,
+        "wins_champions": 12,
+        "wins_only_over_rule": 1,
+        "losses_only_to_rule": 1,
+        "wins_only_over_target_model": 10,
+        "losses_only_to_target_model": 1,
+        "wins_history": 11,
+        "wins_rule": 12,
+        "wins_random": 10
+      },
+      "actions": {
+        "wolf_pick": 94,
+        "wolf_finalize": 92,
+        "confirmed": 75,
+        "discuss": 74,
+        "vote": 89,
+        "settled_nights": 118,
+        "lastword": 9,
+        "settled_friendly": 9,
+        "settled_empty": 3,
+        "vote_friendly": 30,
+        "vote_empty": 9,
+        "wolf_finalize_empty": 2,
+        "wolf_finalize_friendly": 4
+      },
+      "normalized_entropy": null
+    },
+    "vote-rule": {
+      "outcomes": {
+        "games": 48,
+        "wins": 39,
+        "wins_champions": 11,
+        "wins_only_over_rule": 1,
+        "losses_only_to_rule": 7,
+        "wins_only_over_target_model": 5,
+        "losses_only_to_target_model": 2,
+        "wins_history": 11,
+        "wins_rule": 10,
+        "wins_random": 7
+      },
+      "actions": {
+        "wolf_pick": 96,
+        "wolf_finalize": 94,
+        "discuss": 75,
+        "vote": 93,
+        "settled_nights": 117,
+        "settled_friendly": 19,
+        "wolf_pick_friendly": 29,
+        "wolf_finalize_friendly": 38,
+        "wolf_pick_empty": 11,
+        "confirmed": 13,
+        "wolf_finalize_empty": 8,
+        "settled_empty": 1,
+        "lastword": 8
+      },
+      "normalized_entropy": null
+    },
+    "night-and-vote-rule": {
+      "outcomes": {
+        "games": 48,
+        "wins": 45,
+        "wins_champions": 12,
+        "wins_only_over_rule": 0,
+        "losses_only_to_rule": 0,
+        "wins_only_over_target_model": 10,
+        "losses_only_to_target_model": 1,
+        "wins_history": 11,
+        "wins_rule": 12,
+        "wins_random": 10
+      },
+      "actions": {
+        "wolf_pick": 92,
+        "wolf_finalize": 91,
+        "confirmed": 73,
+        "discuss": 71,
+        "vote": 91,
+        "settled_nights": 111,
+        "lastword": 7,
+        "settled_friendly": 10,
+        "wolf_finalize_friendly": 4,
+        "wolf_finalize_empty": 2,
+        "settled_empty": 2
+      },
+      "normalized_entropy": null
+    }
+  },
+  "wolf_all": {
+    "rule": {
+      "outcomes": {
+        "games": 48,
+        "wins": 47,
+        "wins_champions": 12,
+        "wins_only_over_rule": 0,
+        "losses_only_to_rule": 0,
+        "wins_only_over_target_model": 16,
+        "losses_only_to_target_model": 1,
+        "wins_history": 12,
+        "wins_rule": 11,
+        "wins_random": 12
+      },
+      "actions": {
+        "wolf_pick": 270,
+        "wolf_finalize": 260,
+        "confirmed": 218,
+        "discuss": 214,
+        "vote": 259,
+        "settled_nights": 101,
+        "wolf_finalize_empty": 7,
+        "lastword": 14,
+        "wolf_finalize_friendly": 14,
+        "settled_friendly": 4
+      },
+      "normalized_entropy": null
+    },
+    "attention": {
+      "outcomes": {
+        "games": 48,
+        "wins": 32,
+        "wins_champions": 10,
+        "wins_only_over_rule": 1,
+        "losses_only_to_rule": 16,
+        "wins_only_over_target_model": 0,
+        "losses_only_to_target_model": 0,
+        "wins_history": 6,
+        "wins_rule": 8,
+        "wins_random": 8
+      },
+      "actions": {
+        "wolf_pick": 299,
+        "wolf_finalize": 271,
+        "discuss": 276,
+        "vote": 294,
+        "vote_friendly": 81,
+        "wolf_pick_empty": 34,
+        "wolf_pick_friendly": 92,
+        "wolf_finalize_friendly": 79,
+        "vote_empty": 52,
+        "settled_nights": 126,
+        "confirmed": 18,
+        "lastword": 38,
+        "settled_friendly": 32,
+        "wolf_finalize_empty": 20,
+        "settled_empty": 3
+      },
+      "normalized_entropy": 0.9966936961383874
+    },
+    "mlp": {
+      "outcomes": {
+        "games": 48,
+        "wins": 38,
+        "wins_champions": 11,
+        "wins_only_over_rule": 1,
+        "losses_only_to_rule": 10,
+        "wins_only_over_target_model": 6,
+        "losses_only_to_target_model": 0,
+        "wins_history": 9,
+        "wins_rule": 9,
+        "wins_random": 9
+      },
+      "actions": {
+        "wolf_pick": 301,
+        "wolf_finalize": 274,
+        "discuss": 269,
+        "vote": 293,
+        "vote_friendly": 84,
+        "wolf_pick_empty": 34,
+        "wolf_pick_friendly": 83,
+        "wolf_finalize_friendly": 85,
+        "vote_empty": 47,
+        "settled_nights": 127,
+        "confirmed": 23,
+        "lastword": 38,
+        "settled_friendly": 35,
+        "wolf_finalize_empty": 25,
+        "settled_empty": 3
+      },
+      "normalized_entropy": 0.998097196362171
+    },
+    "belief-aux": {
+      "outcomes": {
+        "games": 48,
+        "wins": 39,
+        "wins_champions": 9,
+        "wins_only_over_rule": 1,
+        "losses_only_to_rule": 9,
+        "wins_only_over_target_model": 9,
+        "losses_only_to_target_model": 2,
+        "wins_history": 10,
+        "wins_rule": 10,
+        "wins_random": 10
+      },
+      "actions": {
+        "wolf_pick": 307,
+        "wolf_finalize": 283,
+        "discuss": 274,
+        "vote": 307,
+        "vote_friendly": 80,
+        "wolf_pick_empty": 34,
+        "wolf_pick_friendly": 85,
+        "wolf_finalize_friendly": 89,
+        "vote_empty": 57,
+        "settled_nights": 128,
+        "confirmed": 24,
+        "lastword": 34,
+        "settled_friendly": 37,
+        "wolf_finalize_empty": 18,
+        "settled_empty": 3
+      },
+      "normalized_entropy": 0.9947042714360859
+    },
+    "untrained": {
+      "outcomes": {
+        "games": 48,
+        "wins": 38,
+        "wins_champions": 11,
+        "wins_only_over_rule": 1,
+        "losses_only_to_rule": 10,
+        "wins_only_over_target_model": 7,
+        "losses_only_to_target_model": 1,
+        "wins_history": 9,
+        "wins_rule": 10,
+        "wins_random": 8
+      },
+      "actions": {
+        "wolf_pick": 307,
+        "wolf_finalize": 281,
+        "discuss": 271,
+        "vote": 295,
+        "vote_friendly": 83,
+        "wolf_pick_empty": 29,
+        "wolf_pick_friendly": 89,
+        "wolf_finalize_friendly": 83,
+        "vote_empty": 48,
+        "lastword": 36,
+        "settled_nights": 129,
+        "settled_friendly": 38,
+        "confirmed": 22,
+        "wolf_finalize_empty": 24,
+        "settled_empty": 2
+      },
+      "normalized_entropy": 0.9984095719782101
+    },
+    "night-rule": {
+      "outcomes": {
+        "games": 48,
+        "wins": 44,
+        "wins_champions": 10,
+        "wins_only_over_rule": 1,
+        "losses_only_to_rule": 4,
+        "wins_only_over_target_model": 14,
+        "losses_only_to_target_model": 2,
+        "wins_history": 11,
+        "wins_rule": 11,
+        "wins_random": 12
+      },
+      "actions": {
+        "wolf_pick": 288,
+        "wolf_finalize": 275,
+        "confirmed": 236,
+        "discuss": 254,
+        "vote": 287,
+        "vote_friendly": 79,
+        "vote_empty": 54,
+        "settled_nights": 113,
+        "wolf_finalize_empty": 7,
+        "lastword": 26,
+        "wolf_finalize_friendly": 12,
+        "settled_friendly": 3
+      },
+      "normalized_entropy": null
+    },
+    "vote-rule": {
+      "outcomes": {
+        "games": 48,
+        "wins": 46,
+        "wins_champions": 11,
+        "wins_only_over_rule": 0,
+        "losses_only_to_rule": 1,
+        "wins_only_over_target_model": 16,
+        "losses_only_to_target_model": 2,
+        "wins_history": 12,
+        "wins_rule": 11,
+        "wins_random": 12
+      },
+      "actions": {
+        "wolf_pick": 299,
+        "wolf_finalize": 287,
+        "discuss": 252,
+        "vote": 303,
+        "wolf_pick_empty": 36,
+        "wolf_pick_friendly": 93,
+        "wolf_finalize_friendly": 91,
+        "settled_nights": 115,
+        "confirmed": 23,
+        "settled_friendly": 30,
+        "wolf_finalize_empty": 25,
+        "lastword": 20,
+        "settled_empty": 1
+      },
+      "normalized_entropy": null
+    },
+    "night-and-vote-rule": {
+      "outcomes": {
+        "games": 48,
+        "wins": 47,
+        "wins_champions": 12,
+        "wins_only_over_rule": 0,
+        "losses_only_to_rule": 0,
+        "wins_only_over_target_model": 16,
+        "losses_only_to_target_model": 1,
+        "wins_history": 12,
+        "wins_rule": 11,
+        "wins_random": 12
+      },
+      "actions": {
+        "wolf_pick": 270,
+        "wolf_finalize": 260,
+        "confirmed": 218,
+        "discuss": 214,
+        "vote": 259,
+        "settled_nights": 101,
+        "wolf_finalize_empty": 7,
+        "lastword": 14,
+        "wolf_finalize_friendly": 14,
+        "settled_friendly": 4
+      },
+      "normalized_entropy": null
+    }
+  }
+}

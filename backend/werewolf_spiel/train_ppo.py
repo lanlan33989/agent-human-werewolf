@@ -12,6 +12,7 @@ import torch
 
 from full_train.agents import RandomAgent, RuleAgent
 from .encoded_agent import EncodedAgent, EncodedTransition
+from .heuristic_prior import HeuristicPrior
 from .policy_input import player_observation
 from .policy_encoder import POLICY_NETWORKS, context_for, create_model, resolve_factory, resolve_device
 from .checkpoint import atomic_json, save_policy, stable_json, metadata
@@ -60,7 +61,9 @@ def play(game, *, seed, agents, collect=True, expected_roles=None):
                     legal=tuple(allowed), action=action,
                     old_logp=float(decision.log_prob),
                     old_value=float(decision.value),
-                    on_policy=bool(decision.policy_trained)))
+                    on_policy=bool(decision.policy_trained),
+                    teacher_action=getattr(decision, 'teacher_action', None),
+                    action_bias=getattr(decision, 'action_bias', None)))
         state.apply_action(action)
         moves += 1
     if expected_roles is not None and tuple(state._assigned_roles) != tuple(expected_roles):
@@ -80,7 +83,7 @@ def play(game, *, seed, agents, collect=True, expected_roles=None):
 def train(players=6, iterations=4, games_per_iter=24, seed=42,
           out='results/headless/train', max_rounds=14, lr=3e-4,
           encoder='baseline', encoder_config=None, hidden=128, device='cpu',
-          ppo_epochs=3, batch_size=256, max_actions=1500, game=None, network='mlp-v1'):
+          ppo_epochs=3, batch_size=256, max_actions=1500, game=None, network='mlp-v1', prior_strength=0.0):
     if min(iterations, games_per_iter, ppo_epochs, batch_size) <= 0 or lr <= 0:
         raise ValueError("training iteration/batch counts and learning rate must be positive")
     config = {} if encoder_config is None else encoder_config
@@ -100,6 +103,7 @@ def train(players=6, iterations=4, games_per_iter=24, seed=42,
     context = context_for(game)
     factory = resolve_factory(encoder)
     policy = create_model(factory, context, config, hidden=hidden, device=device, network=network)
+    policy.policy_prior = HeuristicPrior(prior_strength)
     schema = stable_json(policy.encoder.schema())
     old_weights = {k: v.detach().clone() for k, v in policy.named_parameters()}
     optimizer = torch.optim.Adam(policy.parameters(), lr=lr)
@@ -163,6 +167,7 @@ def train(players=6, iterations=4, games_per_iter=24, seed=42,
                     any(id(p) in existing_params for p in past.parameters())):
                 raise ValueError("factory must create independent encoder modules and parameters")
             past.load_state_dict(policy.state_dict(), strict=True)
+            past.policy_prior = policy.policy_prior
             past.requires_grad_(False)
             past_policies.append(past)
             past_policies = past_policies[-5:]
@@ -193,8 +198,9 @@ def main():
     ap.add_argument('--out',default='results/headless/train')
     ap.add_argument('--lr',type=float,default=3e-4)
     ap.add_argument('--encoder', default='baseline',
-                    help='baseline, language-v2, example-sequence, speech-gru, or trusted module:factory')
+                    help='built-in Encoder name or trusted module:factory')
     ap.add_argument('--network', choices=POLICY_NETWORKS, default='mlp-v1')
+    ap.add_argument('--prior-strength', type=float, default=0.0)
     ap.add_argument('--hidden', type=int, default=128)
     ap.add_argument('--device', default='cpu', help='cpu, auto, cuda, cuda:N')
     ap.add_argument('--ppo-epochs', type=int, default=3)

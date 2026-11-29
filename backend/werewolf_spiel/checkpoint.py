@@ -9,6 +9,7 @@ import torch
 from full_train.env import HEADLESS_PROTOCOL
 
 from .game import make_game
+from .heuristic_prior import HeuristicPrior
 from .policy_encoder import context_for, create_model, resolve_device, resolve_factory
 
 FORMAT = "werewolf-headless-policy-v2"
@@ -59,6 +60,7 @@ def metadata(game, model, encoder, config, hidden, iteration):
         "encoder_config": stable_json(config),
         "encoder_schema": stable_json(model.encoder.schema()),
         "network": model.network,
+        "policy_prior": model.policy_prior.metadata(),
         "hidden": hidden,
     }
 
@@ -120,6 +122,7 @@ def restore_policy(checkpoint, *, game=None, device="cpu", encoder=None):
             model.pi.out_features != checkpoint["num_actions"]):
         raise ValueError("checkpoint network dimensions mismatch")
     model.load_state_dict(checkpoint["state_dict"], strict=True)
+    model.policy_prior = HeuristicPrior.from_metadata(checkpoint.get('policy_prior'))
     return game, model.eval()
 
 

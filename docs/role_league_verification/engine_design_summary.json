@@ -1,0 +1,1505 @@
+{
+  "training_games": 2208,
+  "actual_evaluation_games": 3584,
+  "bootstrap": {
+    "draws": 2000,
+    "seed": 88011,
+    "strata": "evaluation run and opponent context"
+  },
+  "trained": {
+    "attention-41117": {
+      "games": 96,
+      "samples": 521,
+      "training_log": "training/seer-ea818113e8d3/training_log.json",
+      "checkpoint": "engines/seer/v2/policy.pt",
+      "checkpoint_sha256": "6824dc9b57f5dd9c1e0f0e5c69315b909323f5b439539f25b990b60d370129e6",
+      "encoder": "player-attention-v1",
+      "decoder": "inline-v1",
+      "network": "mlp-v1"
+    },
+    "attention-42863": {
+      "games": 96,
+      "samples": 545,
+      "training_log": "training/seer-7d58cf51859c/training_log.json",
+      "checkpoint": "engines/seer/v2/policy.pt",
+      "checkpoint_sha256": "46460159c85ab95746d0297191159f58599fdb7493ee3c11ce87aacca8eafa72",
+      "encoder": "player-attention-v1",
+      "decoder": "inline-v1",
+      "network": "mlp-v1"
+    },
+    "belief-aux-41117": {
+      "games": 96,
+      "samples": 515,
+      "training_log": "training/seer-911b1dff3ebf/training_log.json",
+      "checkpoint": "engines/seer/v2/policy.pt",
+      "checkpoint_sha256": "e4578e07b40d6b082cac00e3992b5e0d20eefa5c1a360f488c7e428e74d30ebd",
+      "encoder": "belief-attention-v1",
+      "decoder": "inline-v1",
+      "network": "mlp-v1"
+    },
+    "belief-aux-42863": {
+      "games": 96,
+      "samples": 539,
+      "training_log": "training/seer-db0191c4b414/training_log.json",
+      "checkpoint": "engines/seer/v2/policy.pt",
+      "checkpoint_sha256": "268f98ca53866e54d1b4ddb12c53d0dc7a391bf9001ab818ab76b4d1b5064473",
+      "encoder": "belief-attention-v1",
+      "decoder": "inline-v1",
+      "network": "mlp-v1"
+    },
+    "belief-ppo-41117": {
+      "games": 96,
+      "samples": 515,
+      "training_log": "training/seer-617782d9197c/training_log.json",
+      "checkpoint": "engines/seer/v2/policy.pt",
+      "checkpoint_sha256": "cf1bcc1b60b173eb1fe0198da3af3c8fa029f0e15048eedbf9b747768dad60ff",
+      "encoder": "belief-attention-v1",
+      "decoder": "inline-v1",
+      "network": "mlp-v1"
+    },
+    "belief-ppo-42863": {
+      "games": 96,
+      "samples": 539,
+      "training_log": "training/seer-77632edd9c3a/training_log.json",
+      "checkpoint": "engines/seer/v2/policy.pt",
+      "checkpoint_sha256": "cf291760f426f2a46839bd2519686b7022760f98859d2b64d3239113b2c2ee2f",
+      "encoder": "belief-attention-v1",
+      "decoder": "inline-v1",
+      "network": "mlp-v1"
+    },
+    "concise-41117": {
+      "games": 96,
+      "samples": 521,
+      "training_log": "training/seer-6764496101d8/training_log.json",
+      "checkpoint": "engines/seer/v2/policy.pt",
+      "checkpoint_sha256": "dfbc45fc93a7622296b7106069f9ebbdfdb209311da8e3f6bcb183a5e78b49ca",
+      "encoder": "player-attention-v1",
+      "decoder": "concise-zh-v1",
+      "network": "mlp-v1"
+    },
+    "concise-42863": {
+      "games": 96,
+      "samples": 544,
+      "training_log": "training/seer-fd31dbe7a6c3/training_log.json",
+      "checkpoint": "engines/seer/v2/policy.pt",
+      "checkpoint_sha256": "58b2531223df35b0ef907f44dac9d0bb8fb213b01479200627ab329a912a6db4",
+      "encoder": "player-attention-v1",
+      "decoder": "concise-zh-v1",
+      "network": "mlp-v1"
+    },
+    "dialogue-41117": {
+      "games": 96,
+      "samples": 521,
+      "training_log": "training/seer-904d20210093/training_log.json",
+      "checkpoint": "engines/seer/v2/policy.pt",
+      "checkpoint_sha256": "47dd2ac7d9682007c6ef637b95b708b08b0b9f522ab4268a1bc595bfa88aa0e1",
+      "encoder": "player-attention-v1",
+      "decoder": "dialogue-zh-v1",
+      "network": "mlp-v1"
+    },
+    "dialogue-42863": {
+      "games": 96,
+      "samples": 544,
+      "training_log": "training/seer-ea0669c34933/training_log.json",
+      "checkpoint": "engines/seer/v2/policy.pt",
+      "checkpoint_sha256": "8b5ce7395f0d51050b2410ec47a16cc8cfef049128faba2cc3abc2225136757e",
+      "encoder": "player-attention-v1",
+      "decoder": "dialogue-zh-v1",
+      "network": "mlp-v1"
+    },
+    "event-41117": {
+      "games": 96,
+      "samples": 528,
+      "training_log": "training/seer-f764f1bbe6f6/training_log.json",
+      "checkpoint": "engines/seer/v2/policy.pt",
+      "checkpoint_sha256": "5ea3a6a86e76c4d02566d477882f58bf02041460ca9a8dac3853e5a474063f45",
+      "encoder": "event-attention-v1",
+      "decoder": "inline-v1",
+      "network": "mlp-v1"
+    },
+    "event-42863": {
+      "games": 96,
+      "samples": 538,
+      "training_log": "training/seer-c5cdf822b645/training_log.json",
+      "checkpoint": "engines/seer/v2/policy.pt",
+      "checkpoint_sha256": "232735b0ecbb421c2486b5c5cf17e0677d8eb27577d1012ab1ad781dbe971d7c",
+      "encoder": "event-attention-v1",
+      "decoder": "inline-v1",
+      "network": "mlp-v1"
+    },
+    "event-imitation-41117": {
+      "games": 96,
+      "samples": 527,
+      "training_log": "training/seer-59c4f61949ba/training_log.json",
+      "checkpoint": "engines/seer/v2/policy.pt",
+      "checkpoint_sha256": "1b0371a7a912ef030f965e8569b233402b12678973468bb7c79864d4ba4259e1",
+      "encoder": "event-attention-v1",
+      "decoder": "inline-v1",
+      "network": "mlp-v1"
+    },
+    "event-imitation-42863": {
+      "games": 96,
+      "samples": 538,
+      "training_log": "training/seer-580328f62fc9/training_log.json",
+      "checkpoint": "engines/seer/v2/policy.pt",
+      "checkpoint_sha256": "eb00b7b75dc21c6a932480a951cb014e14a2e8b2b453606641ac9c273efd4abf",
+      "encoder": "event-attention-v1",
+      "decoder": "inline-v1",
+      "network": "mlp-v1"
+    },
+    "mlp-41117": {
+      "games": 96,
+      "samples": 522,
+      "training_log": "training/seer-4cbd869801d7/training_log.json",
+      "checkpoint": "engines/seer/v2/policy.pt",
+      "checkpoint_sha256": "757a7000d44522465de23ee9522dd38fc92d70d2be3a6d3613dea010e0e3b99c",
+      "encoder": "baseline",
+      "decoder": "inline-v1",
+      "network": "mlp-v1"
+    },
+    "mlp-42863": {
+      "games": 96,
+      "samples": 540,
+      "training_log": "training/seer-71bd466d68bb/training_log.json",
+      "checkpoint": "engines/seer/v2/policy.pt",
+      "checkpoint_sha256": "18cb3635195f20c4f81d6c4b9ed6ad2fe733a6e8071f233826f2ba919ffa2659",
+      "encoder": "baseline",
+      "decoder": "inline-v1",
+      "network": "mlp-v1"
+    },
+    "old-combined-41117": {
+      "games": 96,
+      "samples": 524,
+      "training_log": "training/seer-b5e341be03fa/training_log.json",
+      "checkpoint": "engines/seer/v2/policy.pt",
+      "checkpoint_sha256": "716e665d51d086e56d1e143ea04867e3c27bca84cb87233930aaeff50b380d20",
+      "encoder": "speech-gru",
+      "decoder": "intent-zh-v1",
+      "network": "residual-v1"
+    },
+    "old-combined-42863": {
+      "games": 96,
+      "samples": 533,
+      "training_log": "training/seer-a2827b5f2bae/training_log.json",
+      "checkpoint": "engines/seer/v2/policy.pt",
+      "checkpoint_sha256": "ab8de1021c0aca96402a46aff1436b8c221cec2aaba6d66134225c3bb3485bb1",
+      "encoder": "speech-gru",
+      "decoder": "intent-zh-v1",
+      "network": "residual-v1"
+    },
+    "speech-gru-41117": {
+      "games": 96,
+      "samples": 533,
+      "training_log": "training/seer-f88c27c5707d/training_log.json",
+      "checkpoint": "engines/seer/v2/policy.pt",
+      "checkpoint_sha256": "453b4666289ed8e736191df3f3c65b733f51a46c44b95481864ee4e029b1c522",
+      "encoder": "speech-gru",
+      "decoder": "inline-v1",
+      "network": "mlp-v1"
+    },
+    "speech-gru-42863": {
+      "games": 96,
+      "samples": 547,
+      "training_log": "training/seer-4cf3fc0b41ef/training_log.json",
+      "checkpoint": "engines/seer/v2/policy.pt",
+      "checkpoint_sha256": "c833fa3a2502e289a623d5da08d367fef83f1692afbfa76cc977b3a49bb00b44",
+      "encoder": "speech-gru",
+      "decoder": "inline-v1",
+      "network": "mlp-v1"
+    },
+    "wolf-attention-61373": {
+      "games": 96,
+      "samples": 737,
+      "training_log": "training/wolf-10780577b85c/training_log.json",
+      "checkpoint": "engines/wolf/v2/policy.pt",
+      "checkpoint_sha256": "345ac2002be346bf583eb2d5c95ba58926e1f369025600ba26c3649ae882b4b5",
+      "encoder": "player-attention-v1",
+      "decoder": "inline-v1",
+      "network": "mlp-v1"
+    },
+    "wolf-belief-aux-61373": {
+      "games": 96,
+      "samples": 735,
+      "training_log": "training/wolf-013c3a7751e6/training_log.json",
+      "checkpoint": "engines/wolf/v2/policy.pt",
+      "checkpoint_sha256": "d26ff614027f146d11597488a2d2f49d8a95fd3e9199c34dc5556466062caaf0",
+      "encoder": "belief-attention-v1",
+      "decoder": "inline-v1",
+      "network": "mlp-v1"
+    },
+    "wolf-mlp-61373": {
+      "games": 96,
+      "samples": 748,
+      "training_log": "training/wolf-aef3c02e31b2/training_log.json",
+      "checkpoint": "engines/wolf/v2/policy.pt",
+      "checkpoint_sha256": "339c75ae15c7e1cc7f7c15659a52201b570651249ef9ab00bd49718088458ecd",
+      "encoder": "baseline",
+      "decoder": "inline-v1",
+      "network": "mlp-v1"
+    }
+  },
+  "experiments": {
+    "seer_screening": {
+      "runs": [
+        {
+          "registry": "arena-41117",
+          "report": "comparison/seer-be580a9844b9/report.json",
+          "scenario_file": "comparison/seer-be580a9844b9/scenarios.json",
+          "seed": 91001,
+          "actual_games": 1100,
+          "versions": {
+            "rule": "seer:v1",
+            "published-old": "seer:v2",
+            "mlp": "seer:v3",
+            "speech-gru": "seer:v4",
+            "old-combined": "seer:v5",
+            "attention": "seer:v6",
+            "event": "seer:v7",
+            "belief-ppo": "seer:v8",
+            "belief-aux": "seer:v9",
+            "concise": "seer:v10",
+            "dialogue": "seer:v11"
+          }
+        },
+        {
+          "registry": "arena-42863",
+          "report": "comparison/seer-c9af5f00e51c/report.json",
+          "scenario_file": "comparison/seer-c9af5f00e51c/scenarios.json",
+          "seed": 92003,
+          "actual_games": 1100,
+          "versions": {
+            "rule": "seer:v1",
+            "published-old": "seer:v2",
+            "mlp": "seer:v3",
+            "speech-gru": "seer:v4",
+            "old-combined": "seer:v5",
+            "attention": "seer:v6",
+            "event": "seer:v7",
+            "belief-ppo": "seer:v8",
+            "belief-aux": "seer:v9",
+            "concise": "seer:v10",
+            "dialogue": "seer:v11"
+          }
+        }
+      ],
+      "scopes": {
+        "single": [
+          {
+            "baseline": "rule",
+            "candidate": "published-old",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 30,
+            "candidate_wins": 27,
+            "candidate_only_wins": 11,
+            "baseline_only_wins": 14,
+            "delta": -0.015,
+            "ci95": [
+              -0.065,
+              0.035
+            ]
+          },
+          {
+            "baseline": "rule",
+            "candidate": "mlp",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 30,
+            "candidate_wins": 26,
+            "candidate_only_wins": 10,
+            "baseline_only_wins": 14,
+            "delta": -0.02,
+            "ci95": [
+              -0.07,
+              0.03
+            ]
+          },
+          {
+            "baseline": "rule",
+            "candidate": "speech-gru",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 30,
+            "candidate_wins": 28,
+            "candidate_only_wins": 12,
+            "baseline_only_wins": 14,
+            "delta": -0.01,
+            "ci95": [
+              -0.06,
+              0.04
+            ]
+          },
+          {
+            "baseline": "rule",
+            "candidate": "old-combined",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 30,
+            "candidate_wins": 27,
+            "candidate_only_wins": 11,
+            "baseline_only_wins": 14,
+            "delta": -0.015,
+            "ci95": [
+              -0.065,
+              0.035
+            ]
+          },
+          {
+            "baseline": "rule",
+            "candidate": "attention",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 30,
+            "candidate_wins": 25,
+            "candidate_only_wins": 9,
+            "baseline_only_wins": 14,
+            "delta": -0.025,
+            "ci95": [
+              -0.07012499999999999,
+              0.020124999999999317
+            ]
+          },
+          {
+            "baseline": "rule",
+            "candidate": "event",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 30,
+            "candidate_wins": 26,
+            "candidate_only_wins": 9,
+            "baseline_only_wins": 13,
+            "delta": -0.02,
+            "ci95": [
+              -0.065,
+              0.025
+            ]
+          },
+          {
+            "baseline": "rule",
+            "candidate": "belief-ppo",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 30,
+            "candidate_wins": 25,
+            "candidate_only_wins": 10,
+            "baseline_only_wins": 15,
+            "delta": -0.025,
+            "ci95": [
+              -0.075,
+              0.025
+            ]
+          },
+          {
+            "baseline": "rule",
+            "candidate": "belief-aux",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 30,
+            "candidate_wins": 25,
+            "candidate_only_wins": 10,
+            "baseline_only_wins": 15,
+            "delta": -0.025,
+            "ci95": [
+              -0.075,
+              0.025
+            ]
+          },
+          {
+            "baseline": "rule",
+            "candidate": "concise",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 30,
+            "candidate_wins": 25,
+            "candidate_only_wins": 9,
+            "baseline_only_wins": 14,
+            "delta": -0.025,
+            "ci95": [
+              -0.07012499999999999,
+              0.020124999999999317
+            ]
+          },
+          {
+            "baseline": "rule",
+            "candidate": "dialogue",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 30,
+            "candidate_wins": 25,
+            "candidate_only_wins": 9,
+            "baseline_only_wins": 14,
+            "delta": -0.025,
+            "ci95": [
+              -0.07012499999999999,
+              0.020124999999999317
+            ]
+          },
+          {
+            "baseline": "published-old",
+            "candidate": "mlp",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 27,
+            "candidate_wins": 26,
+            "candidate_only_wins": 1,
+            "baseline_only_wins": 2,
+            "delta": -0.005,
+            "ci95": [
+              -0.02,
+              0.01
+            ]
+          },
+          {
+            "baseline": "published-old",
+            "candidate": "speech-gru",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 27,
+            "candidate_wins": 28,
+            "candidate_only_wins": 2,
+            "baseline_only_wins": 1,
+            "delta": 0.005,
+            "ci95": [
+              -0.01,
+              0.025
+            ]
+          },
+          {
+            "baseline": "published-old",
+            "candidate": "old-combined",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 27,
+            "candidate_wins": 27,
+            "candidate_only_wins": 1,
+            "baseline_only_wins": 1,
+            "delta": 0.0,
+            "ci95": [
+              -0.015,
+              0.015
+            ]
+          },
+          {
+            "baseline": "published-old",
+            "candidate": "attention",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 27,
+            "candidate_wins": 25,
+            "candidate_only_wins": 0,
+            "baseline_only_wins": 2,
+            "delta": -0.01,
+            "ci95": [
+              -0.025,
+              0.0
+            ]
+          },
+          {
+            "baseline": "published-old",
+            "candidate": "event",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 27,
+            "candidate_wins": 26,
+            "candidate_only_wins": 1,
+            "baseline_only_wins": 2,
+            "delta": -0.005,
+            "ci95": [
+              -0.025,
+              0.01
+            ]
+          },
+          {
+            "baseline": "published-old",
+            "candidate": "belief-ppo",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 27,
+            "candidate_wins": 25,
+            "candidate_only_wins": 1,
+            "baseline_only_wins": 3,
+            "delta": -0.01,
+            "ci95": [
+              -0.03,
+              0.01
+            ]
+          },
+          {
+            "baseline": "published-old",
+            "candidate": "belief-aux",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 27,
+            "candidate_wins": 25,
+            "candidate_only_wins": 1,
+            "baseline_only_wins": 3,
+            "delta": -0.01,
+            "ci95": [
+              -0.03,
+              0.01
+            ]
+          },
+          {
+            "baseline": "published-old",
+            "candidate": "concise",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 27,
+            "candidate_wins": 25,
+            "candidate_only_wins": 0,
+            "baseline_only_wins": 2,
+            "delta": -0.01,
+            "ci95": [
+              -0.025,
+              0.0
+            ]
+          },
+          {
+            "baseline": "published-old",
+            "candidate": "dialogue",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 27,
+            "candidate_wins": 25,
+            "candidate_only_wins": 0,
+            "baseline_only_wins": 2,
+            "delta": -0.01,
+            "ci95": [
+              -0.025,
+              0.0
+            ]
+          },
+          {
+            "baseline": "mlp",
+            "candidate": "speech-gru",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 26,
+            "candidate_wins": 28,
+            "candidate_only_wins": 2,
+            "baseline_only_wins": 0,
+            "delta": 0.01,
+            "ci95": [
+              0.0,
+              0.025
+            ]
+          },
+          {
+            "baseline": "mlp",
+            "candidate": "old-combined",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 26,
+            "candidate_wins": 27,
+            "candidate_only_wins": 1,
+            "baseline_only_wins": 0,
+            "delta": 0.005,
+            "ci95": [
+              0.0,
+              0.015
+            ]
+          },
+          {
+            "baseline": "mlp",
+            "candidate": "attention",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 26,
+            "candidate_wins": 25,
+            "candidate_only_wins": 1,
+            "baseline_only_wins": 2,
+            "delta": -0.005,
+            "ci95": [
+              -0.02,
+              0.01
+            ]
+          },
+          {
+            "baseline": "mlp",
+            "candidate": "event",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 26,
+            "candidate_wins": 26,
+            "candidate_only_wins": 1,
+            "baseline_only_wins": 1,
+            "delta": 0.0,
+            "ci95": [
+              -0.015,
+              0.015
+            ]
+          },
+          {
+            "baseline": "mlp",
+            "candidate": "belief-ppo",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 26,
+            "candidate_wins": 25,
+            "candidate_only_wins": 0,
+            "baseline_only_wins": 1,
+            "delta": -0.005,
+            "ci95": [
+              -0.015,
+              0.0
+            ]
+          },
+          {
+            "baseline": "mlp",
+            "candidate": "belief-aux",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 26,
+            "candidate_wins": 25,
+            "candidate_only_wins": 0,
+            "baseline_only_wins": 1,
+            "delta": -0.005,
+            "ci95": [
+              -0.015,
+              0.0
+            ]
+          },
+          {
+            "baseline": "mlp",
+            "candidate": "concise",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 26,
+            "candidate_wins": 25,
+            "candidate_only_wins": 1,
+            "baseline_only_wins": 2,
+            "delta": -0.005,
+            "ci95": [
+              -0.02,
+              0.01
+            ]
+          },
+          {
+            "baseline": "mlp",
+            "candidate": "dialogue",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 26,
+            "candidate_wins": 25,
+            "candidate_only_wins": 1,
+            "baseline_only_wins": 2,
+            "delta": -0.005,
+            "ci95": [
+              -0.02,
+              0.01
+            ]
+          },
+          {
+            "baseline": "speech-gru",
+            "candidate": "old-combined",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 28,
+            "candidate_wins": 27,
+            "candidate_only_wins": 0,
+            "baseline_only_wins": 1,
+            "delta": -0.005,
+            "ci95": [
+              -0.015,
+              0.0
+            ]
+          },
+          {
+            "baseline": "speech-gru",
+            "candidate": "attention",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 28,
+            "candidate_wins": 25,
+            "candidate_only_wins": 0,
+            "baseline_only_wins": 3,
+            "delta": -0.015,
+            "ci95": [
+              -0.035,
+              0.0
+            ]
+          },
+          {
+            "baseline": "speech-gru",
+            "candidate": "event",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 28,
+            "candidate_wins": 26,
+            "candidate_only_wins": 1,
+            "baseline_only_wins": 3,
+            "delta": -0.01,
+            "ci95": [
+              -0.03,
+              0.01
+            ]
+          },
+          {
+            "baseline": "speech-gru",
+            "candidate": "belief-ppo",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 28,
+            "candidate_wins": 25,
+            "candidate_only_wins": 0,
+            "baseline_only_wins": 3,
+            "delta": -0.015,
+            "ci95": [
+              -0.035,
+              0.0
+            ]
+          },
+          {
+            "baseline": "speech-gru",
+            "candidate": "belief-aux",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 28,
+            "candidate_wins": 25,
+            "candidate_only_wins": 0,
+            "baseline_only_wins": 3,
+            "delta": -0.015,
+            "ci95": [
+              -0.035,
+              0.0
+            ]
+          },
+          {
+            "baseline": "speech-gru",
+            "candidate": "concise",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 28,
+            "candidate_wins": 25,
+            "candidate_only_wins": 0,
+            "baseline_only_wins": 3,
+            "delta": -0.015,
+            "ci95": [
+              -0.035,
+              0.0
+            ]
+          },
+          {
+            "baseline": "speech-gru",
+            "candidate": "dialogue",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 28,
+            "candidate_wins": 25,
+            "candidate_only_wins": 0,
+            "baseline_only_wins": 3,
+            "delta": -0.015,
+            "ci95": [
+              -0.035,
+              0.0
+            ]
+          },
+          {
+            "baseline": "old-combined",
+            "candidate": "attention",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 27,
+            "candidate_wins": 25,
+            "candidate_only_wins": 0,
+            "baseline_only_wins": 2,
+            "delta": -0.01,
+            "ci95": [
+              -0.025,
+              0.0
+            ]
+          },
+          {
+            "baseline": "old-combined",
+            "candidate": "event",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 27,
+            "candidate_wins": 26,
+            "candidate_only_wins": 1,
+            "baseline_only_wins": 2,
+            "delta": -0.005,
+            "ci95": [
+              -0.02,
+              0.01
+            ]
+          },
+          {
+            "baseline": "old-combined",
+            "candidate": "belief-ppo",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 27,
+            "candidate_wins": 25,
+            "candidate_only_wins": 0,
+            "baseline_only_wins": 2,
+            "delta": -0.01,
+            "ci95": [
+              -0.025,
+              0.0
+            ]
+          },
+          {
+            "baseline": "old-combined",
+            "candidate": "belief-aux",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 27,
+            "candidate_wins": 25,
+            "candidate_only_wins": 0,
+            "baseline_only_wins": 2,
+            "delta": -0.01,
+            "ci95": [
+              -0.025,
+              0.0
+            ]
+          },
+          {
+            "baseline": "old-combined",
+            "candidate": "concise",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 27,
+            "candidate_wins": 25,
+            "candidate_only_wins": 0,
+            "baseline_only_wins": 2,
+            "delta": -0.01,
+            "ci95": [
+              -0.025,
+              0.0
+            ]
+          },
+          {
+            "baseline": "old-combined",
+            "candidate": "dialogue",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 27,
+            "candidate_wins": 25,
+            "candidate_only_wins": 0,
+            "baseline_only_wins": 2,
+            "delta": -0.01,
+            "ci95": [
+              -0.025,
+              0.0
+            ]
+          },
+          {
+            "baseline": "attention",
+            "candidate": "event",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 25,
+            "candidate_wins": 26,
+            "candidate_only_wins": 2,
+            "baseline_only_wins": 1,
+            "delta": 0.005,
+            "ci95": [
+              -0.01,
+              0.02
+            ]
+          },
+          {
+            "baseline": "attention",
+            "candidate": "belief-ppo",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 25,
+            "candidate_wins": 25,
+            "candidate_only_wins": 2,
+            "baseline_only_wins": 2,
+            "delta": 0.0,
+            "ci95": [
+              -0.02,
+              0.02
+            ]
+          },
+          {
+            "baseline": "attention",
+            "candidate": "belief-aux",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 25,
+            "candidate_wins": 25,
+            "candidate_only_wins": 2,
+            "baseline_only_wins": 2,
+            "delta": 0.0,
+            "ci95": [
+              -0.02,
+              0.02
+            ]
+          },
+          {
+            "baseline": "attention",
+            "candidate": "concise",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 25,
+            "candidate_wins": 25,
+            "candidate_only_wins": 0,
+            "baseline_only_wins": 0,
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "baseline": "attention",
+            "candidate": "dialogue",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 25,
+            "candidate_wins": 25,
+            "candidate_only_wins": 0,
+            "baseline_only_wins": 0,
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "baseline": "event",
+            "candidate": "belief-ppo",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 26,
+            "candidate_wins": 25,
+            "candidate_only_wins": 1,
+            "baseline_only_wins": 2,
+            "delta": -0.005,
+            "ci95": [
+              -0.02,
+              0.01
+            ]
+          },
+          {
+            "baseline": "event",
+            "candidate": "belief-aux",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 26,
+            "candidate_wins": 25,
+            "candidate_only_wins": 1,
+            "baseline_only_wins": 2,
+            "delta": -0.005,
+            "ci95": [
+              -0.02,
+              0.01
+            ]
+          },
+          {
+            "baseline": "event",
+            "candidate": "concise",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 26,
+            "candidate_wins": 25,
+            "candidate_only_wins": 1,
+            "baseline_only_wins": 2,
+            "delta": -0.005,
+            "ci95": [
+              -0.02,
+              0.01
+            ]
+          },
+          {
+            "baseline": "event",
+            "candidate": "dialogue",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 26,
+            "candidate_wins": 25,
+            "candidate_only_wins": 1,
+            "baseline_only_wins": 2,
+            "delta": -0.005,
+            "ci95": [
+              -0.02,
+              0.01
+            ]
+          },
+          {
+            "baseline": "belief-ppo",
+            "candidate": "belief-aux",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 25,
+            "candidate_wins": 25,
+            "candidate_only_wins": 0,
+            "baseline_only_wins": 0,
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "baseline": "belief-ppo",
+            "candidate": "concise",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 25,
+            "candidate_wins": 25,
+            "candidate_only_wins": 2,
+            "baseline_only_wins": 2,
+            "delta": 0.0,
+            "ci95": [
+              -0.02,
+              0.02
+            ]
+          },
+          {
+            "baseline": "belief-ppo",
+            "candidate": "dialogue",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 25,
+            "candidate_wins": 25,
+            "candidate_only_wins": 2,
+            "baseline_only_wins": 2,
+            "delta": 0.0,
+            "ci95": [
+              -0.02,
+              0.02
+            ]
+          },
+          {
+            "baseline": "belief-aux",
+            "candidate": "concise",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 25,
+            "candidate_wins": 25,
+            "candidate_only_wins": 2,
+            "baseline_only_wins": 2,
+            "delta": 0.0,
+            "ci95": [
+              -0.02,
+              0.02
+            ]
+          },
+          {
+            "baseline": "belief-aux",
+            "candidate": "dialogue",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 25,
+            "candidate_wins": 25,
+            "candidate_only_wins": 2,
+            "baseline_only_wins": 2,
+            "delta": 0.0,
+            "ci95": [
+              -0.02,
+              0.02
+            ]
+          },
+          {
+            "baseline": "concise",
+            "candidate": "dialogue",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 25,
+            "candidate_wins": 25,
+            "candidate_only_wins": 0,
+            "baseline_only_wins": 0,
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    "seer_holdout": {
+      "runs": [
+        {
+          "registry": "arena-41117",
+          "report": "comparison/seer-c264808d52ac/report.json",
+          "scenario_file": "comparison/seer-c264808d52ac/scenarios.json",
+          "seed": 95101,
+          "actual_games": 500,
+          "versions": {
+            "rule": "seer:v1",
+            "published-old": "seer:v2",
+            "speech-gru": "seer:v4",
+            "event": "seer:v7",
+            "event-imitation": "seer:v12"
+          }
+        },
+        {
+          "registry": "arena-42863",
+          "report": "comparison/seer-c9dd14c15921/report.json",
+          "scenario_file": "comparison/seer-c9dd14c15921/scenarios.json",
+          "seed": 95203,
+          "actual_games": 500,
+          "versions": {
+            "rule": "seer:v1",
+            "published-old": "seer:v2",
+            "speech-gru": "seer:v4",
+            "event": "seer:v7",
+            "event-imitation": "seer:v12"
+          }
+        }
+      ],
+      "scopes": {
+        "single": [
+          {
+            "baseline": "rule",
+            "candidate": "published-old",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 30,
+            "candidate_wins": 21,
+            "candidate_only_wins": 8,
+            "baseline_only_wins": 17,
+            "delta": -0.045,
+            "ci95": [
+              -0.095,
+              0.0
+            ]
+          },
+          {
+            "baseline": "rule",
+            "candidate": "speech-gru",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 30,
+            "candidate_wins": 20,
+            "candidate_only_wins": 10,
+            "baseline_only_wins": 20,
+            "delta": -0.05,
+            "ci95": [
+              -0.1,
+              0.005
+            ]
+          },
+          {
+            "baseline": "rule",
+            "candidate": "event",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 30,
+            "candidate_wins": 22,
+            "candidate_only_wins": 9,
+            "baseline_only_wins": 17,
+            "delta": -0.04,
+            "ci95": [
+              -0.09,
+              0.01
+            ]
+          },
+          {
+            "baseline": "rule",
+            "candidate": "event-imitation",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 30,
+            "candidate_wins": 23,
+            "candidate_only_wins": 10,
+            "baseline_only_wins": 17,
+            "delta": -0.035,
+            "ci95": [
+              -0.085,
+              0.015124999999999318
+            ]
+          },
+          {
+            "baseline": "published-old",
+            "candidate": "speech-gru",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 21,
+            "candidate_wins": 20,
+            "candidate_only_wins": 2,
+            "baseline_only_wins": 3,
+            "delta": -0.005,
+            "ci95": [
+              -0.025,
+              0.015
+            ]
+          },
+          {
+            "baseline": "published-old",
+            "candidate": "event",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 21,
+            "candidate_wins": 22,
+            "candidate_only_wins": 4,
+            "baseline_only_wins": 3,
+            "delta": 0.005,
+            "ci95": [
+              -0.02,
+              0.03
+            ]
+          },
+          {
+            "baseline": "published-old",
+            "candidate": "event-imitation",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 21,
+            "candidate_wins": 23,
+            "candidate_only_wins": 4,
+            "baseline_only_wins": 2,
+            "delta": 0.01,
+            "ci95": [
+              -0.015,
+              0.035
+            ]
+          },
+          {
+            "baseline": "speech-gru",
+            "candidate": "event",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 20,
+            "candidate_wins": 22,
+            "candidate_only_wins": 4,
+            "baseline_only_wins": 2,
+            "delta": 0.01,
+            "ci95": [
+              -0.015,
+              0.035
+            ]
+          },
+          {
+            "baseline": "speech-gru",
+            "candidate": "event-imitation",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 20,
+            "candidate_wins": 23,
+            "candidate_only_wins": 4,
+            "baseline_only_wins": 1,
+            "delta": 0.015,
+            "ci95": [
+              -0.005,
+              0.035
+            ]
+          },
+          {
+            "baseline": "event",
+            "candidate": "event-imitation",
+            "valid_pairs": 200,
+            "failed_pairs": 0,
+            "baseline_wins": 22,
+            "candidate_wins": 23,
+            "candidate_only_wins": 1,
+            "baseline_only_wins": 0,
+            "delta": 0.005,
+            "ci95": [
+              0.0,
+              0.015
+            ]
+          }
+        ]
+      }
+    },
+    "wolf": {
+      "runs": [
+        {
+          "registry": "arena-wolf-61373",
+          "report": "comparison/wolf-d1c03c424b10/report.json",
+          "scenario_file": "comparison/wolf-d1c03c424b10/scenarios.json",
+          "seed": 93001,
+          "actual_games": 384,
+          "versions": {
+            "rule": "wolf:v1",
+            "mlp": "wolf:v2",
+            "attention": "wolf:v3",
+            "belief-aux": "wolf:v4"
+          }
+        }
+      ],
+      "scopes": {
+        "single": [
+          {
+            "baseline": "rule",
+            "candidate": "mlp",
+            "valid_pairs": 48,
+            "failed_pairs": 0,
+            "baseline_wins": 45,
+            "candidate_wins": 36,
+            "candidate_only_wins": 2,
+            "baseline_only_wins": 11,
+            "delta": -0.1875,
+            "ci95": [
+              -0.3125,
+              -0.0625
+            ]
+          },
+          {
+            "baseline": "rule",
+            "candidate": "attention",
+            "valid_pairs": 48,
+            "failed_pairs": 0,
+            "baseline_wins": 45,
+            "candidate_wins": 36,
+            "candidate_only_wins": 1,
+            "baseline_only_wins": 10,
+            "delta": -0.1875,
+            "ci95": [
+              -0.3125,
+              -0.0625
+            ]
+          },
+          {
+            "baseline": "rule",
+            "candidate": "belief-aux",
+            "valid_pairs": 48,
+            "failed_pairs": 0,
+            "baseline_wins": 45,
+            "candidate_wins": 36,
+            "candidate_only_wins": 2,
+            "baseline_only_wins": 11,
+            "delta": -0.1875,
+            "ci95": [
+              -0.3125,
+              -0.0625
+            ]
+          },
+          {
+            "baseline": "mlp",
+            "candidate": "attention",
+            "valid_pairs": 48,
+            "failed_pairs": 0,
+            "baseline_wins": 36,
+            "candidate_wins": 36,
+            "candidate_only_wins": 1,
+            "baseline_only_wins": 1,
+            "delta": 0.0,
+            "ci95": [
+              -0.0625,
+              0.0625
+            ]
+          },
+          {
+            "baseline": "mlp",
+            "candidate": "belief-aux",
+            "valid_pairs": 48,
+            "failed_pairs": 0,
+            "baseline_wins": 36,
+            "candidate_wins": 36,
+            "candidate_only_wins": 0,
+            "baseline_only_wins": 0,
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "baseline": "attention",
+            "candidate": "belief-aux",
+            "valid_pairs": 48,
+            "failed_pairs": 0,
+            "baseline_wins": 36,
+            "candidate_wins": 36,
+            "candidate_only_wins": 1,
+            "baseline_only_wins": 1,
+            "delta": 0.0,
+            "ci95": [
+              -0.0625,
+              0.0625
+            ]
+          }
+        ],
+        "all": [
+          {
+            "baseline": "rule",
+            "candidate": "mlp",
+            "valid_pairs": 48,
+            "failed_pairs": 0,
+            "baseline_wins": 47,
+            "candidate_wins": 38,
+            "candidate_only_wins": 1,
+            "baseline_only_wins": 10,
+            "delta": -0.1875,
+            "ci95": [
+              -0.3125,
+              -0.0625
+            ]
+          },
+          {
+            "baseline": "rule",
+            "candidate": "attention",
+            "valid_pairs": 48,
+            "failed_pairs": 0,
+            "baseline_wins": 47,
+            "candidate_wins": 32,
+            "candidate_only_wins": 1,
+            "baseline_only_wins": 16,
+            "delta": -0.3125,
+            "ci95": [
+              -0.4375,
+              -0.16666666666666666
+            ]
+          },
+          {
+            "baseline": "rule",
+            "candidate": "belief-aux",
+            "valid_pairs": 48,
+            "failed_pairs": 0,
+            "baseline_wins": 47,
+            "candidate_wins": 39,
+            "candidate_only_wins": 1,
+            "baseline_only_wins": 9,
+            "delta": -0.16666666666666666,
+            "ci95": [
+              -0.2916666666666667,
+              -0.041666666666666664
+            ]
+          },
+          {
+            "baseline": "mlp",
+            "candidate": "attention",
+            "valid_pairs": 48,
+            "failed_pairs": 0,
+            "baseline_wins": 38,
+            "candidate_wins": 32,
+            "candidate_only_wins": 0,
+            "baseline_only_wins": 6,
+            "delta": -0.125,
+            "ci95": [
+              -0.22916666666666666,
+              -0.041666666666666664
+            ]
+          },
+          {
+            "baseline": "mlp",
+            "candidate": "belief-aux",
+            "valid_pairs": 48,
+            "failed_pairs": 0,
+            "baseline_wins": 38,
+            "candidate_wins": 39,
+            "candidate_only_wins": 3,
+            "baseline_only_wins": 2,
+            "delta": 0.020833333333333332,
+            "ci95": [
+              -0.0625,
+              0.10416666666666667
+            ]
+          },
+          {
+            "baseline": "attention",
+            "candidate": "belief-aux",
+            "valid_pairs": 48,
+            "failed_pairs": 0,
+            "baseline_wins": 32,
+            "candidate_wins": 39,
+            "candidate_only_wins": 9,
+            "baseline_only_wins": 2,
+            "delta": 0.14583333333333334,
+            "ci95": [
+              0.020833333333333332,
+              0.2708333333333333
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

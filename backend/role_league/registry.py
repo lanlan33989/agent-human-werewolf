@@ -19,6 +19,7 @@ from werewolf_spiel.checkpoint import (
     stable_json,
 )
 from werewolf_spiel.game import make_game
+from werewolf_spiel.heuristic_prior import HeuristicPrior
 
 FORMAT = "werewolf-role-league-v1"
 RULE_FILES = ("engine.py", "night_script.py", "full_train/env.py",
@@ -139,12 +140,14 @@ class EngineRegistry:
         atomic_json(self.path, self.data)
 
     def register(self, role, *, kind, decoder="inline-v1", checkpoint=None,
-                 training=None, parent=None, factory=None, engine_config=None):
+                 training=None, parent=None, factory=None, engine_config=None, prior_strength=None):
         champion = self.champion(role)
         if parent is not None and self.get(parent)["role"] != role:
             raise ValueError("parent must be same role")
         if kind not in {"rule", "random", "ppo", "custom"}:
             raise ValueError("unsupported engine kind")
+        if prior_strength is not None and kind != 'ppo':
+            raise ValueError('policy prior applies only to neural engines')
         decoder_hash = check_decoder(decoder)
         if kind != "custom" and (factory is not None or engine_config):
             raise ValueError("factory/engine_config apply only to custom engines")
@@ -168,6 +171,9 @@ class EngineRegistry:
             if meta["game_signature"] != self.data["game_signature"]:
                 raise ValueError("incompatible game/action checkpoint")
             check_encoder(meta["encoder_factory"], meta["encoder_config"])
+            prior = HeuristicPrior.from_metadata(meta.get('policy_prior'))
+            if prior_strength is not None:
+                prior = HeuristicPrior(prior_strength)
             # A separate immutable file; never share a mutable run checkpoint.
             rel = Path("engines") / role / f"v{version}" / "policy.pt"
             dest = self.root / rel
@@ -177,6 +183,7 @@ class EngineRegistry:
                         encoder_config=meta["encoder_config"],
                         encoder_schema=meta["encoder_schema"],
                         network=meta.get("network", "mlp-v1"),
+                        policy_prior=prior.metadata(),
                         hidden=meta["hidden"], checkpoint=rel.as_posix(),
                         checkpoint_sha256=digest(dest))
         elif checkpoint is not None:

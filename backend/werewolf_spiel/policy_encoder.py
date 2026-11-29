@@ -14,6 +14,7 @@ import numpy as np
 import torch
 from torch import nn
 from full_train.observations import encode_view
+from .heuristic_prior import HeuristicPrior
 from .policy_input import PlayerObservation
 
 POLICY_NETWORKS = ("mlp-v1", "residual-v1")
@@ -24,11 +25,14 @@ class EncoderContext:
     role_names: tuple[str, ...]
     baseline_size: int
     num_actions: int
+    role_counts: tuple[int, ...] = ()
 
 
 def context_for(game) -> EncoderContext:
-    return EncoderContext(game.num_players(), tuple(game.codec.claim_roles),
-                          game.observation_size, game.codec.size)
+    roles = tuple(game.codec.claim_roles)
+    board_roles = [role.value for role in game.board.roles]
+    return EncoderContext(game.num_players(), roles, game.observation_size,
+                          game.codec.size, tuple(board_roles.count(role) for role in roles))
 
 
 class PolicyEncoder(nn.Module):
@@ -153,6 +157,7 @@ class EncodedActorCritic(nn.Module):
             raise ValueError(f"unknown policy network: {network}")
         self.encoder = encoder
         self.network = network
+        self.policy_prior = HeuristicPrior()
         input_layers = [nn.Linear(encoder.output_dim, hidden), nn.Tanh()]
         if network == "mlp-v1":
             self.body = nn.Sequential(*input_layers, nn.Linear(hidden, hidden), nn.Tanh())
@@ -169,7 +174,14 @@ class EncodedActorCritic(nn.Module):
         return self.encoder.move_batch(self.encoder.collate(samples), self.pi.weight.device)
 
     def forward(self, batch):
-        z = self.encoder(batch)
+        return self._action_value(self.encoder(batch))
+
+    def forward_with_belief(self, batch):
+        features, probabilities = self.encoder.encode_with_belief(batch)
+        logits, values = self._action_value(features)
+        return logits, values, probabilities
+
+    def _action_value(self, z):
         if not isinstance(z, torch.Tensor) or z.ndim != 2 or z.shape[1] != self.encoder.output_dim:
             raise ValueError("encoder.forward must produce [batch, output_dim]")
         if not torch.is_floating_point(z) or not bool(torch.isfinite(z).all()):
@@ -193,6 +205,13 @@ def resolve_factory(encoder: str | EncoderFactory) -> EncoderFactory:
     if encoder == "speech-gru":
         from .speech_gru import build_speech_gru
         return build_speech_gru
+    if isinstance(encoder, str) and encoder in ("player-attention-v1", "belief-attention-v1", "event-attention-v1"):
+        from .player_attention import build_attention
+
+        def factory(context, config):
+            return build_attention(context, config, encoder)
+
+        return factory
     if encoder == "baseline":
         def factory(context, config):
             if config:
@@ -200,7 +219,7 @@ def resolve_factory(encoder: str | EncoderFactory) -> EncoderFactory:
             return BaselineEncoder(context)
         return factory
     if not isinstance(encoder, str) or ":" not in encoder:
-        raise ValueError("encoder must be baseline, language-v2, example-sequence, speech-gru, module:factory, or a Python factory")
+        raise ValueError("unknown Encoder; supply a built-in name or trusted module:factory")
     module, name = encoder.split(":", 1)
     factory = getattr(importlib.import_module(module), name)
     if not callable(factory):

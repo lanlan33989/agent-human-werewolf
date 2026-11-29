@@ -110,6 +110,18 @@ python train_headless.py league register --root results/league6 --role wolf \
 
 `intent-zh-v1` 使用同一发言动作目录，确定性生成中文质疑、支持、身份声明和过话。选择 `--encoder speech-gru`、`--decoder intent-zh-v1` 或 `--network residual-v1` 即可逐项对照。默认网络为 `mlp-v1`，网络 ID 记录在 checkpoint 和版本池中。
 
+进阶候选包括 `player-attention-v1`、`event-attention-v1`、`belief-attention-v1`，以及 `concise-zh-v1` 和 `dialogue-zh-v1` 两种措辞。`belief-attention-v1` 可用 `--belief-coef`、`--count-coef` 启用赛后身份监督与公开职业人数约束。所有 Encoder 都可用 `--imitation-coef` 添加同一玩家视图下的规则策略模仿损失。默认系数均为 0。
+
+狼人和预言家可用 `--prior-strength` 启用软启发偏置。范围为 `0` 到 `3`，`1` 为本次实测配置。`league register` 支持用同一 checkpoint 注册不同偏置强度的版本，`league train --init-from <版本>` 支持从同职业、同 Encoder 与网络结构的版本续训。省略强度时，新模型采用 `0`，续训沿用初始版本的强度。checkpoint 和联赛版本均记录偏置配置。见 [软启发偏置实验](soft_prior_results.md)。
+
+将同职业版本注册到一个联赛后，可批量复用相同牌局与非目标席位阵容。`compare` 输出逐版本胜负、两两配对统计及可重放的 `scenarios.json`。
+
+```powershell
+python train_headless.py league compare --root results/headless/league9 --versions seer:v1 seer:v2 seer:v3 --pairs 200 --seed 91001
+```
+
+后续版本用 `--scenario-file` 重放已保存的题库。各方案、预算和实测见 [引擎设计实验](engine_design_results.md)。
+
 当前只支持有限的 pass/accuse/defend/claim 发言协议，保证固定动作 ID 与可重放状态转移；改变动作协议则须重新验收规则并建立新联赛。自定义 Decoder 必须纯函数、确定性、无网络、不以共享状态通信；它不决定技能、目标或胜负。自定义 Policy/Decoder 入口源文件哈希记录于版本元数据，变更文件需注册新版本并保留旧文件（传递依赖、外部权重等也应自行版本化）。任意 Python 插件是可信本地代码而非安全沙箱；不要使用含网络、私有数据或跨席位通信的插件。Encoder 自定义工厂应严格遵守 V4 的 schema 和无跨座位隐式记忆契约。
 
 内置 league 拒绝 `language-v2` 的 `original-llm` 模式；Rule/Random/PPO 本地内置 Encoder、内置 Decoder 不调用 LLM。V4 的旧 `train` 命令保留原有可选外部模型行为。

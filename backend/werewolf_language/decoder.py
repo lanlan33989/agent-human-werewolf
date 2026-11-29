@@ -58,24 +58,56 @@ class IntentChineseDecoder:
     role_labels = {'wolf': '狼人', 'villager': '村民', 'witch': '女巫', 'seer': '预言家',
                    'hunter': '猎人', 'guard': '守卫', 'idiot': '白痴'}
 
-    def render(self, request: DecodeRequest) -> SpeechOutput:
+    def _move(self, request):
         if request.plan.audience != 'public' or len(request.plan.moves) != 1:
             raise ValueError('intent-zh-v1 requires one public move')
         move = request.plan.moves[0]
         if move.kind in ('accuse', 'defend'):
             if len(move.targets) != 1 or not 0 <= move.targets[0] < request.num_players:
                 raise ValueError('invalid speech target')
+        elif move.kind != 'pass' and not (move.kind == 'claim_role' and move.role_claim in self.role_labels):
+            raise ValueError(f'unsupported speech move: {move.kind}')
+        return move
+
+    def render(self, request: DecodeRequest) -> SpeechOutput:
+        move = self._move(request)
+        if move.kind in ('accuse', 'defend'):
             seat = move.targets[0] + 1
             if move.kind == 'accuse':
                 text = f'我怀疑{seat}号。请说说你的判断依据。'
             else:
                 text = f'我支持{seat}号。之后有新信息，我会重新判断。'
-        elif move.kind == 'claim_role' and move.role_claim in self.role_labels:
+        elif move.kind == 'claim_role':
             text = f'我声明自己是{self.role_labels[move.role_claim]}。'
-        elif move.kind == 'pass':
-            text = '我先听其他人的意见。'
         else:
-            raise ValueError(f'unsupported speech move: {move.kind}')
+            text = '我先听其他人的意见。'
+        if len(text) > request.plan.max_chars:
+            raise ValueError('speech exceeds plan length')
+        return SpeechOutput(text, 'ok', self.version)
+
+
+class ControlledIntentDecoder(IntentChineseDecoder):
+    """Two wordings for the same four public intents and no additional facts."""
+
+    templates = {
+        'concise-zh-v1': ('我怀疑{seat}号。', '我支持{seat}号。', '我声明自己是{role}。', '过。'),
+        'dialogue-zh-v1': ('我怀疑{seat}号。{seat}号，你愿意回应吗？',
+                           '我支持{seat}号。{seat}号，请说说你的理由。',
+                           '我声明自己是{role}，欢迎大家提问。', '我先听一轮，欢迎大家继续讨论。'),
+    }
+
+    def __init__(self, version):
+        self.version = version
+
+    def render(self, request: DecodeRequest) -> SpeechOutput:
+        move = self._move(request)
+        accuse, defend, claim, idle = self.templates[self.version]
+        if move.kind in ('accuse', 'defend'):
+            text = (accuse if move.kind == 'accuse' else defend).format(seat=move.targets[0] + 1)
+        elif move.kind == 'claim_role':
+            text = claim.format(role=self.role_labels[move.role_claim])
+        else:
+            text = idle
         if len(text) > request.plan.max_chars:
             raise ValueError('speech exceeds plan length')
         return SpeechOutput(text, 'ok', self.version)

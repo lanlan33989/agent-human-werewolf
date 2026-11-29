@@ -312,7 +312,8 @@ def test_seer_commits_once_and_retains_investigations(action, investigations, co
     assert json.loads(state.observation_string(4))["investigations"] == investigations
 
 
-def test_seer_observation_before_commit_is_independent_of_hidden_roles():
+@pytest.mark.parametrize('encoder_name', ['baseline', 'player-attention-v1', 'belief-attention-v1', 'event-attention-v1'])
+def test_seer_observation_before_commit_is_independent_of_hidden_roles(encoder_name):
     import torch
     from full_train.actions import Command
     from werewolf_spiel.policy_encoder import context_for, create_model, resolve_factory
@@ -335,7 +336,7 @@ def test_seer_observation_before_commit_is_independent_of_hidden_roles():
     assert a.information_state_string(4) == b.information_state_string(4)
     observations = [player_observation(state, 4) for state in worlds]
     assert observations[0] == observations[1]
-    model = create_model(resolve_factory("baseline"), context_for(game), {}, hidden=16)
+    model = create_model(resolve_factory(encoder_name), context_for(game), {}, hidden=16)
     encoder = model.encoder
     batch = encoder.collate([encoder.prepare(obs) for obs in observations])
     with torch.no_grad():
@@ -343,3 +344,18 @@ def test_seer_observation_before_commit_is_independent_of_hidden_roles():
         logits, _ = model(batch)
     torch.testing.assert_close(features[0], features[1])
     torch.testing.assert_close(logits[0], logits[1])
+    if encoder_name == 'belief-attention-v1':
+        from dataclasses import replace
+
+        with torch.no_grad():
+            _, _, belief = model.forward_with_belief(batch)
+            visible = replace(observations[0], view={**observations[0].view,
+                                                     'investigations': {0: True, 1: False}})
+            _, _, after = model.forward_with_belief(model.collate([model.prepare(visible)]))
+        roles = game.codec.claim_roles
+        assert torch.count_nonzero(belief[..., roles.index('guard')]) == 0
+        assert belief[0, 4, roles.index('seer')] == 1
+        assert after[0, 0, roles.index('wolf')] == 1
+        assert after[0, 1, roles.index('wolf')] == 0
+        assert torch.count_nonzero(after[0, 1]) > 1
+        torch.testing.assert_close(belief.sum(-1), torch.ones_like(belief.sum(-1)))

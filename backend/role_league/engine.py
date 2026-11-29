@@ -8,6 +8,7 @@ from __future__ import annotations
 from full_train.agents import RandomAgent, RuleAgent, Decision
 from werewolf_spiel.checkpoint import load_policy
 from werewolf_spiel.encoded_agent import EncodedAgent
+from werewolf_spiel.heuristic_prior import HeuristicPrior
 from werewolf_spiel.policy_encoder import resolve_device, context_for
 from .registry import check_encoder, check_decoder, local_factory
 
@@ -28,11 +29,12 @@ class VisibleOnlyAgent:
 
 class RoleEngine:
     """One version implements bind(seed) and a deterministic decoder protocol."""
-    def __init__(self, spec, model=None, *, factory=None, context=None):
+    def __init__(self, spec, model=None, *, factory=None, context=None, teacher_codec=None):
         self.spec = spec
         self.model = model
         self.factory = factory
         self.context = context
+        self.teacher_codec = teacher_codec
 
     @property
     def decoder(self):
@@ -41,7 +43,9 @@ class RoleEngine:
     def bind(self, seed, *, training=False, greedy=False):
         kind = self.spec["kind"]
         if kind == "ppo":
-            return EncodedAgent(self.model, training=training, greedy=greedy, seed=seed)
+            prior = HeuristicPrior.from_metadata(self.spec['policy_prior']) if 'policy_prior' in self.spec else None
+            return EncodedAgent(self.model, training=training, greedy=greedy, seed=seed,
+                                teacher_codec=self.teacher_codec, policy_prior=prior)
         if training:
             raise ValueError("rule/random engines do not collect PPO samples")
         if kind == "rule":

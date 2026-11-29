@@ -4,6 +4,7 @@ from collections import Counter
 from pathlib import Path
 import math
 import random
+from time import perf_counter
 import uuid
 
 import numpy as np
@@ -11,6 +12,7 @@ import torch
 
 from full_train.speech import decoder_supported
 from werewolf_spiel.checkpoint import atomic_json, load_policy, save_policy, stable_json
+from werewolf_spiel.heuristic_prior import HeuristicPrior
 from werewolf_spiel.policy_encoder import (
     context_for, create_model, resolve_device, resolve_factory,
 )
@@ -31,12 +33,23 @@ def run_dir(registry, section, role):
 def train_candidate(registry, role, *, encoder="baseline", encoder_config=None,
                     decoder="inline-v1", network="mlp-v1", hidden=128, iterations=4, games_per_iter=24,
                     seed=42, scope="single", lr=3e-4, ppo_epochs=3, batch_size=256,
-                    device="cpu", warm_start=False):
+                    device="cpu", warm_start=False, belief_coef=0.0, count_coef=0.0, imitation_coef=0.0,
+                    prior_strength=None, init_from=None):
     if min(iterations, games_per_iter, ppo_epochs, batch_size, hidden) <= 0 or not math.isfinite(lr) or lr <= 0:
         raise ValueError("positive finite training parameters required")
     if not decoder_supported(decoder) or scope not in {"single", "all"}:
         raise ValueError("unsupported decoder or training scope")
-    parent = registry.champion(role)
+    if any(not math.isfinite(coef) or coef < 0 for coef in (belief_coef, count_coef, imitation_coef)):
+        raise ValueError('auxiliary coefficients must be nonnegative and finite')
+    auxiliary = bool(belief_coef or count_coef)
+    if auxiliary and encoder != 'belief-attention-v1':
+        raise ValueError('auxiliary losses require belief-attention-v1')
+    if warm_start and init_from is not None:
+        raise ValueError('choose warm_start or init_from')
+    prior = HeuristicPrior(prior_strength) if prior_strength is not None else None
+    parent = registry.champion(role) if init_from is None else init_from
+    if registry.get(parent)['role'] != role:
+        raise ValueError('initial engine must match the training role')
     config = stable_json({} if encoder_config is None else encoder_config)
     check_encoder(encoder, config)
     check_decoder(decoder)
@@ -47,21 +60,26 @@ def train_candidate(registry, role, *, encoder="baseline", encoder_config=None,
     torch.set_num_threads(1)
     torch.manual_seed(seed_for(seed, "model"))
     np.random.seed(seed_for(seed, "numpy") % 2**32)
-    if warm_start:
+    if warm_start or init_from is not None:
         spec = registry.get(parent)
         if (spec["kind"], spec["encoder"], spec["encoder_config"], spec.get("hidden"),
                 spec.get("network", "mlp-v1")) != ("ppo", encoder, config, hidden, network):
-            raise ValueError("warm start requires same champion architecture; otherwise retrain")
+            raise ValueError("warm start requires the same initial encoder and network architecture")
         _, model, _ = load_policy(registry.checkpoint_path(spec), game=game, device=device)
+        if 'policy_prior' in spec:
+            model.policy_prior = HeuristicPrior.from_metadata(spec['policy_prior'])
         model.requires_grad_(True)
     else:
         model = create_model(resolve_factory(encoder), context_for(game), config,
                              hidden=hidden, device=device, network=network)
+    if prior is not None:
+        model.policy_prior = prior
     # All other engines are frozen; only the candidate's on-policy samples are used.
     optimizer = torch.optim.Adam(model.parameters(), lr=lr)
     old_weights = {k: v.detach().clone() for k, v in model.named_parameters()}
     candidate = RoleEngine({"id": f"{role}:training", "role": role,
-                            "kind": "ppo", "decoder": decoder}, model)
+                            "kind": "ppo", "decoder": decoder}, model,
+                           teacher_codec=game.codec if imitation_coef else None)
     loader = EngineLoader(registry, device)
     path = run_dir(registry, "training", role)
     setup = {"role": role, "parent": parent, "encoder": encoder,
@@ -69,11 +87,15 @@ def train_candidate(registry, role, *, encoder="baseline", encoder_config=None,
              "headless_protocol": registry.data["game_signature"]["headless_protocol"],
              "scope": scope, "iterations": iterations, "games_per_iter": games_per_iter,
              "seed": seed, "lr": lr, "ppo_epochs": ppo_epochs, "batch_size": batch_size,
-             "device": str(device), "warm_start": warm_start, "snapshot": snapshot}
+             "device": str(device), "warm_start": warm_start, "snapshot": snapshot,
+             "belief_coef": belief_coef, "count_coef": count_coef, "imitation_coef": imitation_coef,
+             "policy_prior": model.policy_prior.metadata(), "init_from": init_from}
     atomic_json(path / "experiment.json", setup)
     logs = []
+    role_ids = {name: i for i, name in enumerate(game.codec.claim_roles)}
     for it in range(iterations):
-        samples, outcomes, rows = [], Counter(), []
+        started = perf_counter()
+        samples, outcomes, rows, labels = [], Counter(), [], []
         for index in range(games_per_iter):
             deal_seed = seed_for(seed, "training-deal", role, generation_key, it, index)
             rng = random.Random(seed_for(deal_seed, "matchmaker"))
@@ -86,7 +108,8 @@ def train_candidate(registry, role, *, encoder="baseline", encoder_config=None,
                                trained=targets, collect=True)
             rows.append({"seed": deal_seed, "roles": list(roles), "targets": list(targets),
                          "lineup": [x.spec["id"] for x in lineup], "winner": result["winner"],
-                         "truncated": result["truncated"], "rounds": result["rounds"]})
+                         "truncated": result["truncated"], "rounds": result["rounds"],
+                         "decisions": result["decision_count"]})
             if result["truncated"]:
                 atomic_json(path / "failed_game.json", rows[-1])
                 raise RuntimeError(f"truncated training match; see {path}")
@@ -96,11 +119,18 @@ def train_candidate(registry, role, *, encoder="baseline", encoder_config=None,
                     if transition.role != role:
                         raise RuntimeError("cross-role training sample")
                     samples.append(transition)
+                    if auxiliary:
+                        # Trusted post-game labels stay separate from policy payloads and rollout.
+                        labels.append([role_ids[name] for name in result['roles']])
         if not samples:
             raise RuntimeError("no on-policy decisions; increase game count")
-        update = ppo_update(model, optimizer, samples, epochs=ppo_epochs, batch_size=batch_size)
+        update = ppo_update(model, optimizer, samples, epochs=ppo_epochs, batch_size=batch_size,
+                            role_labels=labels if auxiliary else None, belief_coef=belief_coef,
+                            count_coef=count_coef, imitation_coef=imitation_coef)
         logs.append({"iteration": it + 1, "outcomes": dict(outcomes),
                      "complete_games": games_per_iter, "samples_by_role": {role: len(samples)},
+                     "environment_decisions": sum(row['decisions'] for row in rows),
+                     "wall_seconds": perf_counter() - started,
                      **update, "games": rows})
         atomic_json(path / "training_log.json", logs)
     changed = {k for k, v in model.named_parameters() if not torch.equal(old_weights[k], v)}
@@ -112,7 +142,9 @@ def train_candidate(registry, role, *, encoder="baseline", encoder_config=None,
                "weights_changed": bool(changed),
                "encoder_weights_changed": any(x.startswith("encoder.") for x in changed),
                "run": str(path.relative_to(registry.root)), "seed": seed,
-               "scope": scope, "snapshot": snapshot}
+               "scope": scope, "snapshot": snapshot, "belief_coef": belief_coef,
+               "count_coef": count_coef, "imitation_coef": imitation_coef,
+               "policy_prior": model.policy_prior.metadata(), "init_from": init_from}
     name = registry.register(role, kind="ppo", decoder=decoder, checkpoint=checkpoint,
                              parent=parent, training=metrics)
     return {"candidate": name, "metrics": metrics}

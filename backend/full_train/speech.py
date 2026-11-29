@@ -6,7 +6,7 @@ the role table, investigations, seed, or another player's observation.
 """
 from __future__ import annotations
 
-DECODERS = ("inline-v1", "template-v2", "intent-zh-v1")
+DECODERS = ("inline-v1", "template-v2", "intent-zh-v1", "concise-zh-v1", "dialogue-zh-v1")
 
 
 def decoder_supported(mode):
@@ -26,7 +26,7 @@ def render_speech(mode, cmd, seat, players, role_names):
         return '我暂时没有更多可靠的信息。'
     if not decoder_supported(mode):
         raise ValueError(f"unknown deterministic decoder: {mode}")
-    from werewolf_language.decoder import IntentChineseDecoder, TemplateDecoder
+    from werewolf_language.decoder import ControlledIntentDecoder, IntentChineseDecoder, TemplateDecoder
     from werewolf_language.schema import DecodeRequest, PlannedMove, SpeechPlan
     if cmd.kind in ('accuse', 'defend'):
         move = PlannedMove(cmd.kind, targets=(cmd.target,))
@@ -41,6 +41,8 @@ def render_speech(mode, cmd, seat, players, role_names):
         return TemplateDecoder().render(request).text
     if mode == "intent-zh-v1":
         return IntentChineseDecoder().render(request).text
+    if mode in ControlledIntentDecoder.templates:
+        return ControlledIntentDecoder(mode).render(request).text
     # Explicitly trusted local deterministic function: DecodeRequest -> str.
     # It receives neither a Game/State nor any secret view fields.
     import importlib

@@ -15,6 +15,8 @@ class Decision:
     log_prob: float = 0.0
     value: float = 0.0
     policy_trained: bool = False
+    teacher_action: int | None = None
+    action_bias: tuple[float, ...] | None = None
 
 
 class RandomAgent:
