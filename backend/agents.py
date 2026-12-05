@@ -25,8 +25,9 @@ from __future__ import annotations
 import json
 import random
 import re
-from dataclasses import dataclass
 from typing import Any, Callable, Dict, List, Optional, Tuple
+
+from agent_api import Decision, PlayerAgent
 
 # 「怀疑走向」那句话由测量层渲染（它只是个纯函数，在这里用一下）。
 # 注意方向：agents → metrics 单向，metrics 谁都不依赖。
@@ -1347,7 +1348,8 @@ def build_messages(view: Dict[str, Any], public_history: List[str],
     # 桌上通用的短说法（L0）：放在任务之前，让它先想到"这些词可以直接用"。
     user += HEAD_WOLF_TERMS + WOLF_TERMS + "\n\n"
     # 本身份的常规打法（只出现在本人这屏里 —— 每个座位只拿自己的 view）。
-    _pb = PRIVATE_LINES.get("play_" + str(view.get("role", "")), "")
+    _pb = PRIVATE_LINES.get(
+        "play_" + str(view.get("role_mechanics") or view.get("role", "")), "")
     if _pb:
         user += HEAD_PLAYBOOK + _pb + "\n\n"
     user += HEAD_TASK + task
@@ -1429,20 +1431,8 @@ def leak_check(text: str, view: Dict[str, Any]) -> List[str]:
 
 # ================================================================ Agent
 
-@dataclass
-class Decision:
-    text: str = ""
-    target: Optional[int] = None
-    yes: Optional[bool] = None      # 「要不要」类决策（女巫用药）；None = 没问过 / 没听懂
-    raw: str = ""
-    rejected: List[str] = None  # type: ignore[assignment]
-    # 局势卡（G4）：这段公开发言的要点（怀疑谁 / 站边谁 / 自称什么）。
-    # 它会被**全桌**看到，所以只放"能从他刚说的话里得到"的东西（见 sanitize_card）。
-    card: Optional[Dict[str, Any]] = None
-
-    def __post_init__(self) -> None:
-        if self.rejected is None:
-            self.rejected = []
+# Decision 已搬到 `agent_api`（统一接口层）；这里保留同名导入，
+# 旧代码 `from agents import Decision` 不受影响。
 
 
 # 任务描述刻意**逼它先看发言再决定** —— 用户实测报过：AI 的投票跟场上发言毫无关系。
@@ -1527,8 +1517,13 @@ TASKS = {
 }
 
 
-class Agent:
-    """把「看视图 → 组 prompt → 出决策 → 校验」这条链固定下来。"""
+class Agent(PlayerAgent):
+    """把「看视图 → 组 prompt → 出决策 → 校验」这条链固定下来。
+
+    2026-11-04：它现在显式实现 `agent_api.PlayerAgent` —— 引擎/驱动器只认
+    那 4 个决策方法；提示词 AI 只是其中一种实现。
+    """
+    kind = "prompt"
 
     def __init__(self, seat: int, chat_fn: Optional[ChatFn] = None,
                  level: Optional[str] = None) -> None:
@@ -1603,6 +1598,11 @@ class Agent:
                               level=self.level, summarize=self.summarize,
                               experiences=self.experiences,
                               personality=self.personality)
+
+    @property
+    def prefetch(self) -> bool:
+        """有模型通道 ⇒ 夜间决策值得后台预跑（规则机器人不预跑）。"""
+        return self.chat_fn is not None
 
     def follows_team(self) -> bool:
         """
@@ -1849,6 +1849,7 @@ class Agent:
 
 class ScriptedAgent(Agent):
     """确定性假玩家：不调模型，用于把编排链路测通。"""
+    kind = "scripted"
 
     def __init__(self, seat: int, script: Optional[List[str]] = None) -> None:
         super().__init__(seat)
@@ -1866,6 +1867,7 @@ class ScriptedAgent(Agent):
 class LlmAgent(Agent):
     """
     真实模型。chat_fn 由调用方注入（见 server.py 的 `OpenAICompatLlm.chat_messages`）。
+    `kind = "prompt"`：它是统一接口下的「提示词 AI」实现。
 
     重点是**失败必须退化，不能让一局卡住**：真模型会超时、会 429、会返回空串、
     会给一个解析不出的座位号。这些在真人局里一定会遇到，而它们的正确后果是
@@ -1914,11 +1916,13 @@ class LlmAgent(Agent):
 class RuleAgent(Agent):
     """
     规则驱动的 AI 玩家：不调模型，但产出**有意义的**中文发言。
+    `kind = "rule"`：统一接口下的本地兜底实现。
 
     用途：还没接 LLM 时，让界面上有像样的对话可看可读。
     它天然不泄露私有信息 —— 发言模板里根本不含私有数据，
     这正好也是一个隔离的对照组：当 LLM 接入后，可以用它来比对"模型会不会说漏"。
     """
+    kind = "rule"
 
     def __init__(self, seat: int, rng: Optional[random.Random] = None) -> None:
         super().__init__(seat)
@@ -1989,7 +1993,7 @@ class RuleAgent(Agent):
         return sorted(prog.get("spoken") or [])
 
     def _compose(self, view: Dict[str, Any]) -> str:
-        role = view["role"]
+        role = view.get("role_mechanics") or view["role"]
         others = self._others(view)
         spoken = [s for s in self._spoken_already(view) if s != self.seat]
 

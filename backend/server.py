@@ -269,6 +269,7 @@ app.add_middleware(
 
 # 对局 API（D4）：把规则引擎与 AI 玩家接到 HTTP 上
 import game_api  # noqa: E402
+import agent_registry  # noqa: E402  AI 玩家可插拔：统一工厂入口
 import summarize  # noqa: E402
 
 app.include_router(game_api.router)
@@ -396,7 +397,12 @@ def _llm_agent_factory(seat: int, rng):
     return ag
 
 
-game_api.AI_AGENT_FACTORY = _llm_agent_factory
+# 2026-11-04：现有提示词 AI 注册为 `prompt`（默认）；`AI_PLAYER=http` /
+# `AI_PLAYER=agents_plugins.my_agent` 等由 agent_registry 解析。
+# `AI_AGENT_FACTORY` 仍保留为统一入口，旧测试/脚本照旧可覆盖它。
+agent_registry.register("prompt", _llm_agent_factory)
+agent_registry.set_default("prompt")
+game_api.AI_AGENT_FACTORY = agent_registry.create
 
 
 # ---------------------------------------------------------------- 摘要通道（G2 + H4）

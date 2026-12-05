@@ -44,12 +44,19 @@
 import os
 from typing import Dict, List, Optional
 
-# ---------------------------------------------------------------- 时长（秒，用户定）
-WIN_GUARD = 15          # 守卫请睁眼
-WIN_WOLF = 20           # 狼人请睁眼（**只有查不到人数时的兜底**，见下）
-WIN_GOD = 15            # 女巫两问 / 预言家 / 猎人开枪
-AI_VOTE_GRACE = 5       # AI 投票兜底
-GAP = 3                 # 闭眼句之后、下一个开眼句之前的留白（用户定：3 秒）
+import rules_config as _rc
+
+# ---------------------------------------------------------------- 时长（秒）
+# ★ 2026-12-05：夜间顺序 / 台词 / 窗口全部搬进 game_config.json（rules_config 读）。
+#   下面的常量与 NIGHT_NODES 都是**从配置生成**的，外部 import 名不变。
+_NIGHT = _rc.night()
+_NODES_CFG: Dict[str, Dict] = _NIGHT.get("nodes") or {}
+
+WIN_GUARD = int((_NODES_CFG.get("guard") or {}).get("window", 15) or 15)
+WIN_WOLF = int((_NODES_CFG.get("wolf") or {}).get("window", 20) or 20)
+WIN_GOD = int((_NODES_CFG.get("seer") or {}).get("window", 15) or 15)
+AI_VOTE_GRACE = 5       # AI 投票兜底（投票不在夜间剧本里，固定 5 秒）
+GAP = int(_NIGHT.get("gap", 3))
 
 # ★ 狼刀窗口按**人数**定（2026-10-28 用户定）：
 #     6 人局 30 秒 / 9 人局 60 秒 / 12 人局 90 秒。
@@ -57,10 +64,14 @@ GAP = 3                 # 闭眼句之后、下一个开眼句之前的留白（
 #   只要狼全是 AI，桌上光凭这个节奏就能断定"狼队没人" —— 这是结构性泄露。
 #   窗口拉长之后，人类狼有充分时间改刀，AI 狼也照常在这段时间里协商。
 #   窗口**结束的那一刻**才结算，以当时的点子为准（见 engine.settle_wolf_window）。
-WOLF_WIN_BY_SIZE = {6: 30, 9: 60, 12: 90}
-WOLF_WIN_DEFAULT = 60   # 不在表里的人局：按 9 人档（60 秒）
-WOLF_LAST_CALL = 15     # 剩余多少秒时法官喊一句
-WOLF_LAST_CALL_SAY = "还剩15秒"
+_WOLF_NODE = _NODES_CFG.get("wolf") or {}
+WOLF_WIN_BY_SIZE = {int(k): int(v) for k, v in
+                    (_WOLF_NODE.get("window_by_size")
+                     or _NIGHT.get("wolf_window_by_size")
+                     or {6: 30, 9: 60, 12: 90}).items()}
+WOLF_WIN_DEFAULT = int(_NIGHT.get("wolf_window_default", 60))
+WOLF_LAST_CALL = int(_NIGHT.get("wolf_last_call", 15))
+WOLF_LAST_CALL_SAY = str(_NIGHT.get("wolf_last_call_say", "还剩15秒"))
 
 
 def wolf_window(size: Optional[int]) -> int:
@@ -113,112 +124,94 @@ def _scaled(sec: Optional[float]) -> float:
 
 # 这两个节点的播报**不由节点时钟发**：
 # "天黑请闭眼" 由引擎 _open_night 的公共播报承担，"天亮" 由 open_discuss 承担。
-SKIP_IN_ANNOUNCE = ("open", "dawn")
+# 哪些节点跳过由配置的 `skip_in_announce` 决定（见 game_config.json）。
+SKIP_IN_ANNOUNCE = tuple(
+    nid for nid in (_NIGHT.get("order") or [])
+    if (_NODES_CFG.get(nid) or {}).get("skip_in_announce"))
 # 第三期之后**没有**"延后补播"的节点了 —— 预言家结果/闭眼就是两个普通节点，
 # 由节点时钟在窗口结束时按顺序发。旧名字保留（空元组）防老 import 炸。
 DEFERRED: tuple = ()
 
-# 节点 → 前端夜间门控用的 stage（= engine.Role 的 value）。
-# ⚠️ 女巫两问：`witch_heal` 那一条带 stage="witch"（面板在她那句念到之后开），
-#    `witch_poison` 也带 stage="witch"（同一个角色的第二个窗口）。
-STAGE: Dict[str, str] = {
-    "guard": "guard", "wolf": "wolf",
-    "witch_heal": "witch", "witch_poison": "witch",
-    "seer": "seer", "seer_result": "seer_result", "seer_close": "seer_close",
-    "open": "open", "dawn": "dawn",
-}
 
+def _node_from_cfg(nid: str, cfg: Dict) -> Dict:
+    """配置节点 → 运行时节点（字段名与旧 `node()` 产物保持兼容）。"""
+    role = cfg.get("role")
+    roles = tuple(cfg.get("roles") or ((role,) if role else ()))
+    action = cfg.get("action")
+    # JSON 的键都是字符串：窗口人数表统一成 int 键（否则人数比较会 TypeError）。
+    wbs = cfg.get("window_by_size")
+    wbs = {int(k): int(v) for k, v in wbs.items()} if wbs else None
+    # stage = 前端夜间门控用的角色键：有动作的节点归它的角色（女巫两问都归
+    # "witch"），纯播报节点归节点 id（seer_result / seer_close / open / dawn）。
+    stage = cfg.get("stage") or (role if action else nid)
+    return dict(
+        id=nid,
+        say=str(cfg.get("say") or ""),
+        win=cfg.get("window", 0),
+        window=cfg.get("window", 0),
+        window_by_size=wbs,
+        gap=cfg.get("gap", 0),
+        close=cfg.get("close"),
+        close_gap=cfg.get("close_gap", GAP),
+        panel=cfg.get("panel"),
+        harvest_start=tuple(cfg.get("harvest_start") or ()),
+        harvest_end=tuple(cfg.get("harvest_end") or ()),
+        roles=roles,
+        role=role,
+        action=action,
+        step=cfg.get("step"),
+        stage=stage,
+        default=cfg.get("default"),
+        accept_noop=bool(cfg.get("accept_noop")),
+        skip_in_announce=bool(cfg.get("skip_in_announce")),
+    )
+
+
+# 夜剧本。build() 按板子过滤 roles；**顺序就是播报顺序**（配置的 night.order）。
+NIGHT_NODES: List[Dict] = [
+    _node_from_cfg(nid, _NODES_CFG[nid])
+    for nid in (_NIGHT.get("order") or [])
+    if nid in _NODES_CFG
+]
+
+_BY_ID: Dict[str, Dict] = {nd["id"]: nd for nd in NIGHT_NODES}
+# 节点 → 前端夜间门控用的 stage（= engine.Role 的 value / 节点 id）。
+STAGE: Dict[str, str] = {nd["id"]: nd["stage"] for nd in NIGHT_NODES}
 # 动作 → 节点（**窗口/门控都按节点查**，绝不再立第二份数字或第二份映射）。
 # "confirm" 不是独立动作（它是狼刀的锁定键），"pass" 是放弃 —— 都不带节点。
-ACT_NODE: Dict[str, str] = {
-    "guard": "guard",
-    "kill": "wolf",
-    "heal": "witch_heal",
-    "poison": "witch_poison",
-    "investigate": "seer",
-}
+ACT_NODE: Dict[str, str] = {nd["action"]: nd["id"]
+                            for nd in NIGHT_NODES if nd.get("action")}
+_NODE_ACTS: Dict[str, tuple] = {}
+for _act, _nid in ACT_NODE.items():
+    _NODE_ACTS[_nid] = tuple(_NODE_ACTS.get(_nid, ())) + (_act,)
 
 
 def stage_of(node_id: str) -> Optional[str]:
     return STAGE.get(node_id)
 
 
-def node(say: str, nid: str, win: int = 0, gap: int = 0,
-         close: Optional[str] = None, close_gap: int = GAP,
-         panel: Optional[str] = None, run: tuple = (),
-         harvest_start: tuple = (), harvest_end: tuple = (),
-         roles: tuple = (),
-         default: Optional[str] = None, accept_noop: bool = False) -> Dict:
-    """剧本节点。
-
-    · `win`       = 倒计时窗口（秒，原始值；查表时按 `_WIN_SCALE` 缩放）
-    · `gap`       = 开眼句之后的留白（默认 0 = "窗口结束的同时念闭眼句"）
-    · `close`/`close_gap` = 闭眼句 / 它之后的留白（默认 GAP）
-    · `roles`     = 该节点涉及的角色键（空 = 无条件保留）
-    · `default`   = 🔴 2026-10-08 表化（用户定的「alarm 架构」①）：到点没人操作
-                    注入什么。'pass'=放弃；'follow_kill'=狼刀跟随已点过的狼；
-                    **None=什么都不注入**（女巫解药：注入 pass 会把毒药那一问
-                    掐死 —— `witch_asked` 一置位就再也不会问了，用户要它照常走）。
-                    驱动器不再按 acts 猜（第四起事故的案发地就在那串分支里）。
-    · `accept_noop` = noop 占位待办（女巫"药已用"防泄露）算不算本节点的人类。
-    """
-    return dict(id=nid, say=say, win=win, gap=gap, close=close,
-                close_gap=close_gap, panel=panel, run=run,
-                harvest_start=harvest_start, harvest_end=harvest_end,
-                roles=roles, default=default, accept_noop=accept_noop)
-
-
-# 夜剧本。build() 按板子过滤 roles；**顺序就是播报顺序**。
-NIGHT_NODES: List[Dict] = [
-    node("第{n}夜，天黑请闭眼", "open", gap=GAP),
-    node("守卫请睁眼，请选择今晚你要守护的人", "guard", win=WIN_GUARD,
-         panel="pick", run=("guard",), roles=("guard",), close="守卫请闭眼",
-         default="pass"),
-    node("狼人请睁眼，请选择今晚你们要击杀的人", "wolf", win=WIN_WOLF,
-         panel="wolf", run=("wolf",), harvest_start=("guard", "wolf"),
-         roles=("wolf",), close="狼人请闭眼", default="follow_kill"),
-    # 女巫两问跨节点连续：解药 toggle + 毒药轮盘，面板不消失（一个会话两个窗口）。
-    # 第二句是**同时**念的（gap=0）—— 定稿：「15秒倒计时结束的同时→…→同时
-    # 【播报】你要使用毒药吗？」。
-    # ⚠️ 解药那句**带"今晚死的是他，你要救吗？"**（定稿逐字："同时【播报】女巫请睁眼，
-    #    今晚死的是他，你要救吗？"）。这句是**固定文案**（不点名）⇒ 全桌听见也不泄露是谁；
-    #    "谁被刀"由人类女巫那屏的**抓痕**（`.victim`）承担；空刀则没有抓痕、按钮置灰。
-    #    🔴 我上一版按"播报文案固定不变"把这段砍掉了 —— 那是**误读**（用户当天纠正）。
-    node("女巫请睁眼，今晚死的是他，你要救吗？", "witch_heal", win=WIN_GOD,
-         panel="witch_heal", run=("witch",), roles=("witch",),
-         accept_noop=True),          # default=None：到点**绝不**注入（否则掐死毒药问）
-    node("你要使用毒药吗？", "witch_poison", win=WIN_GOD,
-         panel="witch_poison", roles=("witch",), close="女巫请闭眼",
-         default="pass", accept_noop=True),
-    node("预言家请睁眼，请选择今晚你要查验的人", "seer", win=WIN_GOD,
-         panel="pick", run=("seer",), harvest_end=("witch", "seer"),
-         roles=("seer",), close=None, default="pass"),
-    # 预言家的收尾是**两个节点**（不是一个节点加两句）：
-    #   窗口结束的同时念「他是这个」（gap=0），3 秒后念「预言家请闭眼」，
-    #   再 3 秒后引擎念「天亮了…」—— 逐字对齐定稿。
-    node("他是这个", "seer_result", win=0, gap=GAP, panel="seer_result",
-         roles=("seer",)),
-    # 🔴 2026-10-12（用户四人局实机：没有"预言家请睁眼"却有"预言家请闭眼"）：
-    #    本节点原来**忘了挂 roles 过滤** —— seer/seer_result 都按板上有没有预言家
-    #    过滤，唯独收尾这一句无条件保留 ⇒ 没有预言家的局，夜里凭空念一句
-    #    "预言家请闭眼"。三段必须一起过滤。
-    node("预言家请闭眼", "seer_close", win=0, gap=GAP, roles=("seer",)),
-    node("天亮了，请所有玩家睁眼", "dawn", gap=0),
-]
-
-_BY_ID: Dict[str, Dict] = {nd["id"]: nd for nd in NIGHT_NODES}
-_NODE_ACTS: Dict[str, tuple] = {}
-for _act, _nid in ACT_NODE.items():
-    _NODE_ACTS[_nid] = tuple(_NODE_ACTS.get(_nid, ())) + (_act,)
+def action_of(node_id: Optional[str]) -> Optional[str]:
+    """节点对应的动作（kill/heal/...；纯播报节点 = None）。"""
+    nd = _BY_ID.get(node_id or "")
+    return nd.get("action") if nd else None
 
 
 def build(roles_present: set, round_no: int) -> List[Dict]:
     """按本局板子生成实际节点表。roles_present = 引擎 Role.value 的集合。
-    只按板子过滤（公开信息）；药/死状态不影响节点存在。"""
+
+    只按板子过滤（公开信息）；药/死状态不影响节点存在。
+    2026-12-05：同时认 `mechanics` —— 配置里的新角色（如狼女）复用狼的节点时，
+    只要她的 mechanics=wolf，板子里有她就保留狼刀节点。
+    """
+    present = set(roles_present or ())
+    present |= {_rc.role_mech(r) for r in list(present)}
     out: List[Dict] = []
     for nd in NIGHT_NODES:
-        if nd["roles"] and not set(nd["roles"]) & roles_present:
-            continue
+        if nd["roles"]:
+            need = set(nd["roles"])
+            need |= {_rc.role_mech(r) for r in nd["roles"]}
+            if not need & present:
+                continue
         d = dict(nd)
         d["say"] = d["say"].replace("{n}", str(round_no))
         out.append(d)
@@ -256,20 +249,28 @@ def node_for_acts(acts) -> Optional[str]:
     return None
 
 
+def _nearest_window(by_size: Dict[int, int], size: int) -> int:
+    """按最近的档位取窗口（8/10/11 人这类自定义局别掉进偏短的档）。"""
+    if size in by_size:
+        return by_size[size]
+    return by_size[min(by_size, key=lambda k: (abs(k - size), k))]
+
+
 def window_of(node_id: Optional[str], size: Optional[int] = None) -> float:
     """节点的倒计时窗口（秒，已按 `_WIN_SCALE` 缩放）。
 
-    狼刀节点**不看表里的 `win`**，改按人数现算（6/9/12 人 = 30/60/90 秒，
-    见 `wolf_window`）。这是 2026-10-28 用户定的：节奏本身会暴露狼队全是 AI。
-    `size` 传 None 时退回表里的兜底值（20 秒），只给"还拿不到人数"的老调用方用。
+    节点配了 `window_by_size`（狼刀就是这种）⇒ 按人数现算（6/9/12 人 =
+    30/60/90 秒）；`size` 传 None 时退回节点自己的 `window` 兜底值。
     查不到节点的 = 神职档 15s。
     """
-    if node_id == "wolf":
-        return _scaled(wolf_window(size) if size else WIN_WOLF)
     nd = _BY_ID.get(node_id or "")
     if nd is None:
         return _scaled(WIN_GOD)
-    return _scaled(nd.get("win"))
+    by_size = nd.get("window_by_size")
+    if by_size:
+        return _scaled(_nearest_window(by_size, size) if size
+                       else nd.get("window", WIN_WOLF))
+    return _scaled(nd.get("window", 0))
 
 
 def window_for_acts(acts, size: Optional[int] = None) -> float:

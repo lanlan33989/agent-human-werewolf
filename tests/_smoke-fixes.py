@@ -2255,7 +2255,8 @@ print("=" * 74)
 
 # 前端：选人即记结果 + 「他是这个」/节点结束时兜底摊开
 check("★ ㉗ 前端：选人（investigate）就把验人结果记进 SEER_LAST",
-      "action === 'investigate'" in _tui26 and "MYVIEW.role === 'seer'" in _tui26
+      "action === 'investigate'" in _tui26
+      and "(MYVIEW.role_mechanics || MYVIEW.role) === 'seer'" in _tui26
       and "view: MYVIEW" in _tui26)
 check("★ ㉗ 前端：有兜底结果屏函数（不依赖点确认）",
       "function showSeerResultScreen" in _tui26 and "SEER_LAST.shown = true" in _tui26)

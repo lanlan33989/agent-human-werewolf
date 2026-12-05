@@ -246,7 +246,7 @@ def summarize(game, level: str = "", speech_quality: Optional[float] = None) -> 
     # ---- ④ 技能收益 ----
     seer_checks = seer_hits = 0
     for p in game.players:
-        if p.role.value == "seer":
+        if p.role.mech == "seer":
             inv = getattr(game.private.get(p.seat), "investigations", {}) or {}
             seer_checks += len(inv)
             seer_hits += sum(1 for is_wolf in inv.values() if is_wolf)

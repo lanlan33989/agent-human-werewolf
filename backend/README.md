@@ -14,10 +14,14 @@
 | `server.py` | **总装**：FastAPI app + 页面路由（`/play` `/lab` `/admin` `/board`）+ 语音上传/播报/WS ASR 中继 + CORS（联调白名单）+ LLM/ASR/TTS 通道装配（`.env` 驱动，MOCK 可全假） |
 | `game_api.py` | 对局 HTTP API：开局/轮询/操作/回放/战报；`Session` 是一局的宿主（rng、agents、timeline、锁） |
 | `engine.py` | **规则引擎（纯确定性）**：发牌、夜刀/解/毒/守/验、投票结算、胜负判定、`view`（每个座位能看到什么）—— 四层信息隔离在这层做死 |
-| `agents.py` | AI 玩家：`LlmAgent`（真模型）/`RuleAgent`（模板兜底）/`ScriptedAgent`（测试）；**prompt 组装唯一入口** `build_messages`（契约常量全在这） |
+| `agents.py` | 提示词 AI 实现：`LlmAgent`（真模型）/`RuleAgent`（模板兜底）/`ScriptedAgent`（测试）；**prompt 组装唯一入口** `build_messages`（契约常量全在这） |
+| `agent_api.py` | **AI 玩家统一接口**：`PlayerAgent` 协议、`Decision`、预跑/跟随能力判定（换任何 AI 只认这一层） |
+| `agent_registry.py` / `agent_http.py` / `agents_plugins/` | AI 插件注册表（rule/prompt/http/自定义 Python 插件）、任意 HTTP AI 适配器、插件目录 |
+| `docs/AI玩家接口.md` | 接口契约 + Python/HTTP 接入示例（用户自带 AI 看这份） |
 | `night_driver.py` | 夜间流程驱动：剧本表节拍、收割预跑结果、猎人开枪、终局分支 |
 | `night_pre.py` | 后台预跑池：天黑即并发预跑 AI 决策（守卫→狼→预言家），收割点在锁内写引擎 |
-| `night_script.py` | 夜间剧本表：每个节点的台词/时长/收束条件（**改夜环节奏只动这张表**） |
+| `night_script.py` | 夜间剧本：**从 `game_config.json` 生成**每个节点的台词/时长/收束条件（改配置即可，不用改代码） |
+| `game_config.json` / `rules_config.py` | **规则配置**：角色清单、板子预设、夜间睁眼顺序/窗口/步骤；加载器 + 校验 + 内置兜底（说明见 `docs/规则配置.md`） |
 | `speech_io.py` | 发言/播报进出 timeline 的合并流（`_flush_log` 游标搬运 public_log） |
 | `steps.py` | 推进步进器（drive 的预算与节拍） |
 | `ai_behaviors.py` | AI 决策与预跑收割的粘合（等待/超时丢弃/默认放弃） |

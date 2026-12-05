@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "_说明": "本文件是狼人杀的规则/角色/夜间顺序配置。改完重启服务生效。字段说明见 backend/rules_config.py 顶部与 docs/规则配置.md。",
+  "roles": {
+    "wolf":     {"label": "狼人",   "short": "狼", "side": "wolf", "god": false, "mechanics": "wolf"},
+    "villager": {"label": "村民",   "short": "民", "side": "good", "god": false, "mechanics": "villager"},
+    "seer":     {"label": "预言家", "short": "预", "side": "good", "god": true,  "mechanics": "seer"},
+    "witch":    {"label": "女巫",   "short": "巫", "side": "good", "god": true,  "mechanics": "witch"},
+    "hunter":   {"label": "猎人",   "short": "猎", "side": "good", "god": true,  "mechanics": "hunter"},
+    "guard":    {"label": "守卫",   "short": "守", "side": "good", "god": true,  "mechanics": "guard"},
+    "idiot":    {"label": "白痴",   "short": "白", "side": "good", "god": true,  "mechanics": "idiot"}
+  },
+  "board": {
+    "wolf_ratio": 0.34,
+    "wolf": "wolf",
+    "god_order": ["witch", "seer", "hunter", "guard", "idiot"],
+    "villager": "villager",
+    "min_total": 4,
+    "side_wipe_min_total": 9,
+    "presets": {
+      "4":  ["wolf", "witch", "villager", "villager"],
+      "6":  ["wolf", "wolf", "witch", "seer", "villager", "villager"],
+      "9":  ["wolf", "wolf", "wolf", "witch", "seer", "hunter", "villager", "villager", "villager"],
+      "12": ["wolf", "wolf", "wolf", "wolf", "witch", "seer", "hunter", "guard", "villager", "villager", "villager", "villager"],
+      "15": ["wolf", "wolf", "wolf", "wolf", "wolf", "witch", "seer", "hunter", "guard", "idiot", "villager", "villager", "villager", "villager", "villager"]
+    }
+  },
+  "night": {
+    "gap": 3,
+    "wolf_window_default": 60,
+    "wolf_last_call": 15,
+    "wolf_last_call_say": "还剩15秒",
+    "order": ["open", "guard", "wolf", "witch_heal", "witch_poison", "seer", "seer_result", "seer_close", "dawn"],
+    "steps": [
+      {"key": "guard", "label": "守卫守人", "mechanics": ["guard"], "actions": ["guard"], "ai": "_step_ai_guard"},
+      {"key": "wolf", "label": "狼队刀人", "mechanics": ["wolf"], "actions": ["kill"], "ai": "_step_ai_wolf"},
+      {"key": "witch", "label": "女巫用药", "mechanics": ["witch"], "actions": ["heal", "poison"], "ai": "_step_ai_witch"},
+      {"key": "seer", "label": "预言家验人", "mechanics": ["seer"], "actions": ["investigate"], "ai": "_step_ai_seer"}
+    ],
+    "nodes": {
+      "open": {
+        "say": "第{n}夜，天黑请闭眼", "role": null, "action": null,
+        "step": null, "window": 0, "gap": 3, "skip_in_announce": true
+      },
+      "guard": {
+        "say": "守卫请睁眼，请选择今晚你要守护的人", "role": "guard", "action": "guard",
+        "step": "guard", "window": 15, "panel": "pick", "gap": 0,
+        "close": "守卫请闭眼", "close_gap": 3, "default": "pass"
+      },
+      "wolf": {
+        "say": "狼人请睁眼，请选择今晚你们要击杀的人", "role": "wolf", "action": "kill",
+        "step": "wolf", "window": 20, "panel": "wolf", "gap": 0,
+        "close": "狼人请闭眼", "close_gap": 3, "default": "follow_kill",
+        "harvest_start": ["guard", "wolf"],
+        "window_by_size": {"6": 30, "9": 60, "12": 90}
+      },
+      "witch_heal": {
+        "say": "女巫请睁眼，今晚死的是他，你要救吗？", "role": "witch", "action": "heal",
+        "step": "witch", "window": 15, "panel": "witch_heal", "gap": 0,
+        "default": null, "accept_noop": true
+      },
+      "witch_poison": {
+        "say": "你要使用毒药吗？", "role": "witch", "action": "poison",
+        "step": "witch", "window": 15, "panel": "witch_poison", "gap": 0,
+        "close": "女巫请闭眼", "close_gap": 3, "default": "pass", "accept_noop": true
+      },
+      "seer": {
+        "say": "预言家请睁眼，请选择今晚你要查验的人", "role": "seer", "action": "investigate",
+        "step": "seer", "window": 15, "panel": "pick", "gap": 0,
+        "default": "pass", "harvest_end": ["witch", "seer"]
+      },
+      "seer_result": {
+        "say": "他是这个", "role": "seer", "action": null, "step": null,
+        "window": 0, "panel": "seer_result", "gap": 3
+      },
+      "seer_close": {
+        "say": "预言家请闭眼", "role": "seer", "action": null, "step": null,
+        "window": 0, "gap": 3
+      },
+      "dawn": {
+        "say": "天亮了，请所有玩家睁眼", "role": null, "action": null,
+        "step": null, "window": 0, "gap": 0, "skip_in_announce": true
+      }
+    }
+  }
+}

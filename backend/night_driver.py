@@ -8,11 +8,13 @@
 import os
 import re
 import random
+import threading
 import time
 from typing import Any, Dict, List, Optional
 
 from agents import JUDGE_VOICE, Decision, extract_control, voice_for_personality
-from engine import Phase, Role
+from engine import Phase
+import agent_api
 
 from speech_io import NIGHT_GAP
 import speech_io
@@ -37,11 +39,6 @@ ENABLE_DAY_PLANS = os.environ.get("DAY_PLANS", "0") == "1"  # (P2 随驱动器�
 
 import experience
 import steps
-import time
-from agents import JUDGE_VOICE, extract_control
-from engine import Phase
-from typing import Optional
-import steps
 
 
 # ================================================================ AI 决策后台预跑（第二期）
@@ -51,7 +48,7 @@ import steps
 #
 # 关键：**计算与写入解耦** —— 预跑线程只调 Agent（拿快照 view + speech 拷贝），
 # 绝不碰引擎；结果由驱动器在收割点取出来，**在锁内**写进引擎。
-# 本地规则 Agent（无 chat_fn）不预跑：它零延迟，同步算就等于预跑（也让测试保持确定性）。
+# 本地规则 Agent（`prefetch=False`）不预跑：它零延迟，同步算就等于预跑（也让测试保持确定性）。
 
 def _pre_kick(self, seat: int, kind: str, window: float) -> bool:
     """给一个 AI 提交一条后台决策（只在有真模型时）。"""
@@ -59,7 +56,7 @@ def _pre_kick(self, seat: int, kind: str, window: float) -> bool:
     ag = self.agents.get(seat)
     if pre is None or ag is None:
         return False
-    if getattr(ag, "chat_fn", None) is None:
+    if not agent_api.prefetches(ag):
         return False                       # 本地 Agent：不算延迟，同步即可
     view = self.game.get_view_for(seat)    # 快照（get_view_for 的返回值）
     speech = list(self.speech)             # 快照（拷贝）
@@ -90,20 +87,14 @@ def _pump_night_pre(self) -> None:
         if pre is not None:
             pre.discard_all()              # 上一夜的残余一律作废
         self._pre = PrePool()
-    roles = {p.role.value for p in g.players}
     ai = [p for p in g.players if p.kind == "ai" and p.alive]
-    if "guard" in roles:
-        for p in ai:
-            if p.role is Role.GUARD:
-                _pre_kick(self, p.seat, "guard", 0)
-    if "wolf" in roles:
-        for p in ai:
-            if p.role.is_wolf:
-                _pre_kick(self, p.seat, "kill", 0)
-    if "seer" in roles:
-        for p in ai:
-            if p.role is Role.SEER:
-                _pre_kick(self, p.seat, "investigate", 0)
+    for p in ai:
+        if p.role.mech == "guard":
+            _pre_kick(self, p.seat, "guard", 0)
+        if p.role.is_wolf:
+            _pre_kick(self, p.seat, "kill", 0)
+        if p.role.mech == "seer":
+            _pre_kick(self, p.seat, "investigate", 0)
 
 
 def _pump_witch_pre(self) -> None:
@@ -115,7 +106,7 @@ def _pump_witch_pre(self) -> None:
     if g.knife_target() is None:
         return
     for p in g.players:
-        if p.kind != "ai" or p.role is not Role.WITCH or not p.alive:
+        if p.kind != "ai" or p.role.mech != "witch" or not p.alive:
             continue
         potions = g.private[p.seat].potions
         if potions["heal"]:
@@ -558,15 +549,16 @@ def _already_answered(self, seat: int, node_id: Optional[str]) -> bool:
     现在窗口内一直可改，"到点注入"就有了覆盖用户选择的风险 —— 必须拦。
     """
     n = self.game.night
-    if node_id == "wolf":
+    act = night_script.action_of(node_id)
+    if act == "kill":
         return seat in (n.get("wolf_points") or {})
-    if node_id == "guard":
+    if act == "guard":
         return bool(n.get("guard_asked"))
-    if node_id == "witch_heal":
+    if act == "heal":
         return bool(n.get("heal_picked"))
-    if node_id == "witch_poison":
+    if act == "poison":
         return bool(n.get("poison_picked"))
-    if node_id == "seer":
+    if act == "investigate":
         return n.get("investigate") is not None
     return False
 
@@ -610,7 +602,10 @@ def _inject_default(self, seat: int, acts: List[str],
                 return
             follow = None
             for pp in g.players:
-                if pp.role.value == "wolf" and pts.get(pp.seat) not in (None, -1):
+                _is_wolf = getattr(pp.role, "is_wolf", None)
+                if _is_wolf is None:               # 测试替身只给了 value
+                    _is_wolf = str(getattr(pp.role, "value", pp.role)) == "wolf"
+                if _is_wolf and pts.get(pp.seat) not in (None, -1):
                     follow = pts[pp.seat]
                     break
             self._act_locked(seat, "kill", follow if follow is not None else -1, None)
@@ -653,6 +648,9 @@ def _nn_open(self, i: int) -> None:
     #   但它必须知道当前是解药窗口还是毒药窗口 —— 以前用一个 witch_asked
     #   糊两问，结果是用了解药就再也不会毒人。
     self.game.night["stage"] = nid
+    # 节点动作（heal/poison/...）：引擎按它区分女巫两问 —— 节点 id 可以改名，
+    # 动作语义不变（配置驱动）。
+    self.game.night["stage_action"] = nd.get("action")
     self._nn_closing = None
     self._nn_need_arm = bool(_nn_humans_of(self, nid))
     self._nn_tick15 = False                  # 每个节点重置「还剩15秒」只喊一次
@@ -706,19 +704,16 @@ def _nn_close(self, nd: Dict) -> None:
     #   真人整窗没动才按 AI 刀口多数决、平票随机（见 engine._settle_wolf_kill）。
     #   顺序很重要：先注入人类默认动作（**只对没表态的 AI 狼**注入 follow_kill，
     #   真人狼不注入 —— 他"没点"就是没表态，不能替他伪造一票），再结算。
-    if nid == "wolf":
-        self.game.settle_wolf_window()
-    # ★ 2026-10-29（用户定：窗口内可改、以结束时为准）：另外四个窗口同理，
-    #   **扣药 / 定案 / 置 asked 全部推到这一刻**。顺序同样重要 ——
-    #   先注入人类默认动作（没动的人按默认），再结算。
-    elif nid == "guard":
-        self.game.settle_guard_window()
-    elif nid == "witch_heal":
-        self.game.settle_witch_heal()
-    elif nid == "witch_poison":
-        self.game.settle_witch_poison()
-    elif nid == "seer":
-        self.game.settle_seer_window()
+    # ★ 2026-12-05：结算按**节点动作**分派（配置里节点 id 可以改名/换位，
+    #   动作语义不变）。顺序同样重要 —— 先注入人类默认动作，再结算。
+    _settle = {"kill": self.game.settle_wolf_window,
+               "guard": self.game.settle_guard_window,
+               "heal": self.game.settle_witch_heal,
+               "poison": self.game.settle_witch_poison,
+               "investigate": self.game.settle_seer_window}
+    _fn = _settle.get(str(nd.get("action") or ""))
+    if _fn is not None:
+        _fn()
     if nd.get("close"):
         self.timeline.append({"t": "sys", "s": nd["close"], "voice": JUDGE_VOICE,
                               "delay": nd.get("close_gap", night_script.GAP),
@@ -787,11 +782,11 @@ def _night_clock(self) -> bool:
         #   ⚠️ 这一条**故意不带 `node` 字段**：前端的 `linePlayed(node)` 取的是
         #     "最后一条带该 node 的播报"，挂上 node 会让狼刀面板等到这句念完才弹
         #     （= 面板晚 15 秒出现）。它只是播报，不是门控。
-        if (nd["id"] == "wolf" and not getattr(self, "_nn_tick15", False)
+        if (nd.get("action") == "kill" and not getattr(self, "_nn_tick15", False)
                 and night_script.wolf_has_last_call(_table_size(self))):
             _size = _table_size(self)
             _dl15 = _nn_deadline(self, nd["id"])
-            _win15 = night_script.window_of("wolf", _size)
+            _win15 = night_script.window_of(nd["id"], _size)
             _off = night_script.wolf_last_call_offset(_size)
             _earliest = self._nn_at + max(0.0, _win15 - _off)
             if time.monotonic() >= _earliest and time.monotonic() >= _dl15 - _off:
@@ -1664,6 +1659,8 @@ def _run_one_ai_night(self):
     for step in steps.NIGHT_STEPS:
         if step.done(g):
             continue
+        if not step.run:                     # 纯人类步骤（配置里没配 AI 方法）
+            continue
         r = getattr(self, step.run)()
         if r is True:
             return True
@@ -1692,9 +1689,20 @@ def ensure_night_summaries(self) -> None:
     夜里大家本来就在等狼/神行动，过渡期最不心疼。摘要按**天**缓存，
     只压一次；注入时带「第 N 天」标注。用主 LLM（flash 档）压缩，
     不要求配 SUMMARY_MODEL。失败跳过（下一天晚上还会补试）。
+
+    🔴 2026-12-05（夜晚流程偶发卡死 · 女巫毒药窗口现场）：这里原来是
+    **同步**调模型，而它挂在三条关键路径上 —— `drive()`、`act()`（持锁）、
+    以及节点时钟到点注入默认动作时走的 `_act_locked`（也持锁）。
+    模型网络一挂（实测 577s / 685s），整个夜晚就冻在毒药问的收口那一刻：
+    面板不走、闭眼句不念、下一节点不开。摘要只是**锦上添花**，绝不该
+    卡住规则推进 —— 现在改为后台线程，调用方立即返回；结果写回
+    `day_summaries`，下一拍发言/投票自然可用。线程挂了也只泄漏一个
+    daemon 线程，不会再有第二发（防止每拍重试）。
     """
     g = self.game
     if g.phase.value != "night":
+        return
+    if time.monotonic() < getattr(self, "_summary_fail_until", 0.0):
         return
     chat = None
     for ag in self.agents.values():
@@ -1704,22 +1712,41 @@ def ensure_night_summaries(self) -> None:
             break
     if chat is None:                       # 全 RuleAgent（mock/评测）：没有真模型
         return
-    for d in range(1, g.round):            # 本轮之外的天都算「已结束」
-        if d in self.day_summaries:
-            continue
-        lines = [f"{int(rec['seat']) + 1}号：{rec['text']}"
-                 for rec in g.speeches if int(rec.get("round", 0)) == d]
-        if not lines:
-            continue
+    missing = [d for d in range(1, g.round) if d not in self.day_summaries]
+    if not missing:
+        return
+    key = (int(g.round), tuple(missing), len(g.speeches))
+    if getattr(self, "_summary_job", None) == key:
+        return                             # 同一批摘要已经在后台跑（含跑挂的）
+    self._summary_job = key
+    speeches = [dict(rec) for rec in g.speeches]
+
+    def _worker() -> None:
         try:
-            prompt = ("你是狼人杀对局的记录员。把下面第 " + str(d) + " 天的公开发言"
-                      "压成一段不超过 120 字的摘要，必须保留：谁跳了什么身份、"
-                      "谁点了谁/保了谁、票投给了谁、关键矛盾。只回摘要正文。\n\n"
-                      + "\n".join(lines))
-            self.day_summaries[d] = str(chat(
-                [{"role": "user", "content": prompt}])).strip()[:400]
+            for d in missing:
+                lines = [f"{int(rec['seat']) + 1}号：{rec['text']}"
+                         for rec in speeches
+                         if int(rec.get("round", 0)) == d]
+                if not lines:
+                    continue
+                prompt = ("你是狼人杀对局的记录员。把下面第 " + str(d) + " 天的公开发言"
+                          "压成一段不超过 120 字的摘要，必须保留：谁跳了什么身份、"
+                          "谁点了谁/保了谁、票投给了谁、关键矛盾。只回摘要正文。\n\n"
+                          + "\n".join(lines))
+                text = str(chat(
+                    [{"role": "user", "content": prompt}])).strip()[:400]
+                if text:
+                    self.day_summaries[d] = text
         except Exception as e:                     # noqa: BLE001
-            print(f"[summary] 第{d}天摘要失败（下晚再补）：{e}", flush=True)
+            self._summary_fail_until = time.monotonic() + 60.0
+            print(f"[summary] 第{','.join(str(d) for d in missing)}天摘要失败"
+                  f"（60s 内不再重试）：{e}", flush=True)
+        finally:
+            if getattr(self, "_summary_job", None) == key:
+                self._summary_job = None
+
+    threading.Thread(target=_worker, name="summary-%s" % getattr(self, "id", "?"),
+                     daemon=True).start()
 
 
 def ensure_day_plans(self) -> None:

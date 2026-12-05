@@ -1334,7 +1334,9 @@ function renderNightDial(seatNo, v, acts){
   d.classList.add('on');
   var bc = $('bigCircle');
   if (bc) bc.style.visibility = 'hidden';
-  var _ht = DIAL_NAMES[(PUBLIC.now && PUBLIC.now.node)];
+  /* 节点 id 可被配置改名/新增 ⇒ 认不出时退回**本人角色名**（服务端下发）。 */
+  var _ht = DIAL_NAMES[(PUBLIC.now && PUBLIC.now.node)]
+            || (v && v.role_label);
   if (!_ht && act === 'vote'){
     /* 用户：投票界面要显示当前投票的人。★ 加时投票（2026-10-28）另外标明候选，
        否则玩家会以为还能投全场（那一票会被引擎判废）。 */
@@ -2253,7 +2255,7 @@ async function submit(seatNo, action, target, text){
              · 「他是这个」播报（或验人节点过去）时用这份数据自动摊开结果屏；
              · 点确认仍可立即摊开（原有路径不变）。 */
         if (action === 'investigate'
-            && MYVIEW.role === 'seer'
+            && (MYVIEW.role_mechanics || MYVIEW.role) === 'seer'
             && target != null && target !== -1){
           var _inv2 = MYVIEW.investigations || {};
           var _k2 = String(target - 1);

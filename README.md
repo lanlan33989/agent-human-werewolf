@@ -69,6 +69,9 @@ python -m venv .venv
 .venv/Scripts/python.exe start.py --doctor            # 只看端口现状，不动任何东西
 .venv/Scripts/python.exe tests/_smoke-game-api.py     # 接口回归（testclient，无需起服务）
 .venv/Scripts/python.exe tests/_smoke-engine.py       # 引擎规则回归
+.venv/Scripts/python.exe tests/_smoke-config.py       # 角色/板子/夜间顺序配置回归
+.venv/Scripts/python.exe tests/_smoke-night-stall.py  # 夜间不被摘要模型卡死（女巫毒药窗口）
+.venv/Scripts/python.exe tests/_smoke-agent-plugin.py # AI 玩家统一接口 / 插件 / HTTP 适配
 ```
 
 冒烟测试均可在仓库根目录直接运行：`python tests/<脚本名>.py`。
@@ -84,6 +87,7 @@ python -m venv .venv
 | **前端负责人** | clone 完**不需要装任何环境、不需要起后端**，先把画廊跑起来看全部界面 | [frontend/README.md](frontend/README.md) · [docs/前端界面清单.md](docs/前端界面清单.md) |
 | **后端负责人** | 建 venv → 一键启动 → 跑回归 | [backend/README.md](backend/README.md) · [docs/contract.md](docs/contract.md) · [docs/openapi.json](docs/openapi.json) |
 | **调提示词 / 跑评测（工作台）** | 起服务后开 `/lab`（提示词实验室）、`/admin`（配置台）、`/board`（榜单与战报） | [docs/工作台-README.md](docs/%E5%B7%A5%E4%BD%9C%E5%8F%B0-README.md) · [docs/存档与度量口径.md](docs/存档与度量口径.md) |
+| **带自己的 AI 上桌** | 按统一接口实现 4 个决策方法，或起一个 HTTP 服务 | [docs/AI玩家接口.md](docs/AI玩家接口.md) |
 
 一张联接清单（写排期时直接贴）：**[docs/入口链接.md](docs/入口链接.md)**。
 

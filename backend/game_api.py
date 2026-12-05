@@ -75,8 +75,8 @@ def _valid_settings(raw: Dict[str, Any]) -> Dict[str, Any]:
 # 为什么放在这里而不是 hardcode 在 agents 里：agents 不 import 任何 SDK，
 # 模型通道属于装配层的事（见 agents 文件头的第二条原则）。
 SUMMARIZER = None
-from engine import (GOD_ORDER, RULE_SWITCHES, WOLF_RATIO, Board, Game, Phase, Role,
-                    make_board, wolf_count)
+from engine import (GOD_ORDER, RULE_SWITCHES, WOLF_RATIO, Board, Game, Phase,
+                    make_board)
 # 留白挂在「睁眼」条目上（2026-10-05 实局修正：那是给玩家操作/思考的时间；
 # 闭眼紧跟着念 —— 第一版把留白挂在闭眼后，人类狼的整段操作时间被仪式播报吃掉）
 
@@ -117,11 +117,14 @@ def _new_agent(seat: int, rng, level: str = DEFAULT_LEVEL):
     """
     造一个 AI 座位。
 
-    ⚠️ 档位是**构造完打在实例上**的，不是构造参数：工厂签名 `(seat, rng)` 被
-    server.py 的 lambda 和一批测试替身用着，改签名会把它们全弄坏。
-    Agent 基类里 level 有默认值，所以这一步只是"覆盖"，不会改变谁的存在性。
+    ★ 2026-11-04：工厂调用统一走 `agent_registry.instantiate` —— 接受
+    `(seat, rng)` 的旧工厂不变，新的 3/4 参插件工厂能拿到 level/config。
+    档位仍会在构造后写一次（兜底旧工厂不看参数的情况）。
     """
-    ag = RuleAgent(seat, rng) if AI_AGENT_FACTORY is None else AI_AGENT_FACTORY(seat, rng)
+    if AI_AGENT_FACTORY is None:
+        ag = RuleAgent(seat, rng)
+    else:
+        ag = agent_registry.instantiate(AI_AGENT_FACTORY, seat, rng, level)
     ag.level = level
     return ag
 
@@ -189,6 +192,8 @@ import speech_io
 import ai_behaviors
 import night_driver
 import night_script          # 2026-10-07 第三期：窗口/节点都在那张表里
+import agent_registry        # 2026-11-04：AI 玩家插件注册表
+from agent_api import PROTOCOL as AGENT_PROTOCOL
 
 class Session:
     def __init__(self, board: Optional[Board] = None, humans: Optional[int] = None,
@@ -844,7 +849,7 @@ class Session:
             #   就撞 `PermissionError: 不是狼人，不能确认刀口`。
             #   `seer_confirm` 这个显式写法也收（前端与脚本都可以用），意思一样。
             _p_seat = self.game.player(seat)
-            if action == "seer_confirm" or _p_seat.role is Role.SEER:
+            if action == "seer_confirm" or _p_seat.role.mech == "seer":
                 g.night_seer_confirm(seat)
                 if not g.night.get("seer_result_spoken"):
                     g.night["seer_result_spoken"] = True
@@ -891,13 +896,13 @@ class Session:
             # 三个用途：① 女巫决定本轮不用药（必须显式记录，否则夜晚结束不了）
             #           ② 猎人选择不开枪（必须显式记录，否则会卡在 SHOOT 相位）
             #           ③ 其他情况下的空动作，引擎不做任何事
-            if g.phase is Phase.NIGHT and p.role is Role.WITCH:
+            if g.phase is Phase.NIGHT and p.role.mech == "witch":
                 g.night_decline(seat)
-            elif g.phase is Phase.NIGHT and p.role is Role.SEER:
+            elif g.phase is Phase.NIGHT and p.role.mech == "seer":
                 # 2026-10-06：预言家也有"放弃"出口（倒计时超时的注入通道，
                 # 人类自己想不验也走这里）—— 否则验人必须验、夜永远结束不了。
                 g.night_skip_investigate(seat)
-            elif (g.phase is Phase.NIGHT and p.role is Role.GUARD
+            elif (g.phase is Phase.NIGHT and p.role.mech == "guard"
                   and not g.night.get("guard_asked")):
                 g.night_guard(seat, -1)   # 空守（2026-10-06 引擎新增）
             elif g.phase is Phase.SHOOT:
@@ -956,9 +961,10 @@ def _preview(total: int) -> Dict[str, Any]:
         b = make_board(1, total - 1)     # 人类/AI 怎么分不影响角色配置
     except ValueError as e:
         return {"ok": False, "reason": str(e)}
-    return {"ok": True, "label": b.label, "wolves": wolf_count(total),
+    return {"ok": True, "label": b.label,
+            "wolves": sum(1 for r in b.roles if r.is_wolf),
             "gods": [r.value for r in b.roles if r.is_god],
-            "villagers": sum(1 for r in b.roles if r is Role.VILLAGER),
+            "villagers": sum(1 for r in b.roles if not r.is_wolf and not r.is_god),
             "roles": [r.value for r in b.roles]}
 
 
@@ -973,6 +979,10 @@ def rules() -> Dict[str, Any]:
         "wolf_ratio": WOLF_RATIO,
         # 神职启用顺序（女巫→预言家→猎人→守卫→白痴）；**神数 = 狼数**
         "god_order": [r.value for r in GOD_ORDER],
+        # AI 玩家接口（2026-11-04）：当前选中的实现 + 已登记插件
+        "agent_protocol": AGENT_PROTOCOL,
+        "ai_player": agent_registry.current_name(),
+        "ai_players": agent_registry.available(),
         # 四档氛围：**前端只读这里的键**，不自己写死档位名
         # （否则加一档就要改前端，而"忘了改前端"的表现是这一档永远选不到）。
         "levels": [{"key": k, "desc": v["desc"]} for k, v in LEVELS.items()],
@@ -1214,7 +1224,7 @@ def _pending_seats_of(s) -> Dict[str, Any]:
         acts = g.actions_for(p.seat)
         # 2026-10-07 剧本节拍：女巫的窗口不因"药已用"消失（防泄露）——
         # 夜间女巫没有可做动作时给 noop 占位待办，前端照常走满窗口。
-        if (not acts and g.phase is Phase.NIGHT and p.role.value == "witch"
+        if (not acts and g.phase is Phase.NIGHT and p.role.mech == "witch"
                 and p.alive):
             acts = ["noop"]
         if acts:
@@ -1227,11 +1237,12 @@ def _pending_seats_of(s) -> Dict[str, Any]:
             # 「该你动 == 时间线里带这个 node 的那一句已经被播到」（见 tableui.nightReady）。
             if g.phase is Phase.NIGHT:
                 nid = night_script.node_for_acts(acts)
-                if nid is None and acts == ["noop"] and p.role.value == "witch":
+                if nid is None and acts == ["noop"] and p.role.mech == "witch":
                     # 女巫的占位待办（还没到她的窗口 / 已没药）——归她**当前**那个窗口，
                     # 否则面板在守卫/狼刀那两段就抢出来了。
-                    nid = ("witch_poison" if g.night.get("witch_asked")
-                           else "witch_heal")
+                    nid = (night_script.ACT_NODE.get("poison")
+                           if g.night.get("witch_asked")
+                           else night_script.ACT_NODE.get("heal"))
                 item["node"] = nid
             # 倒计时（2026-10-06 用户定）：夜间待办下发剩余秒数，前端只渲染。
             # 🔴 2026-10-07 第三期：秒数改由**节点时钟**算（窗口只认 night_script；

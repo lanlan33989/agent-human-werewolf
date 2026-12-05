@@ -1240,7 +1240,8 @@ function nextCard(){
       var priv = [];
       if (v.team_mates && v.team_mates.length)
         priv.push('你的狼队友：' + v.team_mates.map(function(x){ return (x + 1) + ' 号'; }).join('、'));
-      if (v.team_mates && !v.team_mates.length && v.role === 'wolf') priv.push('本局只有你一个狼人');
+      var _rm = v.role_mechanics || v.role;
+      if (v.team_mates && !v.team_mates.length && _rm === 'wolf') priv.push('本局只有你一个狼人');
       if (v.investigations){
         var ks = Object.keys(v.investigations);
         if (ks.length) priv.push('你验过：' + ks.map(function(k){
@@ -1249,7 +1250,7 @@ function nextCard(){
       }
       if (v.potions) priv.push('解药' + (v.potions.heal ? '可用' : '已用') +
                               '，毒药' + (v.potions.poison ? '可用' : '已用'));
-      var cls = v.role === 'wolf' ? 'wolf' : (v.role === 'seer' ? 'seer' : 'good');
+      var cls = _rm === 'wolf' ? 'wolf' : (_rm === 'seer' ? 'seer' : 'good');
       $('bigback').className = 'face back ' + cls;
       $('bigback').replaceChildren();
       var roleTitle = document.createElement('div');

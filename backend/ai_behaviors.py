@@ -11,13 +11,9 @@ import random
 import time
 from typing import Any, Dict, List, Optional
 
-from agents import JUDGE_VOICE, Decision, extract_control, voice_for_personality
-from engine import Phase, Role
-
-import re
 from agents import Decision, extract_control
-from engine import Role
-from typing import Optional
+from engine import night_action
+import agent_api
 
 from night_pre import WAIT, GIVEUP, MISS
 
@@ -116,7 +112,7 @@ def _step_ai_seer(self):
     2026-10-07 第二期：走后台预跑；到收割点（预言家节点结束）没算完 ⇒ 不验（默认放弃）。
     """
     g = self.game
-    actor = next((p for p in g.alive if p.role is Role.SEER and p.kind == "ai"), None)
+    actor = next((p for p in g.alive if p.role.mech == "seer" and p.kind == "ai"), None)
     if actor is None:
         return False
     r = self._pick_ai_target(actor.seat, "investigate")   # 走模型（可能 "wait"）
@@ -150,10 +146,10 @@ def _step_ai_witch(self):
     #   以前不判 stage，AI 女巫可能在守卫/狼人那一段就已经把药决定了 ——
     #   玩家听到的是"女巫还没睁眼，AI 已经用了解药"。现在卡死在她的两问里。
     #   `None` = 没过节点时钟（引擎单测 / 回放 / 脚本）⇒ 放行，保持老语义。
-    if g.night.get("stage") not in (None, "witch_heal", "witch_poison"):
+    if night_action(g.night) not in (None, "heal", "poison"):
         return False
     witch = next((p for p in g.alive
-                  if p.role is Role.WITCH and p.kind == "ai"), None)
+                  if p.role.mech == "witch" and p.kind == "ai"), None)
     if witch is None:
         return False
     return self._ai_witch_act(witch.seat)
@@ -163,7 +159,7 @@ def _step_ai_guard(self):
     """AI 守卫守人（不依赖别的步骤；`_ai_guard_act` 自己会写 guard_asked）。"""
     g = self.game
     guard = next((p for p in g.alive
-                  if p.role is Role.GUARD and p.kind == "ai"), None)
+                  if p.role.mech == "guard" and p.kind == "ai"), None)
     if guard is None:
         return False
     return self._ai_guard_act(guard.seat)
@@ -243,7 +239,7 @@ def _ai_wolf_maybe_follow(self, seat: int) -> bool:
     # ★ H2：跟不跟随是**人格参数**，不是写死的策略。
     #   激进/狡诈/大胆/雄辩/策略型 = 固执（坚持自己的点）；其余跟随。
     #   没配人格 ⇒ 跟随（保持旧行为）。
-    if not getattr(self.agents.get(seat), "follows_team", lambda: True)():
+    if not agent_api.follows_team(self.agents.get(seat)):
         return False
     if seat in followed or not humans:
         return False
@@ -320,16 +316,16 @@ def _ai_witch_act(self, seat: int):
     agent = self.agents[seat]
     view = g.get_view_for(seat)
 
-    st = g.night.get("stage")
+    act = night_action(g.night)
     # ★ 2026-10-29（用户定：两问是窗口、执行顺序跟播报走）：
     #   解药窗口只答解药、毒药窗口只答毒药。以前是"一次调用里先解药再毒药"，
     #   而 `night_heal` 一置 witch_asked，steps 那一步就算做完 ⇒ 后面毒药问
     #   永远轮不到（她有解药就一辈子不毒人）。
-    if st == "witch_poison":
+    if act == "poison":
         if g.night.get("poison_picked") or not potions["poison"]:
             return False
         return self._ai_witch_poison(seat)
-    if st == "witch_heal" and g.night.get("heal_picked"):
+    if act == "heal" and g.night.get("heal_picked"):
         return False
 
     if victim not in (None, -1) and potions["heal"]:
@@ -350,7 +346,7 @@ def _ai_witch_act(self, seat: int):
             g.night_decline(seat)
         return True
 
-    if st not in ("witch_heal", "witch_poison") and potions["poison"]:
+    if act not in ("heal", "poison") and potions["poison"]:
         try:
             d, flag = _pre_decide(self, seat, "poison",
                                   lambda: agent.decide_target(view, self.speech, "poison"))

@@ -32,7 +32,9 @@ MetaGPT 的做法是给每一步一张卡片 {内容, 发给谁, 谁可发言}�
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any, Callable, Tuple
+from typing import Any, Callable, Dict, Tuple
+
+import rules_config as _rc
 
 
 @dataclass(frozen=True)
@@ -40,48 +42,75 @@ class NightStep:
     key: str
     label: str                       # 给人看的名字（战报/诊断会用到）
     done: Callable[[Any], bool]      # (game) -> 这一步做完没有
-    run: str                         # 驱动器上的方法名
+    run: str                         # 驱动器上的方法名（None = 纯人类步骤）
 
 
 def _wolves_alive(g) -> list:
     return [p for p in g.alive if p.role.is_wolf]
 
 
-NIGHT_STEPS: Tuple[NightStep, ...] = (
-    NightStep(
-        key="guard",
-        label="守卫守人",
-        done=lambda g: (not any(p.role.value == "guard" for p in g.alive))
-                       or bool(g.night.get("guard_asked")),
-        run="_step_ai_guard",
-    ),
-    NightStep(
-        key="wolf",
-        label="狼队刀人",
-        # 场上没狼 ⇒ 这一步天然"做完"（否则会永远等不到刀口，整个夜晚卡死）
-        done=lambda g: (not _wolves_alive(g)) or bool(g.night.get("kill_settled")),
-        run="_step_ai_wolf",
-    ),
-    NightStep(
-        key="witch",
-        label="女巫用药",
-        # 必须在刀口定下来之后（她要看着刀口决定救不救）——顺序在表里保证
-        # ★ 2026-10-29：判据从 `witch_asked` 换成 `witch_done`。
-        #   两问是两个窗口（解药 / 毒药），以前"解药一问过就 witch_asked"
-        #   ⇒ 毒药那一步永远轮不到 AI 决策（她有解药就不会用毒）。
-        #   现在 `witch_done` 只在**毒药窗口关闭**时置位（driver 的 settle）。
-        done=lambda g: (not any(p.role.value == "witch" for p in g.alive))
-                       or bool(g.night.get("witch_done")),
-        run="_step_ai_witch",
-    ),
-    NightStep(
-        key="seer",
-        label="预言家验人",
-        done=lambda g: (not any(p.role.value == "seer" for p in g.alive))
-                       or g.night.get("investigate") is not None,
-        run="_step_ai_seer",
-    ),
-)
+# "这一步做完没有"的判据按**机制**登记：新角色只要 mechanics 复用旧机制，
+# 就自动得到同一条完成条件（例如狼女 mechanics=wolf ⇒ 看 kill_settled）。
+_DONE_BY_MECH: Dict[str, Callable[[Any], bool]] = {
+    "guard": lambda g: bool(g.night.get("guard_asked")),
+    "wolf": lambda g: bool(g.night.get("kill_settled")),
+    # ★ 2026-10-29：判据是 `witch_done`（毒药窗口关闭），不是 `witch_asked`。
+    #   两问是两个窗口；一个旗子糊两问 = "她用了解药就再也不会毒人"。
+    "witch": lambda g: bool(g.night.get("witch_done")),
+    "seer": lambda g: g.night.get("investigate") is not None,
+}
+
+
+def _done_for(mechs: Tuple[str, ...]) -> Callable[[Any], bool]:
+    def done(g) -> bool:
+        alive = [p for p in g.alive if p.role.mech in mechs]
+        if not alive:
+            # 场上没有这个机制的角色 ⇒ 这一步天然"做完"（否则会永远等不到
+            # 刀口 / 用药，整个夜晚卡死）。
+            return True
+        for m in mechs:
+            fn = _DONE_BY_MECH.get(m)
+            if fn is not None:
+                return fn(g)
+        return False
+    return done
+
+
+def _build_night_steps() -> Tuple[NightStep, ...]:
+    """步骤定义来自 night.steps，**顺序跟 night.order 走**。
+
+    只改睁眼顺序（night.order）而不改 steps 顺序时，AI 出手顺序也必须跟着变 ——
+    旧实现两张表分离，用户实机听过"喊完守卫睁眼半天没动静"。
+    """
+    night = _rc.night()
+    defs = {str(s.get("key")): s for s in (night.get("steps") or [])
+            if s.get("key")}
+    nodes = night.get("nodes") or {}
+    order = []
+    for nid in (night.get("order") or []):
+        key = (nodes.get(nid) or {}).get("step")
+        if key and key not in order:
+            order.append(key)
+    for key in defs:
+        if key not in order:
+            order.append(key)
+    out = []
+    for key in order:
+        s = defs.get(key)
+        if s is None:
+            continue
+        out.append(NightStep(
+            key=key,
+            label=str(s.get("label") or key),
+            done=_done_for(tuple(s.get("mechanics") or ())),
+            run=s.get("ai") or None,
+        ))
+    return tuple(out)
+
+
+# ★ 2026-12-05：夜间步骤顺序 / AI 方法名全部读配置。外部仍可
+#   `steps.NIGHT_STEPS` / `night_step_names()`。
+NIGHT_STEPS: Tuple[NightStep, ...] = _build_night_steps()
 
 
 def night_step_names() -> Tuple[str, ...]:

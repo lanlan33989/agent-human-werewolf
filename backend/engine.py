@@ -40,40 +40,89 @@ from typing import Any, Dict, List, Optional
 #   · accuse_targets   —— **这一条**发言指向了谁（挑战式发言顺序用它决定谁先回应）
 from metrics import accuse_targets, suspicion_counts
 
+import rules_config as _rc
+
 
 # ================================================================ 基础类型
 
-class Role(str, Enum):
-    WOLF = "wolf"
-    VILLAGER = "villager"
-    SEER = "seer"
-    WITCH = "witch"
-    # 2026-09-17 用户定：三神**全加**（猎人 / 守卫 / 白痴）。
-    # 出场顺序见 GOD_ORDER —— 神职按"狼数"从前往后取。
-    HUNTER = "hunter"
-    GUARD = "guard"
-    IDIOT = "idiot"
+class Role(str):
+    """角色键。★ 2026-12-05：从写死的 Enum 改成**配置驱动的动态字符串**。
+
+    · `Role.WOLF` / `.value` / `p.role.mech == "witch"` 等旧写法全部保留；
+    · 配置里的新角色用 `Role("wolfgirl")` 得到（同名同值只造一个实例，
+      `is` 比较照样成立）；
+    · `.label` / `.short` / `.side` / `.is_wolf` / `.is_god` / `.mech` 都读配置。
+
+    `mechanics` 是"复用哪套技能"：狼女配 `mechanics: wolf` 就按狼参与
+    刀人 / 胜负；引擎里的技能门（女巫/预言家/守卫……）一律认 `.mech`，
+    所以加这类角色**不用改代码**。
+    """
+    _registry: Dict[str, "Role"] = {}
+
+    def __new__(cls, key: str) -> "Role":
+        key = str(key)
+        obj = cls._registry.get(key)
+        if obj is None:
+            obj = super().__new__(cls, key)
+            cls._registry[key] = obj
+            attr = key.upper()
+            if attr.isidentifier():
+                setattr(cls, attr, obj)
+        return obj
+
+    def __repr__(self) -> str:
+        return f"Role({str(self)!r})"
+
+    @property
+    def value(self) -> str:
+        return str(self)
 
     @property
     def label(self) -> str:
-        return {
-            Role.WOLF: "狼人",
-            Role.VILLAGER: "村民",
-            Role.SEER: "预言家",
-            Role.WITCH: "女巫",
-            Role.HUNTER: "猎人",
-            Role.GUARD: "守卫",
-            Role.IDIOT: "白痴",
-        }[self]
+        return _rc.role_label(self.value)
+
+    @property
+    def short(self) -> str:
+        return _rc.role_short(self.value)
+
+    @property
+    def side(self) -> str:
+        return _rc.role_side(self.value)
 
     @property
     def is_wolf(self) -> bool:
-        return self is Role.WOLF
+        return self.side == "wolf"
 
     @property
     def is_god(self) -> bool:
         """神职（含三神）。注意胜负只分「狼 / 好」，神与民同属好人。"""
-        return self in (Role.SEER, Role.WITCH, Role.HUNTER, Role.GUARD, Role.IDIOT)
+        return _rc.role_is_god(self.value)
+
+    @property
+    def mech(self) -> str:
+        """复用哪套技能（默认 = 角色 id）。引擎的技能门只认它。"""
+        return _rc.role_mech(self.value)
+
+
+for _rid in _rc.all_role_ids():
+    Role(_rid)
+
+
+_STAGE_ACTION = {"witch_heal": "heal", "witch_poison": "poison",
+                 "guard": "guard", "wolf": "kill", "seer": "investigate"}
+
+
+def night_action(night: Optional[Dict[str, Any]]) -> Optional[str]:
+    """当前夜间节点在问哪个动作（heal/poison/...）。
+
+    `stage_action` 由驱动器按**配置里的节点动作**写入；老调用方只写 `stage`
+    （节点 id），用内置映射兜底。节点 id 改名不影响引擎判两问。
+    """
+    n = night or {}
+    a = n.get("stage_action")
+    if a:
+        return str(a)
+    return _STAGE_ACTION.get(str(n.get("stage") or ""))
 
 
 class Phase(str, Enum):
@@ -190,13 +239,13 @@ RULE_SWITCHES: List[Dict[str, Any]] = [
 # 这套就是**标准局比例**：12 人局 4 狼 4 神 4 民、9 人局 3 狼 3 神 3 民。
 # floor(0.34n) 在 3 的倍数上精确还原标准配置，而且顺手消掉了旧规则那条断崖
 # （旧规则狼数在 6→7 人处从 1 跳到 2：6 人局 1 狼是死局、7 人局立刻偏狼）。
-WOLF_RATIO = 0.34
-# 神职启用顺序（用户定）：女巫 → 预言家 → 猎人 → 守卫 → 白痴。
-# ⚠️ 白痴排在最后 ⇒ **只有 15 人局（5 狼 5 神 5 民）才出场**。这是用户定的顺序，
-#    不要为了让白痴早登场而擅自调它（想让 12 人局出白痴，得先改这个顺序）。
-GOD_ORDER: List[Role] = [Role.WITCH, Role.SEER, Role.HUNTER, Role.GUARD, Role.IDIOT]
-_GOD_SHORT = {Role.WITCH: "巫", Role.SEER: "预", Role.HUNTER: "猎",
-              Role.GUARD: "守", Role.IDIOT: "白"}
+# ★ 2026-12-05：比例 / 神职顺序 / 村民与狼的键全部读配置（game_config.json）。
+WOLF_RATIO = float(_rc.board().get("wolf_ratio", 0.34))
+# 神职启用顺序（默认：女巫 → 预言家 → 猎人 → 守卫 → 白痴）。
+# ⚠️ 白痴排在最后 ⇒ **只有 15 人局（5 狼 5 神 5 民）才出场**。
+GOD_ORDER: List[Role] = [Role(x) for x in _rc.god_order()]
+WOLF_ID = str(_rc.board().get("wolf", "wolf"))
+VILLAGER_ID = str(_rc.board().get("villager", "villager"))
 
 # ★ 2026-10-29（用户定）：**屠边**规则的生效门槛。
 #   9 人局、12 人局在「狼数 ≥ 好人数」之外，再加两条：
@@ -207,11 +256,17 @@ _GOD_SHORT = {Role.WITCH: "巫", Role.SEER: "预", Role.HUNTER: "猎",
 #   是同一副骨架，按"局"写死会出现"10 人局突然没有屠边"这种没法解释的断崖。
 #   ⚠️ 6 人局（2 狼 2 神 2 民）**明确不启用** —— 用户点名只要 9/12；6 人局人少，
 #      屠边会让它变成"两晚就结束"，节奏完全变样。
-SIDE_WIPE_MIN_TOTAL = 9
+SIDE_WIPE_MIN_TOTAL = int(_rc.board().get("side_wipe_min_total", 9))
 
 
 def wolf_count(total: int) -> int:
-    """狼数 = floor(总人数 × 34%)，至少 1 只（0 只狼没法玩）。"""
+    """狼数 = floor(总人数 × 34%)，至少 1 只（0 只狼没法玩）。
+
+    配了该人数的预设板子时以预设为准（预设里可能用狼女之类的新狼角色）。
+    """
+    preset = _rc.preset_for(total)
+    if preset:
+        return sum(1 for x in preset if Role(x).is_wolf)
     return max(1, int(total * WOLF_RATIO))
 
 
@@ -233,27 +288,39 @@ def make_board(n_humans: int, n_ai: int) -> Board:
     # 注意这里管的是"人数别越界"，不是"这一局有没有人能玩"。
     if n_humans < 0:
         raise ValueError("真人数不能是负数")
-    if total < 4:
-        raise ValueError("总人数至少 4 人")
+    min_total = int(_rc.board().get("min_total", 4))
+    if total < min_total:
+        raise ValueError(f"总人数至少 {min_total} 人")
 
-    wolves = wolf_count(total)
-    gods = god_list(wolves)
-    if wolves + len(gods) >= total:
-        raise ValueError(
-            f"{total} 人局按规则要 {wolves} 狼 + {len(gods)} 神，剩下的位置不够放村民")
+    # ★ 2026-12-05：该人数配了预设板子就以预设为准（角色清单可自由编辑）；
+    #   否则按「狼 = ratio、神数 = 狼数、其余为村民」的旧公式现算。
+    preset = _rc.preset_for(total)
+    if preset:
+        roles = [Role(x) for x in preset]
+        if len(roles) != total:
+            raise ValueError(f"{total} 人局的预设板子长度是 {len(roles)}，人数不符")
+        wolves = sum(1 for r in roles if r.is_wolf)
+    else:
+        wolves = wolf_count(total)
+        gods = god_list(wolves)
+        if wolves + len(gods) >= total:
+            raise ValueError(
+                f"{total} 人局按规则要 {wolves} 狼 + {len(gods)} 神，剩下的位置不够放村民")
+        roles = [Role(WOLF_ID)] * wolves + gods
+        roles += [Role(VILLAGER_ID)] * (total - len(roles))
     # 狼一开局就凑够 w >= g 的话，游戏还没开始就判狼胜
     if wolves * 2 >= total:
         raise ValueError(f"{total} 人局配 {wolves} 只狼，一开局就满足狼胜条件，人数不够")
 
-    roles: List[Role] = [Role.WOLF] * wolves + gods
-    roles += [Role.VILLAGER] * (total - len(roles))
-    god_text = " ".join(f"1 {_GOD_SHORT[g]}" for g in gods)
+    gods = [r for r in roles if r.is_god and not r.is_wolf]
+    villagers = sum(1 for r in roles if not r.is_wolf and not r.is_god)
+    god_text = " ".join(f"1 {g.short}" for g in gods)
     return Board(
         key=f"dyn{total}",
-        label=f"{total} 人 · {wolves} 狼 {god_text} {total - wolves - len(gods)} 民",
+        label=f"{total} 人 · {wolves} 狼 {god_text} {villagers} 民",
         roles=roles,
         lives=1,
-        note=f"{n_humans} 人类 + {n_ai} AI，按「狼 = 34%、神数 = 狼数」自动生成。",
+        note=f"{n_humans} 人类 + {n_ai} AI，按配置的板子自动生成。",
     )
 
 
@@ -430,7 +497,7 @@ class Game:
 
     def villagers_alive(self) -> List[Player]:
         """还活着的平民。白痴/神职不算民，狼也不算。"""
-        return [p for p in self.alive if p.role is Role.VILLAGER]
+        return [p for p in self.alive if p.role.mech == "villager"]
 
     def side_wipe_on(self) -> bool:
         """本局动不动用屠边（见 SIDE_WIPE_MIN_TOTAL）。
@@ -441,7 +508,7 @@ class Game:
         if len(self.players) < SIDE_WIPE_MIN_TOTAL:
             return False
         has_god = any(p.role.is_god for p in self.players)
-        has_vil = any(p.role is Role.VILLAGER for p in self.players)
+        has_vil = any(p.role.mech == "villager" for p in self.players)
         return bool(has_god and has_vil)
 
     def player(self, seat: int) -> Player:
@@ -727,7 +794,7 @@ class Game:
         tgt = n.get("heal")
         if tgt is not None and tgt != -1:
             for p in self.players:
-                if p.role is Role.WITCH:
+                if p.role.mech == "witch":
                     self.private[p.seat].potions["heal"] = False
                     break
         n["heal_settled"] = True
@@ -744,7 +811,7 @@ class Game:
         tgt = n.get("poison")
         if tgt is not None and tgt != -1:
             for p in self.players:
-                if p.role is Role.WITCH:
+                if p.role.mech == "witch":
                     self.private[p.seat].potions["poison"] = False
                     break
         n["poison_settled"] = True
@@ -770,7 +837,7 @@ class Game:
         """
         self._require_phase(Phase.NIGHT)
         p = self.player(actor)
-        if p.role is not Role.SEER:
+        if p.role.mech != "seer":
             raise PermissionError(f"{p.display} 不是预言家")
         tgt = self.night.get("investigate")
         if tgt is None:
@@ -798,7 +865,7 @@ class Game:
         """预言家验人。返回结果，同时写入自己的 L2 私有记录。"""
         self._require_phase(Phase.NIGHT)
         p = self.player(actor)
-        if p.role is not Role.SEER:
+        if p.role.mech != "seer":
             raise PermissionError(f"{p.display} 不是预言家")
         # ★ 2026-10-30：确认过（结果已经报了）或窗口已关 ⇒ 不许再改目标，
         #   否则大圆上写着"X 号是狼人"、引擎里却已经换成别人。
@@ -819,7 +886,7 @@ class Game:
         对 -1 不再成立，夜晚可以正常往下走。"""
         self._require_phase(Phase.NIGHT)
         p = self.player(actor)
-        if p.role is not Role.SEER:
+        if p.role.mech != "seer":
             raise PermissionError(f"{p.display} 不是预言家")
         if self.night.get("seer_settled"):
             raise RuntimeError("预言家这一问已经结束，不能再改")
@@ -830,7 +897,7 @@ class Game:
     def night_heal(self, actor: int, target: int) -> None:
         self._require_phase(Phase.NIGHT)
         p = self.player(actor)
-        if p.role is not Role.WITCH:
+        if p.role.mech != "witch":
             raise PermissionError(f"{p.display} 不是女巫")
         # ★ 2026-10-30（用户定「女巫一天晚上最多使用一瓶药」）：
         #   窗口关闭后不许再改（那时药已经扣过/定案已经落下），以及今晚已经
@@ -884,7 +951,7 @@ class Game:
         """
         self._require_phase(Phase.NIGHT)
         p = self.player(actor)
-        if p.role is not Role.WITCH:
+        if p.role.mech != "witch":
             raise PermissionError(f"{p.display} 不是女巫")
         # ★ 2026-10-30：同 night_heal —— 毒药窗口关闭后不许再改；
         #   今晚已经用过解药就不许再下毒（"一晚最多一瓶"的引擎侧防线）。
@@ -909,7 +976,7 @@ class Game:
         """女巫决定本轮不用药。必须是显式动作，否则夜晚永远结束不了。"""
         self._require_phase(Phase.NIGHT)
         p = self.player(actor)
-        if p.role is not Role.WITCH:
+        if p.role.mech != "witch":
             raise PermissionError(f"{p.display} 不是女巫")
         # 同样要等狼刀定了才允许表态 —— 否则「提前放弃」会把 witch_asked 写死，
         # 这一夜再也不会问她（见 _actions_available 里那段）。
@@ -922,11 +989,11 @@ class Game:
         #   （所以不置 witch_asked）；witch_asked / witch_done 一律挪到毒药窗口
         #   关闭时（`settle_witch_poison`）。一个旗子糊两问的老写法，
         #   正是"她用了解药就再也不会毒人"的根因。
-        st = self.night.get("stage")
-        if st == "witch_poison":
+        act = night_action(self.night)
+        if act == "poison":
             self.night["witch_asked"] = True
             self.night["poison_picked"] = True
-        elif st == "witch_heal":
+        elif act == "heal":
             self.night["heal_picked"] = True
         else:
             # 兼容老调用方（没有 stage）：一次 decline 就算这一夜问完了，与改之前一致。
@@ -956,7 +1023,7 @@ class Game:
         self._require_phase(Phase.NIGHT)
         p = self.player(actor)
         n = self.night
-        if p.role is Role.GUARD:
+        if p.role.mech == "guard":
             if n.get("guard_settled"):
                 raise RuntimeError("守卫这一问已经结束，不能再改")
             n["guard"] = None
@@ -973,12 +1040,12 @@ class Game:
             n["kill_settled"] = False
             n["wolf_decided_by"] = None
             return
-        if p.role is Role.SEER:
+        if p.role.mech == "seer":
             if n.get("seer_settled") or n.get("seer_confirmed"):
                 raise RuntimeError("验人结果已经确认/结算，不能再撤")
             n["investigate"] = None
             return
-        if p.role is Role.WITCH:
+        if p.role.mech == "witch":
             # ★ 2026-10-30：结算之后再"撤回"等于把已经扣掉的药还回来（一夜两瓶）。
             if n.get("poison_settled"):
                 raise RuntimeError("女巫这一夜的用药已经结算，不能再改")
@@ -1009,7 +1076,7 @@ class Game:
         """
         self._require_phase(Phase.NIGHT)
         p = self.player(actor)
-        if p.role is not Role.GUARD:
+        if p.role.mech != "guard":
             raise PermissionError(f"{p.display} 不是守卫，不能守人")
         # ★ 2026-10-30：窗口关闭（已结算）后不许再改 —— 与女巫/狼同一个口径。
         if self.night.get("guard_settled"):
@@ -1202,7 +1269,7 @@ class Game:
             if int(d.get("round", -1)) != self.round:
                 continue
             seat = int(d["seat"])
-            if not self.player(seat).alive and self.player(seat).role is Role.HUNTER:
+            if not self.player(seat).alive and self.player(seat).role.mech == "hunter":
                 if d["cause"] == "poison" and not self.rules.hunter_can_shoot_on_witch_poison:
                     self.log(f"{self.player(seat).display}（猎人）被毒杀，无法开枪。")
                     continue
@@ -1833,7 +1900,7 @@ class Game:
                 self.log("加时投票仍然平票，本轮无人出局，进入黑夜。")
             else:
                 self.log("投票平票，本轮无人出局。")
-        elif self.player(exiled).role is Role.IDIOT:
+        elif self.player(exiled).role.mech == "idiot":
             # ★ 白痴判例（标准）：
             #   · 第一次被投出 → **翻牌不死**，但从此**失去投票权**
             #   · 已经翻过牌的白痴 → 不能再被投出（多数版本）
@@ -1885,7 +1952,7 @@ class Game:
         p = self.player(seat)
         if not p.alive:
             return False
-        if p.role is Role.IDIOT and self.private[seat].flipped:
+        if p.role.mech == "idiot" and self.private[seat].flipped:
             return False
         # ★ 平票加时投票（2026-10-28 用户定）：平票的人**不参加**这一轮投票。
         #   必须落在这里而不是只在 cast_vote 里拦：`_all_voted` / `_actions_available` /
@@ -1977,10 +2044,10 @@ class Game:
             r = p.role
             if r.is_wolf:
                 continue
-            if r is Role.VILLAGER:
-                villagers += 1
-            else:
+            if r.is_god:
                 gods.append(r.label)
+            else:
+                villagers += 1
         god_txt = "、".join(sorted(gods)) if gods else "无"
         return (f"共 {n} 人 = 狼人 {wolves} 名；神职：{god_txt}；村民 {villagers} 名。"
                 f"没有列出的神职本局不存在（例如没写守卫就没有守卫，别猜）。")
@@ -2079,6 +2146,7 @@ class Game:
             "display": p.display,
             "role": p.role.value,
             "role_label": p.role.label,
+            "role_mechanics": p.role.mech,   # 新角色复用哪套技能（prompt 选打法用）
             "lives": p.lives,
             "alive": p.alive,
             "phase": self.phase.value,
@@ -2183,9 +2251,9 @@ class Game:
         view["stances_history"] = self.stances_all()
 
         # L2 个体私有：只有本人看得到自己的身份记录
-        if p.role is Role.SEER:
+        if p.role.mech == "seer":
             view["investigations"] = dict(priv.investigations)
-        if p.role is Role.WITCH:
+        if p.role.mech == "witch":
             view["potions"] = dict(priv.potions)
             # ★ 2026-11-01（用户定）：救人之后、倒计时结束之前可以改为不救。
             #   前端据此把「不救」变成可用的撤回键（当前窗口选没选过，只有本人需要知道）。
@@ -2227,7 +2295,7 @@ class Game:
             # ⚠️ `stage` 由驱动器在节点打开时写入（`_nn_open`）：引擎不看时钟，
             #   只读这个"现在问的是哪一问"的标记。女巫两问必须靠它分开，
             #   否则解药窗口一开就把毒药也列出来。
-            st = self.night.get("stage")
+            act = night_action(self.night)
             if p.role.is_wolf and not self.night.get("kill_settled"):
                 acts.append("kill")
                 # 点过之后还要"确定"。多狼局里不确认 = 没表态；
@@ -2243,7 +2311,7 @@ class Game:
             # ⚠️ `stage` 由驱动器在节点打开时写入（`_nn_open`）：引擎不看时钟，
             #   只读这个"现在问的是哪一问"的标记。女巫两问必须靠它分开，
             #   否则解药窗口一开就把毒药也列出来。
-            if p.role is Role.SEER and not self.night.get("seer_settled"):
+            if p.role.mech == "seer" and not self.night.get("seer_settled"):
                 # 先点人、再点确认（2026-10-29 用户定）：没点过只有 investigate；
                 # 点过没确认 ⇒ 两个都给（还能改点数 + 确认）；
                 # **确认之后什么都不列**（结果已经报了，改点数没有意义），
@@ -2256,7 +2324,7 @@ class Game:
             # 守卫：每晚都要守一个人（标准规则里没有"今晚不守"这个选项）。
             # guard_asked 与 witch_asked 同理：不显式标记"问过了"，
             # 人类守卫会被整个跳过、夜晚也结束不了。
-            if p.role is Role.GUARD and not self.night.get("guard_settled"):
+            if p.role.mech == "guard" and not self.night.get("guard_settled"):
                 acts.append("guard")
             # 女巫必须**在狼人刀完之后**才睁眼。这是规则，也是她在结构上唯一
             # 「事后救人」的方式 —— 狼没刀之前，她根本拿不到死者是谁。
@@ -2269,7 +2337,7 @@ class Game:
             #    **第二窗**：解药那一问表过态之后（witch_asked 已置位），只要毒药还在、
             #    还没用，就在毒药它自己的窗口里列出来。收尾由 `night_decline(stage=
             #    "poison")` 负责（毒药窗口到点注入）—— 不会再卡夜。
-            if p.role is Role.WITCH:
+            if p.role.mech == "witch":
                 # ⚠️ 外层**不能**限定 stage：`stage is None` 是老调用方那条兼容路。
                 # 🔴 2026-10-07：判据从"有刀口"改成"**刀已定案**" —— 空刀也是一种
                 #   定案（kill_settled=True、kill=-1）。定稿要求"女巫没药也要走满
@@ -2285,7 +2353,7 @@ class Game:
                     # ★ 2026-10-29（用户定）：解药 / 毒药是**两个窗口**，各自收口
                     #   （`heal_settled` / `poison_settled`）。以前一个 witch_asked
                     #   糊两问，点了或放弃了解药就把毒药那问一起掐死。
-                    if st == "witch_poison":
+                    if act == "poison":
                         # ★ 2026-10-30（用户定「女巫一天晚上最多使用一瓶药」）：
                         #   今晚**已经用过解药**（`heal_settled` 且真的救了人）⇒
                         #   毒药这一问只是流程：播报照常念（节点在剧本里），
@@ -2300,12 +2368,12 @@ class Game:
                                 and not _used_heal):
                             acts.append("poison")
                             acts.append("pass")
-                    elif st == "witch_heal":
+                    elif act == "heal":
                         if (not self.night.get("heal_settled")
                                 and self.private[seat].potions["heal"]):
                             acts.append("heal")
                             acts.append("pass")
-                    elif st is None:
+                    elif act is None:
                         # 兼容：**不经节点时钟**的调用方（引擎单测 / 回放 / 脚本）
                         # 没有 `stage` ⇒ 退化成改之前的口径（两问一起列、witch_asked
                         # 一置就不再问）。正常对局永远走上面两个分支。
